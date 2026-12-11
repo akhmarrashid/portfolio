@@ -103,7 +103,8 @@
       note.hidden = !anyPrivate;
       sync.textContent = "Synced from GitHub, " + timeFmt.format(new Date(data.checkedAt)) + ".";
     })
-    .catch(function () {
+    .catch(function (err) {
+      if (window.console) console.warn("Project sync failed:", err.message);
       sync.textContent = "Couldn't reach GitHub just now, so this is the last saved list.";
     });
 })();
