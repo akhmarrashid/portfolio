@@ -51,29 +51,35 @@
 
   function render(project) {
     var li = el("li", "entry");
-    li.appendChild(el("p", "year", String(project.year)));
 
-    var body = el("div", "body");
-    body.appendChild(el("h3", null, project.title));
-    if (project.summary) body.appendChild(el("p", null, project.summary));
-    if (project.highlights.length) {
-      var ul = el("ul", "points");
-      project.highlights.forEach(function (h) { ul.appendChild(el("li", null, h)); });
-      body.appendChild(ul);
-    }
-    if (project.stack.length) body.appendChild(el("p", "stack", project.stack.join(" · ")));
-    li.appendChild(body);
-
-    var meta = el("div", "meta");
-    if (project.status) meta.appendChild(el("p", "status", project.status));
-    var updated = el("p", null, "Updated ");
+    var meta = el("p", "meta");
+    if (project.status) meta.appendChild(el("span", "status", project.status));
+    var updated = el("span", null, "Updated ");
     var time = el("time", null, dateFmt.format(new Date(project.pushedAt)));
     time.dateTime = project.pushedAt;
     updated.appendChild(time);
     meta.appendChild(updated);
-    if (project.homepage) meta.appendChild(link(project.homepage, "Visit site"));
-    if (project.source) meta.appendChild(link(project.source, "Source code"));
     li.appendChild(meta);
+
+    li.appendChild(el("h3", null, project.title));
+    if (project.summary) li.appendChild(el("p", null, project.summary));
+    if (project.highlights.length) {
+      var points = el("ul", "points");
+      project.highlights.forEach(function (h) { points.appendChild(el("li", null, h)); });
+      li.appendChild(points);
+    }
+    if (project.stack.length) {
+      var stack = el("ul", "stack");
+      stack.setAttribute("aria-label", "Built with");
+      project.stack.forEach(function (t) { stack.appendChild(el("li", null, t)); });
+      li.appendChild(stack);
+    }
+    if (project.homepage || project.source) {
+      var row = el("p", "links-row");
+      if (project.homepage) row.appendChild(link(project.homepage, "Visit site"));
+      if (project.source) row.appendChild(link(project.source, "Source code"));
+      li.appendChild(row);
+    }
     return li;
   }
 

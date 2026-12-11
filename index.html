@@ -39,7 +39,7 @@
 <main id="main">
   <section class="intro wrap" id="top" aria-labelledby="intro-title">
     <div class="intro-text">
-      <h1 id="intro-title">I build software for small Malaysian businesses.</h1>
+      <h1 id="intro-title">I build software for small <em>Malaysian</em> businesses.</h1>
       <p class="lede">I'm Akhmar, a full-stack developer from Johor studying Information Systems Engineering at UiTM. I work in Laravel, Vue and Nuxt on the web, FastAPI and Django on the backend, and SwiftUI on iOS.</p>
       <p class="lede">Right now that means QR ordering for a soto restaurant, booking pages for barbershops and clinics, and a savings app for iPhone. I'm taking freelance work and internship offers.</p>
       <p class="cta"><a class="button" href="mailto:akhmarrashid@gmail.com?subject=Project%20enquiry">Email me about a project</a></p>
@@ -57,60 +57,48 @@
       <!-- This list is the fallback shown before (or without) the live GitHub data. app.js replaces it. -->
       <ol class="index" id="projects">
         <li class="entry">
-          <p class="year">2026</p>
-          <div class="body">
-            <h3>Tabung</h3>
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>Tabung</h3>
             <p>A native iOS app that splits one bank balance into separate savings pots, so money for a car and money for a house stay apart inside the same account.</p>
             <ul class="points">
               <li>Splits each deposit across pots: evenly, the same as last time, or by target date</li>
               <li>Pot balances are worked out from the transaction history, never typed in</li>
               <li>Money logic lives in a plain Swift module, separate from the UI</li>
             </ul>
-            <p class="stack">SwiftUI · SwiftData · XcodeGen</p>
-          </div>
-          <div class="meta"><p class="status">In development</p></div>
+          <ul class="stack" aria-label="Built with"><li>SwiftUI</li><li>SwiftData</li><li>XcodeGen</li></ul>
         </li>
         <li class="entry">
-          <p class="year">2026</p>
-          <div class="body">
-            <h3>CounselLink</h3>
+          <p class="meta"><span class="status">Rebuilding</span><span>Started 2026</span></p>
+          <h3>CounselLink</h3>
             <p>A counselling booking and referral system for a college, rebuilt from my diploma final-year project.</p>
             <ul class="points">
               <li>Four roles: student, staff, counsellor and admin</li>
               <li>Session notes are visible only to the counsellor who wrote them</li>
               <li>Login, roles and account management are done; booking and referrals are next</li>
             </ul>
-            <p class="stack">Laravel · PHP · Docker</p>
-          </div>
-          <div class="meta"><p class="status">Rebuilding</p></div>
+          <ul class="stack" aria-label="Built with"><li>Laravel</li><li>PHP</li><li>Docker</li></ul>
         </li>
         <li class="entry">
-          <p class="year">2026</p>
-          <div class="body">
-            <h3>MenuLokal</h3>
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>MenuLokal</h3>
             <p>QR ordering for small restaurants. Customers order from their phone at the table and the order goes straight to a screen in the kitchen.</p>
             <ul class="points">
               <li>Kitchen display that updates in real time, with order status</li>
               <li>Admin panel to edit the menu and mark dishes as sold out</li>
               <li>Printable QR code for every table</li>
             </ul>
-            <p class="stack">Laravel · Vue 3 · Sanctum</p>
-          </div>
-          <div class="meta"><p class="status">In development</p></div>
+          <ul class="stack" aria-label="Built with"><li>Laravel</li><li>Vue 3</li><li>Sanctum</li></ul>
         </li>
         <li class="entry">
-          <p class="year">2026</p>
-          <div class="body">
-            <h3>SlotSenang</h3>
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>SlotSenang</h3>
             <p>Booking pages for barbershops, clinics and tuition centres that take every appointment over WhatsApp today. Customers book a slot themselves and pay a deposit.</p>
             <ul class="points">
               <li>Deposits through FPX and DuitNow, to cut no-shows</li>
               <li>WhatsApp confirmations and reminders, sent automatically</li>
               <li>Each business's data kept apart with Postgres row-level security</li>
             </ul>
-            <p class="stack">FastAPI · Supabase · Nuxt 3</p>
-          </div>
-          <div class="meta"><p class="status">In development</p></div>
+          <ul class="stack" aria-label="Built with"><li>FastAPI</li><li>Supabase</li><li>Nuxt 3</li></ul>
         </li>
       </ol>
       <p class="note">Source code for these projects is private. I'm happy to walk through it on a call.</p>
