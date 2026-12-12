@@ -1,183 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akhmar Rashid — Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-  </head>
-  <body>
-    <header>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="skills.html">Skills &amp; Achievements</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akhmar Rashid, full-stack developer in Johor</title>
+<meta name="description" content="Akhmar Rashid builds web and iOS software for small Malaysian businesses: QR ordering, online booking and savings tools. Information Systems Engineering student at UiTM.">
+<meta property="og:title" content="Akhmar Rashid, full-stack developer">
+<meta property="og:description" content="Web and iOS software for small Malaysian businesses.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f0e8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%231d1b18' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<script>
+  // Set the theme before first paint so the page never flashes the wrong colours.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <main>
-      <section id="hero">
-        <div>
-          <h1>Akhmar Rashid</h1>
-          <p>
-            Information Systems Engineering Student &amp; Full-Stack Developer
-          </p>
-        </div>
-        <figure>
-          <img src="images/profile.png" alt="" width="100" />
-          <figcaption>Akhmar Rashid</figcaption>
-        </figure>
-      </section>
+<header class="site">
+  <div class="wrap bar">
+    <a class="name" href="#top">Akhmar Rashid</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" type="button" aria-pressed="false" hidden>Dark</button>
+    </nav>
+  </div>
+</header>
 
-      <section id="about">
-        <h2>About Me</h2>
-        <p>
-          I am an Information Systems Engineering student at UiTM Jasin, Melaka,
-          with hands-on experience developing full-stack web applications using
-          Vue.js, Quasar, Laravel, PHP and Python-based frameworks. I have
-          contributed to production systems during industry internships. I have
-          a strong foundation in JavaScript, API development and database-backed
-          applications, with a growing interest in scalable systems and high
-          impact technology.
-        </p>
-      </section>
+<main id="main">
+  <section class="intro wrap" id="top" aria-labelledby="intro-title">
+    <div class="intro-text">
+      <h1 id="intro-title">I build software for small <em>Malaysian</em> businesses.</h1>
+      <p class="lede">I'm Akhmar, a full-stack developer from Johor studying Information Systems Engineering at UiTM. I work in Laravel, Vue and Nuxt on the web, FastAPI and Django on the backend, and SwiftUI on iOS.</p>
+      <p class="lede">Right now that means QR ordering for a soto restaurant, booking pages for barbershops and clinics, and a savings app for iPhone. I'm taking freelance work and internship offers.</p>
+      <p class="cta"><a class="button" href="mailto:akhmarrashid@gmail.com?subject=Project%20enquiry">Email me about a project</a></p>
+    </div>
+    <img class="portrait" src="images/profile.webp" width="640" height="800" alt="Akhmar Rashid, smiling, in a green sweater" fetchpriority="high">
+  </section>
 
-      <section id="details">
-        <h2>Personal Details</h2>
-        <table>
-          <tr>
-            <th>Full Name</th>
-            <td>Akhmar Rashid</td>
-          </tr>
-          <tr>
-            <th>Location</th>
-            <td>Johor, Malaysia</td>
-          </tr>
-          <tr>
-            <th>Age</th>
-            <td>22</td>
-          </tr>
-        </table>
-      </section>
-
-      <section id="education">
-        <h2>Education</h2>
-
-        <article>
-          <h3>Bachelor of Information System Engineering (Hons)</h3>
-          <p>
-            <strong>Institution:</strong> MARA University of Technology (UiTM)
-            Jasin, Melaka
-          </p>
-          <p><strong>Duration:</strong> October 2025 – March 2029</p>
-          <p><strong>CGPA:</strong> 3.65</p>
-          <p>
-            Currently pursuing my degree in Information System Engineering,
-            building on my technical foundation in software development, systems
-            analysis, and database management. Also serving as President of
-            Kelab Kepemimpinan Muda (KPM) during my studies.
-          </p>
-        </article>
-
-        <article>
-          <h3>Diploma in Computer Science</h3>
-          <p>
-            <strong>Institution:</strong> Kolej Profesional MARA Beranang (KPMB)
-          </p>
-          <p><strong>Duration:</strong> August 2022 – October 2024</p>
-          <p><strong>CGPA:</strong> 3.74</p>
-          <p>
-            Graduated with Dean's List recognition and received the Majlis
-            Anugerah Kecermelangan Pelajar (MAKA) award. Also served as
-            Programme Head for the "Helping The Homeless" community initiative
-            in Kuala Lumpur.
-          </p>
-        </article>
-      </section>
-
-      <section id="ambition">
-        <h2>My Ambition</h2>
-        <p>
-          My goal is to become a full-stack developer who builds meaningful,
-          scalable products whether through freelance work, working under a
-          startup or with my own SaaS. I am particularly interested in AI
-          engineering, cloud infrastructure and how software can solve real
-          operational problems at scale. By 2030, I want to be working
-          independently on products that generate sustainable income while
-          continuing to grow technically.
-        </p>
-      </section>
-
-      <section id="hobbies">
-        <h2>Hobbies &amp; Interests</h2>
-        <ul>
-          <li>
-            Hiking — I enjoy outdoor trails and the mental clarity that comes
-            with it.
-          </li>
-          <li>
-            Motorsport — I love the satisfying feeling of a well-tuned engine
-            and the adrenaline that comes with pushing mechanical limits.
-          </li>
-        </ul>
-        <figure>
-          <img
-            src="images/hiking.jpg"
-            alt="Akhmar hiking outdoors"
-            width="200"
-          />
-          <figcaption>
-            Gunung Kerunai, one of my favourite hiking spots in Malaysia.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="external">
-        <h2>Find Me Online</h2>
-        <p>
-          Check out my profile on
-          <a
-            href="https://www.linkedin.com/in/akhmarrashid-dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-          to learn more about my professional background.
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-social">
-        <a
-          href="https://github.com/akhmarrashid"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          ><i class="fa-brands fa-github"></i
-        ></a>
-        <a
-          href="https://linkedin.com/in/akhmarrashid-dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          ><i class="fa-brands fa-linkedin"></i
-        ></a>
-        <a href="mailto:akhmarrashid@gmail.com" aria-label="Email"
-          ><i class="fa-solid fa-envelope"></i
-        ></a>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Work</h2>
+        <p class="sync" id="sync" role="status">Projects listed from GitHub.</p>
       </div>
-      <p>
-        <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer"
-          >Universiti Teknologi MARA</a
-        >
-      </p>
-    </footer>
-  </body>
+
+      <!-- This list is the fallback shown before (or without) the live GitHub data. app.js replaces it. -->
+      <ol class="index" id="projects">
+        <li class="entry">
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>Tabung</h3>
+            <p>A native iOS app that splits one bank balance into separate savings pots, so money for a car and money for a house stay apart inside the same account.</p>
+            <ul class="points">
+              <li>Splits each deposit across pots: evenly, the same as last time, or by target date</li>
+              <li>Pot balances are worked out from the transaction history, never typed in</li>
+              <li>Money logic lives in a plain Swift module, separate from the UI</li>
+            </ul>
+          <ul class="stack" aria-label="Built with"><li>SwiftUI</li><li>SwiftData</li><li>XcodeGen</li></ul>
+        </li>
+        <li class="entry">
+          <p class="meta"><span class="status">Rebuilding</span><span>Started 2026</span></p>
+          <h3>CounselLink</h3>
+            <p>A counselling booking and referral system for a college, rebuilt from my diploma final-year project.</p>
+            <ul class="points">
+              <li>Four roles: student, staff, counsellor and admin</li>
+              <li>Session notes are visible only to the counsellor who wrote them</li>
+              <li>Login, roles and account management are done; booking and referrals are next</li>
+            </ul>
+          <ul class="stack" aria-label="Built with"><li>Laravel</li><li>PHP</li><li>Docker</li></ul>
+        </li>
+        <li class="entry">
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>MenuLokal</h3>
+            <p>QR ordering for small restaurants. Customers order from their phone at the table and the order goes straight to a screen in the kitchen.</p>
+            <ul class="points">
+              <li>Kitchen display that updates in real time, with order status</li>
+              <li>Admin panel to edit the menu and mark dishes as sold out</li>
+              <li>Printable QR code for every table</li>
+            </ul>
+          <ul class="stack" aria-label="Built with"><li>Laravel</li><li>Vue 3</li><li>Sanctum</li></ul>
+        </li>
+        <li class="entry">
+          <p class="meta"><span class="status">In development</span><span>Started 2026</span></p>
+          <h3>SlotSenang</h3>
+            <p>Booking pages for barbershops, clinics and tuition centres that take every appointment over WhatsApp today. Customers book a slot themselves and pay a deposit.</p>
+            <ul class="points">
+              <li>Deposits through FPX and DuitNow, to cut no-shows</li>
+              <li>WhatsApp confirmations and reminders, sent automatically</li>
+              <li>Each business's data kept apart with Postgres row-level security</li>
+            </ul>
+          <ul class="stack" aria-label="Built with"><li>FastAPI</li><li>Supabase</li><li>Nuxt 3</li></ul>
+        </li>
+      </ol>
+      <p class="note">Source code for these projects is private. I'm happy to walk through it on a call.</p>
+    </div>
+  </section>
+
+  <section class="background" id="background" aria-labelledby="background-title">
+    <div class="wrap">
+      <h2 id="background-title">Background</h2>
+
+      <div class="columns">
+        <div>
+          <h3 class="group">Experience</h3>
+          <dl class="timeline">
+            <dt>Jun to Sep 2025</dt>
+            <dd>
+              <strong>Junior Software Developer, Jaxer Digital Sdn Bhd</strong>
+              <span>Kuala Lumpur. Built backend modules in Laravel and PHP for the StudentQR platform, added admin dashboard features, and helped debug and test production code.</span>
+            </dd>
+            <dt>Jul to Oct 2024</dt>
+            <dd>
+              <strong>Full-Stack Developer Intern, MYCES Manufacturing Sdn Bhd</strong>
+              <span>Semenyih. Built and tuned Vue.js form components and fixed bugs with the development team.</span>
+            </dd>
+          </dl>
+        </div>
+
+        <div>
+          <h3 class="group">Education</h3>
+          <dl class="timeline">
+            <dt>2025 to 2029</dt>
+            <dd>
+              <strong>B.Sc. (Hons) Information Systems Engineering, UiTM Jasin</strong>
+              <span>CGPA 3.65. President of Kelab Kepemimpinan Muda.</span>
+            </dd>
+            <dt>2022 to 2024</dt>
+            <dd>
+              <strong>Diploma in Computer Science, Kolej Profesional MARA Beranang</strong>
+              <span>CGPA 3.74, Dean's List, MAKA excellence award. Programme head for “Helping The Homeless” in Kuala Lumpur.</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="group">Certifications</h3>
+      <ul class="certs">
+        <li>
+          <img src="images/comptia-network-plus.png" width="56" height="56" alt="" loading="lazy">
+          <div><strong>CompTIA Network+ (N10-009)</strong><span>March 2026</span></div>
+        </li>
+        <li>
+          <img src="images/eccouncil-ecss.png" width="56" height="56" alt="" loading="lazy">
+          <div><strong>EC-Council Certified Security Specialist</strong><span>March 2026</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Contact</h2>
+      <p class="contact-line">If your shop still takes orders or bookings by hand, or you're hiring an intern, I'd like to hear about it.</p>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:akhmarrashid@gmail.com">akhmarrashid@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/akhmarrashid-dev/" rel="noopener">in/akhmarrashid-dev</a></li>
+        <li><span>GitHub</span><a href="https://github.com/akhmarrashid" rel="noopener">akhmarrashid</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <p>© <span id="year">2026</span> Akhmar Rashid. Johor, Malaysia.</p>
+</footer>
+</body>
 </html>
