@@ -44,7 +44,7 @@ export function ThemeButton() {
       type="button"
       onClick={switchTheme}
       aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
-      className={`ml-2 min-h-11 min-w-[70px] cursor-pointer rounded border border-line px-3.5 font-medium hover:border-ink active:translate-y-px ${theme ? "" : "invisible"}`}
+      className={`ml-2 min-h-11 min-w-[74px] rounded-sm border-2 border-current px-3.5 font-semibold hover:underline active:translate-y-px ${theme ? "" : "invisible"}`}
     >
       {theme === "dark" ? "Light" : "Dark"}
     </button>

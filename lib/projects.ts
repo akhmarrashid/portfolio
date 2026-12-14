@@ -2,9 +2,9 @@ import { cacheLife } from "next/cache";
 import { fallbackProjects } from "./fallback-projects";
 
 export type Project = {
+  id: string;
   title: string;
   summary: string;
-  highlights: string[];
   stack: string[];
   status: string;
   year: number;
@@ -101,9 +101,9 @@ function toProject(repo: Repo): Project {
   const extra = readExtra(repo);
   const stack = textList(extra.stack);
   return {
+    id: repo.name,
     title: text(extra.title) ?? titleFromName(repo.name),
     summary: text(extra.summary) ?? repo.description ?? "",
-    highlights: textList(extra.highlights),
     stack: stack.length
       ? stack
       : topicsOf(repo).filter((topic) => topic !== TAG).slice(0, 4),

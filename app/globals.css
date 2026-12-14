@@ -2,31 +2,44 @@
 
 /*
   Design notes (why each choice):
-  - System sans-serif at 18px with full-strength text: easiest to read on every screen, and no font download.
-  - Extra-heavy headings carry the personality, so the body text can stay plain.
-  - Cream background instead of white: warmer, and less glare on long reads.
-  - One accent, burnt orange. It marks the key word in the headline, project status and links, nothing else.
-  - Thick ink rules between sections and projects instead of cards or shadows: clear structure, nothing floats.
+  - The big board shows the state of the demo order. Colour works like heat: cool blue while the
+    kitchen is idle, yellow when an order arrives, orange while it cooks, green when it is ready.
+  - Yellow, orange and green mean order status and nothing else. The header shows the status as a thin
+    line, and the page ends on the same blue it starts with.
+  - One typeface, Anek Latin. Squeezed and heavy it reads like a shop signboard; at normal width
+    it stays easy to read, and prices line up.
+  - Projects shrink in size and change shape down the page, so it is clear which one to look at first.
   - Light or dark follows the system setting until the visitor picks one.
 */
 
-/* Each colour becomes a set of Tailwind classes: --color-ink gives text-ink, bg-ink and border-ink. */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
 
   /* light-dark(light value, dark value) */
-  --color-paper: light-dark(#fbf8f3, #1a1612);
-  --color-ink: light-dark(#1a1612, #f5efe6);
-  --color-muted: light-dark(#5b5148, #c2b8aa);
-  --color-line: light-dark(#e4d9c9, #3a332b);
-  --color-panel: light-dark(#f1e7d8, #2a241e);
-  --color-accent: light-dark(#b4410e, #f08a4b);
+  --color-page: light-dark(#edf0fa, #0a0f24);
+  --color-panel: light-dark(#ffffff, #141b38);
+  --color-ink: light-dark(#0e1638, #eef1fc);
+  --color-muted: light-dark(#4a5374, #aab3d3);
+  --color-line: light-dark(#cdd4ea, #2a3358);
+  --color-edge: light-dark(#6b75a0, #7884b4);
+
+  /* The kitchen and the tickets look the same in both themes. */
+  --color-night: light-dark(#0e1638, #060a1a);
+  --color-navy: #0e1638;
+  --color-mist: #b4bddd;
+
+  --color-idle: #1c39bb;
+  --color-new: #ffc22e;
+  --color-cooking: #ff7d42;
+  --color-ready: #4fd694;
 }
 
 @layer base {
   html {
+    --board: var(--color-idle);
+    --ring: var(--color-ink);
     color-scheme: light dark;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 64px;
   }
   html[data-theme="light"] {
     color-scheme: light;
@@ -34,24 +47,80 @@
   html[data-theme="dark"] {
     color-scheme: dark;
   }
+  html[data-order="new"] {
+    --board: var(--color-new);
+  }
+  html[data-order="cooking"] {
+    --board: var(--color-cooking);
+  }
+  html[data-order="ready"] {
+    --board: var(--color-ready);
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
   body {
-    @apply bg-paper text-[17px] leading-[1.7] text-ink antialiased md:text-lg;
+    @apply bg-page text-[1.125rem] leading-[1.55] text-ink antialiased md:text-[1.1875rem];
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
   :focus-visible {
-    outline: 3px solid var(--color-accent);
+    /* Each surface sets --ring to a colour that shows up on it. */
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 }
 
 @utility wrap {
-  @apply mx-auto max-w-[1000px] px-5 md:px-7;
+  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
 }
 
-@utility link {
-  @apply text-accent underline decoration-1 underline-offset-[3px] hover:decoration-2;
+/* Signboard lettering: condensed, heavy, tight. */
+@utility sign {
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* The new colour rises from the kitchen, because that is where the status changes. */
+@utility board-rise {
+  animation: board-rise 520ms cubic-bezier(0.6, 0, 0.2, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes board-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@utility ticket-in {
+  animation: ticket-in 480ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes ticket-in {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: none;
+  }
 }
