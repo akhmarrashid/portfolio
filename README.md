@@ -1,6 +1,6 @@
 # Portfolio
 
-My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. Built with Next.js, TypeScript and Tailwind CSS, and deployed on Vercel.
+My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeScript and Tailwind CSS, and deployed on Vercel.
 
 | File | What it does |
 |---|---|
