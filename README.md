@@ -4,14 +4,18 @@ My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. Built with Nex
 
 | File | What it does |
 |---|---|
-| `app/page.tsx` | The page and its text |
-| `app/layout.tsx` | The `<html>` frame, title and description |
-| `app/globals.css` | Colours for light and dark, with the reason for each design choice |
-| `components/project-entry.tsx` | One project in the Work list |
-| `components/theme-button.tsx` | The light and dark button, the only part that needs JavaScript in the browser |
+| `app/page.tsx` | The page: its sections and their text |
+| `app/globals.css` | Colours and lettering, with the reason for each design choice |
+| `components/order-demo.tsx` | The first screen: the visitor orders, and the board changes colour with the order |
+| `components/booking-race.tsx` | CounselLink's demo: two students, one time slot |
+| `components/pot-split.tsx` | Tabung's demo: splitting RM1,000 without losing a sen |
+| `components/theme-button.tsx` | The light and dark button |
+| `lib/order.ts`, `lib/split.ts` | The rules behind the demos, kept apart from the screens |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
 | `lib/contact.ts` | The email address shown on the page |
+
+The demos run in the browser with sample data. They follow the same rules as the real projects, but they don't connect to them.
 
 ## How the Work section updates itself
 
@@ -34,7 +38,8 @@ My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. Built with Nex
 
 - "Updated" and "Last worked on" use the last commit that wasn't a `portfolio.json` change. Start those commit messages with "portfolio.json".
 - Private repos never get a source link. To link a live version, set the repo's **Website** field.
-- To change the order, change `order` (lower numbers show first).
+- MenuLokal, CounselLink and Tabung have their own sections in `app/page.tsx`. Their title, summary, status and date still come from GitHub. Any other tagged repo is added to the short list below them.
+- `order` sorts that short list (lower numbers show first).
 
 ## Deploy
 

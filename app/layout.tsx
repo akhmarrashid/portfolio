@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
+import { Anek_Latin } from "next/font/google";
 import { InlineScript } from "@/components/inline-script";
 import "./globals.css";
+
+// Served from this site, so visitors' browsers never contact Google.
+const anek = Anek_Latin({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-anek",
+});
 
 export const metadata: Metadata = {
   title: "Akhmar Rashid, full-stack developer in Johor",
   description:
-    "Akhmar Rashid builds web and iOS software for small Malaysian businesses: QR ordering, online booking and savings tools. Information Systems Engineering student at UiTM.",
+    "Akhmar Rashid builds ordering and booking systems for small Malaysian shops. Information Systems Engineering student at UiTM, open to internships.",
   openGraph: {
     title: "Akhmar Rashid, full-stack developer",
-    description: "Web and iOS software for small Malaysian businesses.",
+    description: "Ordering and booking systems for small Malaysian shops.",
     type: "website",
   },
 };
@@ -19,7 +27,7 @@ const applySavedTheme = `try{var t=localStorage.getItem("theme");if(t==="light"|
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // applySavedTheme changes <html> before React starts, which React would otherwise warn about.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={anek.variable} suppressHydrationWarning>
       <body>
         <InlineScript code={applySavedTheme} />
         {children}
