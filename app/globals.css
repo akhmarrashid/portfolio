@@ -4,7 +4,8 @@
   Design notes (why each choice):
   - The big board shows the state of the demo order. Colour works like heat: cool blue while the
     kitchen is idle, yellow when an order arrives, orange while it cooks, green when it is ready.
-  - Those four colours mean order status and nothing else. Everything outside the board is ink and white.
+  - Yellow, orange and green mean order status and nothing else. The header shows the status as a thin
+    line, and the page ends on the same blue it starts with.
   - One typeface, Anek Latin. Squeezed and heavy it reads like a shop signboard; at normal width
     it stays easy to read, and prices line up.
   - Projects shrink in size and change shape down the page, so it is clear which one to look at first.
@@ -36,7 +37,7 @@
 @layer base {
   html {
     --board: var(--color-idle);
-    --board-ink: #ffffff;
+    --ring: var(--color-ink);
     color-scheme: light dark;
     scroll-padding-top: 64px;
   }
@@ -48,15 +49,12 @@
   }
   html[data-order="new"] {
     --board: var(--color-new);
-    --board-ink: var(--color-navy);
   }
   html[data-order="cooking"] {
     --board: var(--color-cooking);
-    --board-ink: var(--color-navy);
   }
   html[data-order="ready"] {
     --board: var(--color-ready);
-    --board-ink: var(--color-navy);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -64,7 +62,7 @@
     }
   }
   body {
-    @apply bg-page text-[18px] leading-[1.55] text-ink antialiased md:text-[19px];
+    @apply bg-page text-[1.125rem] leading-[1.55] text-ink antialiased md:text-[1.1875rem];
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -73,7 +71,8 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 3px solid currentColor;
+    /* Each surface sets --ring to a colour that shows up on it. */
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 }
@@ -89,17 +88,6 @@
   line-height: 0.92;
   letter-spacing: -0.012em;
   text-wrap: balance;
-}
-
-@utility on-board {
-  background-color: var(--board);
-  color: var(--board-ink);
-  /* Switches in one step as the rising colour reaches the top. A fade would pass through muddy browns. */
-  transition: background-color 0s 380ms;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 /* The new colour rises from the kitchen, because that is where the status changes. */

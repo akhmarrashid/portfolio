@@ -13,7 +13,7 @@ export function PotSplit() {
   return (
     <div>
       <div role="group" aria-label="Number of pots" className="flex flex-wrap items-center gap-2">
-        <span className="mr-1">Pots to split RM1,000 into:</span>
+        <span className="mr-1 max-sm:w-full">Pots to split RM1,000 into:</span>
         {CHOICES.map((choice) => (
           <button
             key={choice}
@@ -27,18 +27,18 @@ export function PotSplit() {
         ))}
       </div>
       <div role="status">
-        <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+        <ul className={`mt-6 grid w-fit grid-cols-2 gap-x-8 gap-y-3 ${pots === 7 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
           {parts.map((part, index) => {
             const amount = (part.sen / 100).toFixed(2);
             return (
-              <li key={index} className="sign text-[clamp(34px,3.6vw,52px)] tabular-nums">
+              <li key={index} className="sign text-[clamp(28px,2.6vw,36px)] tabular-nums">
                 {amount.slice(0, -1)}
-                <span className={part.gotExtra ? "border-b-[5px] border-ink" : ""}>{amount.slice(-1)}</span>
+                <span className={part.gotExtra ? "border-b-4 border-ink" : ""}>{amount.slice(-1)}</span>
               </li>
             );
           })}
         </ul>
-        <p className="mt-3">
+        <p className="mt-4">
           {extras === 1
             ? "One sen is left over. It goes into the first pot"
             : `${extras} sen are left over. They go into the first ${extras} pots`}

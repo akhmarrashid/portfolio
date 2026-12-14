@@ -27,35 +27,41 @@ const story: Record<Board, { title: string; next: string }> = {
   idle: { title: "Try it: you're at table 7.", next: "Send the order and watch the kitchen." },
   new: { title: "The kitchen has it.", next: "Now you're the cook. Press Mula Masak." },
   cooking: { title: "Table 7 is cooking.", next: "Press Dah Siap when it's ready." },
-  ready: { title: "Table 7 is ready.", next: "You just ran MenuLokal, one of my projects." },
+  ready: { title: "Table 7 is ready.", next: "That's how MenuLokal works. This is a small copy of it in your browser." },
 };
 
 export function OrderDemo({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart>(startingCart);
   const [soldOut, setSoldOut] = useState(false);
-  const [refused, setRefused] = useState(false);
+  const [triedToSend, setTriedToSend] = useState(false);
+  const [cartNews, setCartNews] = useState("");
   const [order, setOrder] = useState<{ status: Status; lines: Line[] } | null>(null);
   const [board, setBoard] = useState<{ now: Board; before: Board }>({ now: "idle", before: "idle" });
   const ticketButton = useRef<HTMLButtonElement>(null);
   const sendButton = useRef<HTMLButtonElement>(null);
   const ticketSlot = useRef<HTMLDivElement>(null);
+  const lastChange = useRef(0);
 
   function showOnBoard(now: Board) {
     setBoard((current) => ({ now, before: current.now }));
-    // The header and the contact section use the same colour through CSS.
+    // The line under the header uses the same colour through CSS.
     document.documentElement.dataset.order = now;
   }
 
   function change(name: string, by: number) {
-    setRefused(false);
-    setCart((current) => ({ ...current, [name]: Math.max(0, (current[name] ?? 0) + by) }));
+    const next = { ...cart, [name]: (cart[name] ?? 0) + by };
+    setTriedToSend(false);
+    setCart(next);
+    setCartNews(`${name}: ${next[name]}. Total ${ringgit(cartTotal(next))}.`);
   }
 
   function send() {
     if (isRefused(cart, soldOut)) {
-      setRefused(true);
+      setTriedToSend(true);
       return;
     }
+    setTriedToSend(false);
+    lastChange.current = Date.now();
     setOrder({ status: "new", lines: cartLines(cart) });
     showOnBoard("new");
     requestAnimationFrame(() => {
@@ -66,6 +72,10 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
   }
 
   function advance() {
+    // "Start" and "ready" are the same button, so a double click must not skip the cooking.
+    if (Date.now() - lastChange.current < 500) return;
+    lastChange.current = Date.now();
+
     if (order?.status === "new") {
       setOrder({ ...order, status: "cooking" });
       showOnBoard("cooking");
@@ -78,6 +88,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
   }
 
   const total = cartTotal(cart);
+  const refused = triedToSend && isRefused(cart, soldOut);
 
   return (
     <>
@@ -88,17 +99,16 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
       >
         <div key={board.now} className={`board-rise absolute inset-0 -z-10 ${boardColour[board.now]}`} />
         <div
-          className={`wrap grid gap-x-14 gap-y-8 pt-5 lg:grid-cols-[minmax(0,1fr)_430px] lg:pt-7 ${board.now === "idle" ? "text-white" : "text-navy"}`}
+          className={`wrap grid gap-x-10 gap-y-5 pt-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-9 xl:grid-cols-[minmax(0,1fr)_430px] xl:gap-x-14 ${board.now === "idle" ? "text-white [--ring:white]" : "text-navy [--ring:var(--color-navy)]"}`}
         >
-          <div className="flex flex-col gap-7 lg:pb-9">
-            {children}
-            <p role="status" className="text-xl leading-snug">
-              <strong className="block font-extrabold">{story[board.now].title}</strong>
+          <div className="lg:pb-12">{children}</div>
+
+          <div className="flex flex-col justify-end gap-4">
+            <p role="status" className="leading-snug">
+              <strong className="block text-[1.375rem] font-extrabold lg:text-[1.625rem]">{story[board.now].title}</strong>
               {story[board.now].next}
             </p>
-          </div>
-
-          <div className="self-end rounded-t-md bg-white px-5 pt-4 pb-5 text-navy md:px-6">
+            <div className="rounded-t-md bg-white px-5 pt-4 pb-5 text-navy [--ring:var(--color-navy)] md:px-6">
             <div className="flex items-end justify-between gap-4 border-b-[3px] border-navy pb-2">
               <h2 className="sign text-[40px]">Meja 7</h2>
               <p className="text-base leading-tight text-[#4a5374]">What the customer sees</p>
@@ -110,7 +120,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                 return (
                   <li
                     key={dish.name}
-                    className="grid min-h-[60px] grid-cols-[1fr_auto] items-center gap-3 border-b border-[#cdd4ea]"
+                    className="grid min-h-14 grid-cols-[1fr_auto] items-center gap-3 border-b border-[#cdd4ea]"
                   >
                     <span className="leading-tight">
                       <span className={`block font-semibold ${gone ? "line-through" : ""}`}>{dish.name}</span>
@@ -119,11 +129,11 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                       </span>
                     </span>
                     <span className="flex items-center">
-                      <Step label={`Remove one ${dish.name}`} onClick={() => change(dish.name, -1)} disabled={quantity === 0}>
+                      <Step label={`Remove one ${dish.name}`} onClick={() => change(dish.name, -1)} off={order !== null || quantity === 0}>
                         −
                       </Step>
                       <span className="w-10 text-center text-xl font-bold tabular-nums">{quantity}</span>
-                      <Step label={`Add one ${dish.name}`} onClick={() => change(dish.name, 1)} disabled={gone || quantity >= 99}>
+                      <Step label={`Add one ${dish.name}`} onClick={() => change(dish.name, 1)} off={order !== null || gone || quantity >= 99}>
                         +
                       </Step>
                     </span>
@@ -141,19 +151,24 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={send}
                 disabled={total === 0 || order !== null}
-                className="min-h-14 rounded-sm bg-navy px-6 text-xl font-bold text-white hover:bg-[#26315f] active:translate-y-px disabled:bg-[#dfe4f3] disabled:text-[#4a5374]"
+                className="min-h-14 rounded-sm bg-navy px-5 text-xl font-bold whitespace-nowrap text-white hover:bg-[#26315f] active:translate-y-px disabled:bg-[#dfe4f3] disabled:text-[#4a5374]"
               >
                 {order ? "Order sent" : "Hantar Order"}
               </button>
             </div>
             <p role="alert" className={refused ? "mt-3 leading-snug font-semibold" : "sr-only"}>
-              {refused && `Order refused. ${LIMITED_DISH} just sold out, so remove it and send again.`}
-            </p>
+              {refused && `Order refused. ${LIMITED_DISH} is sold out, so remove it and send again.`}
+              </p>
+              <p role="status" className="sr-only">
+                {cartNews}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="The kitchen's screen" className="relative bg-night text-white">
+      <section aria-label="The kitchen's screen" className="relative bg-night text-white [--ring:white]">
+        <h2 className="sr-only">The kitchen</h2>
         {/* The rail the tickets hang from. */}
         <div className="relative z-10 h-3 bg-[#8c97c2]" />
         <div className="wrap grid gap-5 pb-9 sm:grid-cols-2 lg:grid-cols-[300px_340px_1fr]">
@@ -185,9 +200,10 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex flex-col justify-between gap-5 pt-6 max-sm:order-last sm:col-span-2 lg:col-span-1 lg:pl-8">
             <div>
-              <h2 className="sign text-[34px]">Dapur, the kitchen</h2>
+              <p className="sign text-[34px]">What if it runs out?</p>
               <p className="mt-2 max-w-[30em] text-mist">
-                Mark a dish as sold out and it leaves the customer&apos;s menu straight away.
+                Add a {LIMITED_DISH} to the order. Then be the owner and mark it as sold out before
+                you send.
               </p>
             </div>
             <button
@@ -208,21 +224,22 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
 function Step({
   label,
   onClick,
-  disabled,
+  off,
   children,
 }: {
   label: string;
   onClick: () => void;
-  disabled: boolean;
+  off: boolean;
   children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
-      onClick={onClick}
-      disabled={disabled}
-      className="size-11 rounded-sm border-2 border-[#6b75a0] text-2xl leading-none font-semibold hover:border-navy hover:bg-[#edf0fa] active:translate-y-px disabled:border-[#cdd4ea] disabled:bg-transparent disabled:text-[#6b75a0]"
+      // Not "disabled": that would drop keyboard focus the moment a quantity reaches zero.
+      aria-disabled={off}
+      onClick={off ? undefined : onClick}
+      className="size-11 rounded-sm border-2 border-[#6b75a0] text-2xl leading-none font-semibold hover:border-navy hover:bg-[#edf0fa] active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:border-[#cdd4ea] aria-disabled:bg-transparent aria-disabled:text-[#6b75a0]"
     >
       {children}
     </button>
@@ -247,7 +264,7 @@ function Ticket({
 }) {
   const look = ticketLook[status];
   return (
-    <article className="bg-white text-navy">
+    <article className="bg-white text-navy [--ring:var(--color-navy)]">
       <header className={`flex items-end justify-between gap-3 px-4 pt-3 pb-2 transition-colors ${look.colour}`}>
         <h3 className="sign text-[38px] whitespace-nowrap">Meja {table}</h3>
         <p className="pb-0.5 text-right text-base leading-tight font-bold">{look.label}</p>

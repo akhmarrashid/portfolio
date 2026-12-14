@@ -26,7 +26,6 @@ The demos run in the browser with sample data. They follow the same rules as the
    {
      "title": "MenuLokal",
      "summary": "One or two sentences a shop owner would understand.",
-     "highlights": ["Up to four concrete things it does"],
      "stack": ["Laravel", "Vue 3"],
      "status": "In development",
      "order": 3

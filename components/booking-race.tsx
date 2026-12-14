@@ -31,7 +31,7 @@ export function BookingRace() {
       <button
         type="button"
         onClick={race}
-        className="min-h-14 w-full border-t-2 border-ink text-xl font-bold hover:bg-page active:translate-y-px"
+        className="min-h-14 w-full border-t-2 border-ink text-xl font-bold -outline-offset-5 hover:bg-page active:translate-y-px"
       >
         {result ? `Race again (${result.round} so far)` : "Both tap 14:00 at once"}
       </button>
