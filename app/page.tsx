@@ -1,9 +1,11 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { BookingRace } from "@/components/booking-race";
 import { OrderDemo } from "@/components/order-demo";
 import { PotSplit } from "@/components/pot-split";
 import { ThemeButton } from "@/components/theme-button";
+import networkPlusBadge from "@/images/comptia-network-plus.png";
 import counsellorDashboard from "@/images/counsellink-dashboard.png";
+import ecssBadge from "@/images/eccouncil-ecss.png";
 import menuLokalCustomer from "@/images/menulokal-customer.png";
 import menuLokalKitchen from "@/images/menulokal-kitchen.png";
 import tabungHome from "@/images/tabung-home.png";
@@ -14,35 +16,53 @@ import { getProjects, type Project } from "@/lib/projects";
 // These three have their own section below. Any other tagged repo joins the short list after them.
 const FEATURED = ["menu-lokal", "counsellink", "tabung"];
 
-const experience = [
+// Newest year first. Each year has what I worked on, then what I studied.
+const years: { year: string; work: Entry; study: Entry[] }[] = [
   {
-    title: "Junior Software Developer, Jaxer Digital",
-    when: "Jun to Sep 2025, Kuala Lumpur",
-    detail: "Laravel modules and admin dashboard features for the StudentQR platform, plus testing and debugging production code.",
+    year: "2026",
+    work: {
+      title: "Building my own projects",
+      detail:
+        "The four on this page: ordering, counselling, savings and bookings. CounselLink is a rebuild of my diploma final-year project.",
+    },
+    study: [
+      { title: "CompTIA Network+", when: "March", badge: networkPlusBadge },
+      { title: "EC-Council Certified Security Specialist", when: "March", badge: ecssBadge },
+    ],
   },
   {
-    title: "Full-Stack Developer Intern, MYCES Manufacturing",
-    when: "Jul to Oct 2024, Semenyih",
-    detail: "Vue.js form components and bug fixes with the development team.",
+    year: "2025",
+    work: {
+      title: "Junior Software Developer at Jaxer Digital",
+      when: "June to September, Kuala Lumpur",
+      detail:
+        "Built Laravel modules and admin dashboard features for the StudentQR platform, and helped test and debug code that was already in use.",
+    },
+    study: [
+      {
+        title: "Started my degree at UiTM Jasin",
+        when: "Until 2029",
+        detail:
+          "B.Sc. (Hons) Information Systems Engineering. CGPA 3.65, and president of Kelab Kepemimpinan Muda.",
+      },
+    ],
   },
-];
-
-const education = [
   {
-    title: "B.Sc. (Hons) Information Systems Engineering, UiTM Jasin",
-    when: "2025 to 2029",
-    detail: "CGPA 3.65. President of Kelab Kepemimpinan Muda.",
+    year: "2024",
+    work: {
+      title: "Full-Stack Developer Intern at MYCES Manufacturing",
+      when: "July to October, Semenyih",
+      detail: "Built Vue.js form components and fixed bugs with the development team.",
+    },
+    study: [
+      {
+        title: "Finished my diploma at Kolej Profesional MARA Beranang",
+        when: "Started in 2022",
+        detail:
+          "Computer Science. CGPA 3.74, Dean's List and the MAKA excellence award. I also headed the Helping The Homeless programme in Kuala Lumpur.",
+      },
+    ],
   },
-  {
-    title: "Diploma in Computer Science, Kolej Profesional MARA Beranang",
-    when: "2022 to 2024",
-    detail: "CGPA 3.74, Dean's List, MAKA excellence award.",
-  },
-];
-
-const certificates = [
-  { title: "CompTIA Network+ (N10-009)", when: "March 2026" },
-  { title: "EC-Council Certified Security Specialist", when: "March 2026" },
 ];
 
 export default async function Home() {
@@ -306,36 +326,54 @@ function Others({ projects }: { projects: Project[] }) {
   );
 }
 
-type Entry = { title: string; when: string; detail?: string };
+type Entry = { title: string; when?: string; detail?: string; badge?: StaticImageData };
+
+// The past gets smaller, so the eye starts at what I'm doing now.
+const yearSize = [
+  "text-[clamp(84px,11vw,168px)]",
+  "text-[clamp(68px,8.4vw,128px)]",
+  "text-[clamp(54px,6.4vw,96px)]",
+];
 
 function Background() {
   return (
-    <section id="background" aria-labelledby="background-title" className="wrap py-18 lg:py-24">
-      <h2 id="background-title" className="sr-only">
-        Background
-      </h2>
-      <div className="grid gap-12 lg:grid-cols-[1.35fr_1.35fr_1fr] lg:gap-14">
-        <Entries title="Experience" entries={experience} />
-        <Entries title="Education" entries={education} />
-        <Entries title="Certificates" entries={certificates} />
+    <section id="background" aria-labelledby="background-title" className="mt-18 bg-panel lg:mt-24">
+      <div className="wrap pt-14 pb-6 lg:pt-20 lg:pb-10">
+        <h2 id="background-title" className="sign text-[clamp(40px,5vw,64px)]">
+          How I got here
+        </h2>
+        <ol className="mt-8 lg:mt-12">
+          {years.map(({ year, work, study }, index) => (
+            <li
+              key={year}
+              className="grid gap-x-12 gap-y-6 border-t-2 border-ink py-8 md:grid-cols-2 lg:grid-cols-[minmax(0,27fr)_minmax(0,36fr)_minmax(0,36fr)] lg:gap-x-14 lg:py-10"
+            >
+              <h3 className={`sign -mt-[0.08em] -ml-[0.03em] md:col-span-2 lg:col-span-1 ${yearSize[index]}`}>{year}</h3>
+              <EntryText entry={work} />
+              <div className="space-y-5">
+                {study.map((entry) => (
+                  <EntryText key={entry.title} entry={entry} />
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
-function Entries({ title, entries }: { title: string; entries: Entry[] }) {
+function EntryText({ entry }: { entry: Entry }) {
   return (
-    <div>
-      <h3 className="sign text-[28px]">{title}</h3>
-      <ul className="mt-4 space-y-5 text-[1.125rem] leading-normal">
-        {entries.map((entry) => (
-          <li key={entry.title}>
-            <strong className="block leading-snug">{entry.title}</strong>
-            <span className="block text-[1.0625rem] text-muted">{entry.when}</span>
-            {entry.detail}
-          </li>
-        ))}
-      </ul>
+    <div className="flex items-start gap-4">
+      {entry.badge && (
+        <Image src={entry.badge} alt="" width={60} height={60} className="mt-0.5 shrink-0" />
+      )}
+      <div>
+        <h4 className="text-[1.375rem] leading-tight font-extrabold text-balance">{entry.title}</h4>
+        {entry.when && <p className="mt-1 text-[1.0625rem] text-muted">{entry.when}</p>}
+        {entry.detail && <p className="mt-2">{entry.detail}</p>}
+      </div>
     </div>
   );
 }
