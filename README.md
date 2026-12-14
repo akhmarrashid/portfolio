@@ -1,13 +1,17 @@
 # Portfolio
 
-My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. It is one static page plus one Vercel function, with no build step.
+My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. Built with Next.js, TypeScript and Tailwind CSS, and deployed on Vercel.
 
 | File | What it does |
 |---|---|
-| `index.html` | The page. The project list in it is the fallback shown before, or without, the live data |
-| `style.css` | Light and dark themes. The reason for each design choice is noted at the top |
-| `app.js` | Theme toggle, and loads the live project list |
-| `api/projects.js` | Lists my GitHub repos tagged `portfolio` and caches the result for an hour |
+| `app/page.tsx` | The page and its text |
+| `app/layout.tsx` | The `<html>` frame, title and description |
+| `app/globals.css` | Colours for light and dark, with the reason for each design choice |
+| `components/project-entry.tsx` | One project in the Work list |
+| `components/theme-button.tsx` | The light and dark button, the only part that needs JavaScript in the browser |
+| `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
+| `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
+| `lib/contact.ts` | The email address shown on the page |
 
 ## How the Work section updates itself
 
@@ -26,12 +30,11 @@ My portfolio site, at https://portfolio-v1-azure-nine.vercel.app. It is one stat
    ```
 
    Without the file, the site uses the repo description and topics.
-3. Push. The site picks up the change within an hour, with no redeploy.
+3. Push. No redeploy is needed. The page is cached and refreshed at most once a minute: the first visit after that can still show the old version while the new one is made, and the next visit shows the new one.
 
-- "Updated" shows the date of the last commit that wasn't a `portfolio.json` change. Start those commit messages with "portfolio.json".
+- "Updated" and "Last worked on" use the last commit that wasn't a `portfolio.json` change. Start those commit messages with "portfolio.json".
 - Private repos never get a source link. To link a live version, set the repo's **Website** field.
 - To change the order, change `order` (lower numbers show first).
-- When the project list changes a lot, update the fallback list in `index.html` too.
 
 ## Deploy
 
@@ -39,18 +42,17 @@ One-time setup:
 
 1. Create a GitHub **fine-grained token**: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Set Repository access to *All repositories*, and Permissions to **Contents: Read-only** (Metadata read-only is added automatically).
 2. In Vercel → this project → Settings → Environment Variables, add `GITHUB_TOKEN` with that token for Production and Preview.
-3. Redeploy once so the function picks up the token.
 
-After that, pushing to `main` deploys the live site, and pushing any other branch gives a preview URL.
+After that, pushing to `main` deploys the live site, and pushing any other branch gives a preview URL. Without the token, the site still builds and shows the saved list.
 
 ## Run it locally
 
-Install the Vercel CLI, then run it with your token:
-
 ```bash
-npm i -g vercel
+npm install
 ```
 
 ```bash
-vercel dev
+npm run dev
 ```
+
+Open http://localhost:3000. To see live projects locally, put `GITHUB_TOKEN=your-token` in a file called `.env.local`, which Git ignores.
