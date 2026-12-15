@@ -10,8 +10,8 @@ import portrait from "@/images/akhmar.jpg";
 import menuLokalCustomer from "@/images/menulokal-customer.png";
 import menuLokalKitchen from "@/images/menulokal-kitchen.png";
 import tabungHome from "@/images/tabung-home.png";
-import { EMAIL } from "@/lib/contact";
 import { formatDate } from "@/lib/format-date";
+import { availability, education, jobs, links, skills } from "@/lib/profile";
 import { getProjects, type Project } from "@/lib/projects";
 
 // These three have their own section below. Any other tagged repo joins the short list after them.
@@ -25,8 +25,8 @@ const years: { year: string; work: Entry[]; study: Entry[] }[] = [
       {
         title: "Founded Arkoda",
         when: "December",
-        detail: "My own small software company.",
-        link: { href: "https://arkoda.my", text: "arkoda.my" },
+        detail: jobs.arkoda.detail,
+        link: { href: links.arkoda, text: "arkoda.my" },
       },
       {
         title: "Building my own projects",
@@ -43,23 +43,21 @@ const years: { year: string; work: Entry[]; study: Entry[] }[] = [
     year: "2025",
     work: [
       {
-        title: "Junior Software Developer at StudentQR (Jaxer Digital)",
+        title: `${jobs.studentqr.role} at ${jobs.studentqr.org}`,
         when: "June to September, Damansara",
-        detail:
-          "Built features in Laravel and PHP for the StudentQR platform, including admin dashboard work, and helped test and debug code that was already in use.",
+        detail: jobs.studentqr.detail,
       },
     ],
     study: [
       {
         title: "Started my degree at UiTM",
         when: "September, until 2029",
-        detail: "B.Sc. (Hons) Information Systems Engineering, at UiTM Jasin. CGPA 3.65.",
+        detail: `${education.uitm.title}, at ${education.uitm.org}. ${education.uitm.detail}`,
       },
       {
-        title: "Cybersecurity course with Excelerate",
+        title: education.excelerate.title,
         when: "April to May",
-        detail:
-          "Network security, penetration testing and digital forensics, for the EC-Council Certified Security Specialist exam. I passed it in March 2026.",
+        detail: education.excelerate.detail,
       },
     ],
   },
@@ -67,18 +65,16 @@ const years: { year: string; work: Entry[]; study: Entry[] }[] = [
     year: "2024",
     work: [
       {
-        title: "Full-Stack Developer at MYCES Manufacturing",
+        title: `${jobs.myces.role} at ${jobs.myces.org}`,
         when: "July to October, Semenyih",
-        detail:
-          "Worked on their facilities management system, web and mobile: turned paper forms into digital ones in Vue.js and Quasar, built Grafana charts, fixed bugs, and ran acceptance testing with the client.",
+        detail: jobs.myces.detail,
       },
     ],
     study: [
       {
         title: "Finished my diploma at Kolej Profesional MARA Beranang",
         when: "October, started in 2022",
-        detail:
-          "Computer Science. CGPA 3.74, Dean's List and the MAKA excellence award. I also headed the Helping The Homeless programme in Kuala Lumpur.",
+        detail: `Computer Science. ${education.kpm.detail}`,
       },
     ],
   },
@@ -105,21 +101,24 @@ export default async function Home() {
         <OrderDemo>
           <div>
             <h1 id="intro-title" className="sign text-[clamp(42px,12.4vw,84px)] lg:text-[clamp(56px,6.4vw,100px)]">
-              I build ordering and booking systems for small Malaysian shops.
+              I build apps from the database to the screen.
             </h1>
             <p className="mt-4 max-w-[34em] lg:mt-6">
-              I&apos;m Akhmar, a full-stack developer from Johor, a student at UiTM, and the founder of
-              Arkoda. I believe software for a small shop should be simple. These are my own
-              projects, still in development. I&apos;m open to freelance and part-time work.
+              I&apos;m Akhmar, a full-stack developer from Johor studying Information Systems
+              Engineering at UiTM. I work in Laravel and Vue on the web, FastAPI on the server and
+              SwiftUI on iOS. I believe software should be simple.
             </p>
+            <p className="mt-3 max-w-[34em] font-bold text-balance">{availability}</p>
             <a
-              href="#contact"
-              className="mt-6 hidden min-h-13 items-center md:inline-flex rounded-sm bg-white px-6 text-xl font-bold text-navy underline-offset-4 hover:underline active:translate-y-px"
+              href="/resume.pdf"
+              className="mt-6 inline-flex min-h-13 items-center rounded-sm bg-white px-6 text-xl font-bold text-navy underline-offset-4 hover:underline active:translate-y-px"
             >
-              Talk to me about your shop
+              See my resume (PDF)
             </a>
           </div>
         </OrderDemo>
+
+        <Skills />
 
         <div id="work">
           {menuLokal && <MenuLokal project={menuLokal} />}
@@ -155,6 +154,9 @@ function Header() {
           <a href="#background" className={`${link} max-md:hidden`}>
             Background
           </a>
+          <a href="/resume.pdf" className={`${link} max-md:hidden`}>
+            Resume
+          </a>
           <a href="#contact" className={link}>
             Contact
           </a>
@@ -162,6 +164,24 @@ function Header() {
         </nav>
       </div>
     </header>
+  );
+}
+
+function Skills() {
+  return (
+    <section aria-labelledby="skills" className="wrap pt-12 lg:pt-16">
+      <h2 id="skills" className="sr-only">
+        What I work with
+      </h2>
+      <dl className="grid gap-x-10 gap-y-6 border-b-2 border-ink pb-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.25fr_0.9fr_0.6fr] lg:pb-12">
+        {skills.map(({ group, items }) => (
+          <div key={group}>
+            <dt className="text-[1.0625rem] text-muted">{group}</dt>
+            <dd className="mt-1 text-[1.25rem] leading-snug font-bold">{items.join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -419,7 +439,7 @@ function Contact() {
       <div className="wrap pt-16 pb-10 lg:pt-24">
         <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
           <h2 id="contact-title" className="sign max-w-[11em] text-[clamp(50px,9vw,128px)]">
-            What does your shop still do by hand?
+            Looking for a <span className="whitespace-nowrap">part-time</span> developer or an intern?
           </h2>
           <Image
             src={portrait}
@@ -431,28 +451,35 @@ function Contact() {
         <div className="mt-10 grid gap-9 text-xl md:grid-cols-2 lg:mt-14 lg:gap-14">
           <div>
             <p className="max-w-[26em]">
-              Orders on paper, bookings over WhatsApp, a notebook of who owes what. Tell me, and
-              I&apos;ll say honestly whether software would help.
+              Email me. I can work part-time during the semester, or take an internship from July to
+              September. The code here is private, but I&apos;m happy to walk you through any of it
+              on a call.
             </p>
-            {EMAIL && (
-              <a className={`${link} mt-2 text-2xl lg:text-[32px]`} href={`mailto:${EMAIL}?subject=About%20my%20shop`}>
-                {EMAIL}
+            {links.email && (
+              <a className={`${link} mt-2 text-2xl lg:text-[32px]`} href={`mailto:${links.email}`}>
+                {links.email}
               </a>
             )}
-          </div>
-          <div>
-            <p className="max-w-[26em]">
-              Looking for a part-time or freelance developer? The code for these projects is
-              private, but I&apos;m happy to walk you through any of it on a call.
-            </p>
             <p className="mt-2 flex flex-wrap gap-x-8">
-              <a className={link} href="https://www.linkedin.com/in/akhmarrashid-dev/">
+              <a className={link} href="/resume.pdf">
+                Resume (PDF)
+              </a>
+              <a className={link} href={links.linkedin}>
                 LinkedIn
               </a>
-              <a className={link} href="https://github.com/akhmarrashid">
+              <a className={link} href={links.github}>
                 GitHub
               </a>
             </p>
+          </div>
+          <div>
+            <p className="max-w-[26em]">
+              Need software for your shop or business instead? That&apos;s what my company, Arkoda,
+              is for.
+            </p>
+            <a className={`${link} mt-2`} href={links.arkoda}>
+              arkoda.my
+            </a>
           </div>
         </div>
         <footer className="mt-16 border-t-2 border-current pt-5 text-[1.0625rem]">

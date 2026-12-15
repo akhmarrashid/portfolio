@@ -13,7 +13,9 @@ My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeS
 | `lib/order.ts`, `lib/split.ts` | The rules behind the demos, kept apart from the screens |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
-| `lib/contact.ts` | The email address shown on the page |
+| `lib/profile.ts` | Jobs, education, skills and links, used by the page and the resume |
+| `lib/contact.ts` | The email address shown on the page and the resume |
+| `app/resume/page.tsx` | The one-page resume. `public/resume.pdf` is this page printed to PDF |
 
 The demos run in the browser with sample data. They follow the same rules as the real projects, but they don't connect to them.
 
@@ -60,3 +62,7 @@ npm run dev
 ```
 
 Open http://localhost:3000. To see live projects locally, put `GITHUB_TOKEN=your-token` in a file called `.env.local`, which Git ignores.
+
+## Update the resume PDF
+
+Change the facts in `lib/profile.ts`, run `npm run dev`, open http://localhost:3000/resume, and print it to PDF (A4, no headers or footers). Save it over `public/resume.pdf`.
