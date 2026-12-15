@@ -171,34 +171,32 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
         <h2 className="sr-only">The kitchen</h2>
         {/* The rail the tickets hang from. */}
         <div className="relative z-10 h-3 bg-[#8c97c2]" />
-        <div className="wrap grid gap-5 pb-9 sm:grid-cols-2 lg:grid-cols-[300px_340px_1fr]">
-          {/* On a phone table 7 comes first, right under the menu that sent it. */}
+        <div className="wrap grid items-start gap-5 pb-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(3,minmax(0,280px))_1fr]">
+          {/* Other tables are already waiting, so table 7 joins a real queue instead of an empty box. */}
           <div className="overflow-hidden max-sm:order-last">
             <Ticket table={3} status="cooking" lines={[{ name: "Soto Campur", quantity: 1 }, { name: "Milo Ais", quantity: 1 }]} />
           </div>
-          <div ref={ticketSlot} className="scroll-mb-4 overflow-hidden">
-            {order ? (
+          <div className="overflow-hidden max-sm:hidden">
+            <Ticket table={12} status="new" lines={[{ name: "Soto Daging", quantity: 2 }, { name: "Sirap Bandung", quantity: 2 }]} />
+          </div>
+          {/* On a phone table 7 comes first, right under the menu that sent it. */}
+          <div ref={ticketSlot} className="scroll-mb-4 overflow-hidden empty:hidden">
+            {order && (
               <div className="ticket-in">
                 <Ticket table={7} status={order.status} lines={order.lines}>
                   <button
                     ref={ticketButton}
                     type="button"
                     onClick={advance}
-                    className="mx-4 mb-4 min-h-12 rounded-sm bg-navy px-5 font-bold text-white hover:bg-[#26315f] active:translate-y-px"
+                    className="mx-4 mb-4 min-h-12 rounded-sm bg-navy px-4 font-bold whitespace-nowrap text-white hover:bg-[#26315f] active:translate-y-px"
                   >
                     {order.status === "new" ? "Mula Masak (start cooking)" : "Dah Siap (ready)"}
                   </button>
                 </Ticket>
               </div>
-            ) : (
-              <p className="flex h-full min-h-40 items-center border-2 border-t-0 border-dashed border-[#5a6698] p-5 text-mist">
-                {board.now === "ready"
-                  ? "Table 7 is done, so its ticket is gone."
-                  : "Table 7's ticket lands here."}
-              </p>
             )}
           </div>
-          <div className="flex flex-col justify-between gap-5 pt-6 max-sm:order-last sm:col-span-2 lg:col-span-1 lg:pl-8">
+          <div className="flex flex-col justify-between gap-5 pt-6 max-sm:order-last sm:col-span-2 lg:col-span-3 xl:col-span-1 xl:col-start-4 xl:row-start-1 xl:pl-8">
             <div>
               <p className="sign text-[34px]">What if it runs out?</p>
               <p className="mt-2 max-w-[30em] text-mist">
@@ -267,7 +265,7 @@ function Ticket({
     <article className="bg-white text-navy [--ring:var(--color-navy)]">
       <header className={`flex items-end justify-between gap-3 px-4 pt-3 pb-2 transition-colors ${look.colour}`}>
         <h3 className="sign text-[38px] whitespace-nowrap">Meja {table}</h3>
-        <p className="pb-0.5 text-right text-base leading-tight font-bold">{look.label}</p>
+        <p className="pb-0.5 text-right text-[0.9375rem] leading-tight font-bold">{look.label}</p>
       </header>
       <ul className="px-4 py-2.5">
         {lines.map((line) => (

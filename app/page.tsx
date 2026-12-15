@@ -6,6 +6,7 @@ import { ThemeButton } from "@/components/theme-button";
 import networkPlusBadge from "@/images/comptia-network-plus.png";
 import counsellorDashboard from "@/images/counsellink-dashboard.png";
 import ecssBadge from "@/images/eccouncil-ecss.png";
+import portrait from "@/images/akhmar.jpg";
 import menuLokalCustomer from "@/images/menulokal-customer.png";
 import menuLokalKitchen from "@/images/menulokal-kitchen.png";
 import tabungHome from "@/images/tabung-home.png";
@@ -17,14 +18,22 @@ import { getProjects, type Project } from "@/lib/projects";
 const FEATURED = ["menu-lokal", "counsellink", "tabung"];
 
 // Newest year first. Each year has what I worked on, then what I studied.
-const years: { year: string; work: Entry; study: Entry[] }[] = [
+const years: { year: string; work: Entry[]; study: Entry[] }[] = [
   {
     year: "2026",
-    work: {
-      title: "Building my own projects",
-      detail:
-        "The four on this page: ordering, counselling, savings and bookings. CounselLink is a rebuild of my diploma final-year project.",
-    },
+    work: [
+      {
+        title: "Founded Arkoda",
+        when: "December",
+        detail: "My own small software company.",
+        link: { href: "https://arkoda.my", text: "arkoda.my" },
+      },
+      {
+        title: "Building my own projects",
+        detail:
+          "The four on this page: ordering, counselling, savings and bookings. CounselLink is a rebuild of my diploma final-year project.",
+      },
+    ],
     study: [
       { title: "CompTIA Network+", when: "March", badge: networkPlusBadge },
       { title: "EC-Council Certified Security Specialist", when: "March", badge: ecssBadge },
@@ -32,32 +41,42 @@ const years: { year: string; work: Entry; study: Entry[] }[] = [
   },
   {
     year: "2025",
-    work: {
-      title: "Junior Software Developer at Jaxer Digital",
-      when: "June to September, Kuala Lumpur",
-      detail:
-        "Built Laravel modules and admin dashboard features for the StudentQR platform, and helped test and debug code that was already in use.",
-    },
+    work: [
+      {
+        title: "Junior Software Developer at StudentQR (Jaxer Digital)",
+        when: "June to September, Damansara",
+        detail:
+          "Built features in Laravel and PHP for the StudentQR platform, including admin dashboard work, and helped test and debug code that was already in use.",
+      },
+    ],
     study: [
       {
-        title: "Started my degree at UiTM Jasin",
-        when: "Until 2029",
+        title: "Started my degree at UiTM",
+        when: "September, until 2029",
+        detail: "B.Sc. (Hons) Information Systems Engineering, at UiTM Jasin. CGPA 3.65.",
+      },
+      {
+        title: "Cybersecurity course with Excelerate",
+        when: "April to May",
         detail:
-          "B.Sc. (Hons) Information Systems Engineering. CGPA 3.65, and president of Kelab Kepemimpinan Muda.",
+          "Network security, penetration testing and digital forensics, for the EC-Council Certified Security Specialist exam. I passed it in March 2026.",
       },
     ],
   },
   {
     year: "2024",
-    work: {
-      title: "Full-Stack Developer Intern at MYCES Manufacturing",
-      when: "July to October, Semenyih",
-      detail: "Built Vue.js form components and fixed bugs with the development team.",
-    },
+    work: [
+      {
+        title: "Full-Stack Developer at MYCES Manufacturing",
+        when: "July to October, Semenyih",
+        detail:
+          "Worked on their facilities management system, web and mobile: turned paper forms into digital ones in Vue.js and Quasar, built Grafana charts, fixed bugs, and ran acceptance testing with the client.",
+      },
+    ],
     study: [
       {
         title: "Finished my diploma at Kolej Profesional MARA Beranang",
-        when: "Started in 2022",
+        when: "October, started in 2022",
         detail:
           "Computer Science. CGPA 3.74, Dean's List and the MAKA excellence award. I also headed the Helping The Homeless programme in Kuala Lumpur.",
       },
@@ -89,9 +108,9 @@ export default async function Home() {
               I build ordering and booking systems for small Malaysian shops.
             </h1>
             <p className="mt-4 max-w-[34em] lg:mt-6">
-              I&apos;m Akhmar, a full-stack developer from Johor and a student at UiTM. These are my
-              own projects, still in development. I take freelance work, and I&apos;m open to
-              internships.
+              I&apos;m Akhmar, a full-stack developer from Johor, a student at UiTM, and the founder of
+              Arkoda. I believe software for a small shop should be simple. These are my own
+              projects, still in development. I&apos;m open to freelance and part-time work.
             </p>
             <a
               href="#contact"
@@ -230,13 +249,13 @@ function MenuLokal({ project }: { project: Project }) {
       </figure>
 
       <div className="mt-10 grid gap-8 md:grid-cols-2 lg:gap-14">
-        <Note title="The hard part">
+        <Note title="Why I built it">
+          A friend asked me to build an ordering system for his parents&apos; business. They decided
+          to have family do it instead, but I kept building it anyway.
+        </Note>
+        <Note title="The challenge">
           The phone&apos;s prices are never trusted. The server works out the total again and checks
           every dish, so one that sold out while someone was choosing is refused, not cooked.
-        </Note>
-        <Note title="Still to do">
-          It&apos;s built for one restaurant at a time for now. Next come several restaurants, then
-          payment.
         </Note>
       </div>
     </section>
@@ -256,7 +275,7 @@ function CounselLink({ project }: { project: Project }) {
             <Progress project={project} />
             <Links project={project} />
           </div>
-          <Note title="The hard part">
+          <Note title="The challenge">
             Two students tap the same time at the same moment. PostgreSQL itself refuses the second
             booking, so it can&apos;t slip through a gap in my code.
           </Note>
@@ -326,7 +345,13 @@ function Others({ projects }: { projects: Project[] }) {
   );
 }
 
-type Entry = { title: string; when?: string; detail?: string; badge?: StaticImageData };
+type Entry = {
+  title: string;
+  when?: string;
+  detail?: string;
+  badge?: StaticImageData;
+  link?: { href: string; text: string };
+};
 
 // The past gets smaller, so the eye starts at what I'm doing now.
 const yearSize = [
@@ -349,7 +374,11 @@ function Background() {
               className="grid gap-x-12 gap-y-6 border-t-2 border-ink py-8 md:grid-cols-2 lg:grid-cols-[minmax(0,27fr)_minmax(0,36fr)_minmax(0,36fr)] lg:gap-x-14 lg:py-10"
             >
               <h3 className={`sign -mt-[0.08em] -ml-[0.03em] md:col-span-2 lg:col-span-1 ${yearSize[index]}`}>{year}</h3>
-              <EntryText entry={work} />
+              <div className="space-y-6">
+                {work.map((entry) => (
+                  <EntryText key={entry.title} entry={entry} />
+                ))}
+              </div>
               <div className="space-y-5">
                 {study.map((entry) => (
                   <EntryText key={entry.title} entry={entry} />
@@ -373,6 +402,11 @@ function EntryText({ entry }: { entry: Entry }) {
         <h4 className="text-[1.375rem] leading-tight font-extrabold text-balance">{entry.title}</h4>
         {entry.when && <p className="mt-1 text-[1.0625rem] text-muted">{entry.when}</p>}
         {entry.detail && <p className="mt-2">{entry.detail}</p>}
+        {entry.link && (
+          <a className="mt-1 inline-block py-2 font-semibold underline underline-offset-4 hover:decoration-2" href={entry.link.href}>
+            {entry.link.text}
+          </a>
+        )}
       </div>
     </div>
   );
@@ -383,9 +417,17 @@ function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-idle text-white [--ring:white]">
       <div className="wrap pt-16 pb-10 lg:pt-24">
-        <h2 id="contact-title" className="sign max-w-[11em] text-[clamp(50px,10vw,136px)]">
-          What does your shop still do by hand?
-        </h2>
+        <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
+          <h2 id="contact-title" className="sign max-w-[11em] text-[clamp(50px,9vw,128px)]">
+            What does your shop still do by hand?
+          </h2>
+          <Image
+            src={portrait}
+            alt="Akhmar Rashid"
+            sizes="(max-width: 767px) 160px, 280px"
+            className="h-auto w-40 rounded-md max-md:order-first md:w-full"
+          />
+        </div>
         <div className="mt-10 grid gap-9 text-xl md:grid-cols-2 lg:mt-14 lg:gap-14">
           <div>
             <p className="max-w-[26em]">
@@ -400,8 +442,8 @@ function Contact() {
           </div>
           <div>
             <p className="max-w-[26em]">
-              Hiring an intern? The code for these projects is private, but I&apos;m happy to walk
-              you through any of it on a call.
+              Looking for a part-time or freelance developer? The code for these projects is
+              private, but I&apos;m happy to walk you through any of it on a call.
             </p>
             <p className="mt-2 flex flex-wrap gap-x-8">
               <a className={link} href="https://www.linkedin.com/in/akhmarrashid-dev/">
