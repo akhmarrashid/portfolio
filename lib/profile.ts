@@ -11,13 +11,13 @@ export const links = {
 };
 
 export const availability =
-  "Open to part-time work, and to internships in my semester break, July to September.";
+  "Open to part-time work during the semester, and to internships in my semester break, July to September.";
 
 export const skills = [
-  { group: "Web", items: ["Laravel", "PHP", "Vue 3", "Nuxt", "JavaScript", "Tailwind CSS"] },
+  { group: "Web", items: ["Laravel", "PHP", "Vue 3", "Nuxt", "Quasar", "JavaScript", "Tailwind CSS"] },
   { group: "Back end and data", items: ["FastAPI", "Python", "PostgreSQL", "MySQL", "REST APIs"] },
   { group: "iOS", items: ["Swift", "SwiftUI", "SwiftData"] },
-  { group: "Tools", items: ["Git", "Docker"] },
+  { group: "Tools", items: ["Git", "Docker", "Grafana"] },
 ];
 
 export const languages = "Malay (native), English (professional), Chinese and Japanese (elementary)";
@@ -28,7 +28,7 @@ export const jobs = {
     org: "Arkoda",
     when: "December 2026 to now",
     place: "Malaysia",
-    detail: "My own small software company.",
+    detail: "My own small software company, making websites and booking or ordering systems for small businesses.",
   },
   studentqr: {
     role: "Junior Software Developer",
@@ -44,13 +44,13 @@ export const jobs = {
     when: "July to October 2024",
     place: "Semenyih, Selangor",
     detail:
-      "Worked on their facilities management system, web and mobile: turned paper forms into digital ones in Vue.js and Quasar, built Grafana charts, fixed bugs, and ran acceptance testing with the client.",
+      "Worked on their facilities management system, web and mobile: turned paper forms into digital ones in Vue.js and Quasar, built Grafana charts, fixed bugs, and took part in acceptance testing with the client.",
   },
 };
 
 export const education = {
   uitm: {
-    title: "B.Sc. (Hons) Information Systems Engineering",
+    title: "Bachelor's degree (Hons) in Information Systems Engineering",
     org: "UiTM Jasin",
     when: "September 2025 to March 2029",
     detail: "CGPA 3.65.",
@@ -93,11 +93,11 @@ export const resumeProjects = [
     title: "Tabung",
     stack: "Swift, SwiftUI, SwiftData",
     detail:
-      "An iPhone app that splits one bank balance into savings pots. Balances are worked out from the transaction history, never typed in, with 222 passing tests.",
+      "An iPhone app that splits one bank balance into savings pots. Pot balances are worked out from the transaction history, never typed in. It has over 200 tests.",
   },
   {
     title: "SlotSenang",
     stack: "FastAPI, Nuxt 3, Supabase",
-    detail: "A prototype of booking pages for barbershops and clinics. The time slots skip Friday prayers.",
+    detail: "Booking pages for barbershops and clinics that keep Friday prayer time free. A prototype: you can't finish a booking through it yet.",
   },
 ];

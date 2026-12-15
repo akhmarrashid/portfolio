@@ -12,7 +12,8 @@ import {
 
 export const metadata: Metadata = { title: "Akhmar Rashid, resume" };
 
-// One A4 page. public/resume.pdf is this page printed to PDF, so run that again after a change here.
+// One A4 page. The text is in Arial because resume scanners split some words in the web font.
+// public/resume.pdf is this page printed to PDF, so run that again after a change here.
 export default function Resume() {
   const contacts = [
     { text: links.email, href: `mailto:${links.email}` },
@@ -22,10 +23,10 @@ export default function Resume() {
   ];
 
   return (
-    <main className="mx-auto min-h-screen max-w-[210mm] bg-white px-[15mm] py-[12mm] text-[13.5px] leading-[1.45] text-navy scheme-light [--ring:var(--color-navy)] print:min-h-0 print:p-0">
+    <main className="mx-auto min-h-screen max-w-[210mm] bg-white px-[15mm] py-[12mm] [font-family:Arial,Helvetica,sans-serif] text-[12px] leading-[1.42] text-navy scheme-light [--ring:var(--color-navy)] print:min-h-0 print:p-0">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-[3px] border-navy pb-3">
         <div>
-          <h1 className="sign text-[46px]">Akhmar Rashid</h1>
+          <h1 className="sign font-sans text-[46px]">Akhmar Rashid</h1>
           <p className="mt-1.5 text-[15px] font-bold">Full-stack developer, Johor, Malaysia</p>
         </div>
         <ul className="text-right max-sm:text-left">
@@ -39,7 +40,7 @@ export default function Resume() {
         </ul>
       </header>
 
-      <p className="mt-3 text-[14px]">
+      <p className="mt-3 text-[12.5px]">
         Information Systems Engineering student at UiTM who builds web and iOS apps from the database
         to the screen. <strong>{availability}</strong>
       </p>
@@ -56,14 +57,15 @@ export default function Resume() {
       </Part>
 
       <Part title="Experience">
-        {[jobs.arkoda, jobs.studentqr, jobs.myces].map((job) => (
+        {[jobs.studentqr, jobs.myces, jobs.arkoda].map((job) => (
           <Item key={job.org} title={`${job.role}, ${job.org}`} when={job.when}>
             {job.detail}
           </Item>
         ))}
       </Part>
 
-      <Part title="Projects, my own and still in development">
+      <Part title="Projects">
+        <p className="text-[#4a5374]">My own projects, all still in development.</p>
         {resumeProjects.map((project) => (
           <Item key={project.title} title={project.title} when={project.stack}>
             {project.detail}
@@ -79,7 +81,7 @@ export default function Resume() {
         ))}
       </Part>
 
-      <div className="grid grid-cols-2 gap-x-8">
+      <div className="grid grid-cols-[1.35fr_1fr] gap-x-8">
         <Part title="Certificates">
           {certificates.map(({ title, when }) => (
             <p key={title}>
@@ -98,7 +100,7 @@ export default function Resume() {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-3.5">
-      <h2 className="sign text-[19px]">{title}</h2>
+      <h2 className="sign font-sans text-[19px]">{title}</h2>
       <div className="mt-1.5 space-y-1.5">{children}</div>
     </section>
   );
