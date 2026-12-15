@@ -124,3 +124,15 @@
     transform: none;
   }
 }
+
+/* The resume prints on one A4 page. */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}
