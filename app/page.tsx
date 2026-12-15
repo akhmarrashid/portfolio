@@ -147,11 +147,11 @@ function Header() {
   const link = "px-2 py-2.5 font-semibold underline-offset-[6px] hover:underline sm:px-3";
   return (
     <header className="sticky top-0 z-30 border-b-4 border-(--board) bg-night text-white transition-colors duration-300 [--ring:white] motion-reduce:transition-none">
-      <div className="wrap flex min-h-15 items-center justify-between gap-2">
+      <div className="wrap flex min-h-15 flex-wrap items-center justify-between gap-x-2">
         <a href="#top" className="py-2.5 text-lg font-extrabold whitespace-nowrap sm:text-xl">
           Akhmar Rashid
         </a>
-        <nav aria-label="Sections" className="flex items-center">
+        <nav aria-label="Sections" className="flex flex-wrap items-center">
           <SectionLinks className={link} />
           <ThemeButton />
         </nav>
@@ -240,8 +240,9 @@ function MenuLokal({ project }: { project: Project }) {
       </div>
 
       <figure className="mt-9 lg:mt-12">
-        <div className="grid items-end gap-x-4 gap-y-8 md:grid-cols-[minmax(0,27fr)_minmax(0,96fr)] lg:gap-6">
+        <div className="grid items-end gap-x-4 gap-y-16 md:grid-cols-[minmax(0,27fr)_minmax(0,96fr)] lg:gap-6">
           <Zoom
+            kind="phone"
             src={menuLokalCustomer}
             alt="MenuLokal on a customer's phone: the menu for table 7, with two items chosen"
             className="max-md:max-w-60"
@@ -250,6 +251,7 @@ function MenuLokal({ project }: { project: Project }) {
             <Image src={menuLokalCustomer} alt="" sizes="(max-width: 767px) 240px, 290px" className="h-auto w-full" />
           </Zoom>
           <Zoom
+            kind="screen"
             src={menuLokalKitchen}
             alt="MenuLokal's kitchen screen: six orders, each with its table, dishes and status"
             frame="rounded-md border-2 border-edge max-md:aspect-[4/3]"
@@ -262,7 +264,7 @@ function MenuLokal({ project }: { project: Project }) {
             />
           </Zoom>
         </div>
-        <figcaption className="mt-7 text-[1.0625rem] text-muted">
+        <figcaption className="mt-3 text-[1.0625rem] text-muted md:text-right">
           The real thing: the customer&apos;s phone and the kitchen&apos;s screen, with sample orders
         </figcaption>
       </figure>
@@ -306,6 +308,7 @@ function CounselLink({ project }: { project: Project }) {
             The counsellor&apos;s dashboard, with a made-up college and students
           </figcaption>
           <Zoom
+            kind="screen"
             src={counsellorDashboard}
             alt="CounselLink dashboard: sessions this week, students who need a follow-up, and a chart of the last 12 weeks"
             frame="rounded-t-md border-2 border-b-0 border-edge max-md:aspect-square"
@@ -327,6 +330,7 @@ function Tabung({ project }: { project: Project }) {
   return (
     <section aria-labelledby="tabung" className="wrap grid gap-10 py-16 md:grid-cols-[230px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-20">
       <Zoom
+        kind="phone"
         src={tabungHome}
         alt="Tabung on an iPhone, showing one savings account split into a car pot and a house pot"
         className="w-full max-w-[230px] self-center max-md:order-last lg:max-w-none"
@@ -440,8 +444,8 @@ function EntryText({ entry }: { entry: Entry }) {
 function Contact() {
   const link = "inline-block py-2.5 font-bold underline decoration-2 underline-offset-[5px] hover:decoration-4 wrap-anywhere";
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-idle text-white [--ring:white]">
-      <div className="wrap pt-16 pb-10 lg:pt-24">
+    <section id="contact" aria-labelledby="contact-title" className="min-h-[70svh] bg-idle text-white [--ring:white]">
+      <div className="wrap pt-10 pb-10 md:pt-16 lg:pt-24">
         <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
           <h2 id="contact-title" className="sign max-w-[11em] text-[clamp(50px,9vw,128px)]">
             Looking for a <span className="whitespace-nowrap">part-time</span> developer or an intern?
@@ -449,11 +453,11 @@ function Contact() {
           <Image
             src={portrait}
             alt="Akhmar Rashid"
-            sizes="(max-width: 767px) 160px, 280px"
-            className="h-auto w-40 rounded-md max-md:order-first md:w-full"
+            sizes="(max-width: 767px) 112px, 280px"
+            className="h-auto w-28 rounded-md max-md:order-first md:w-full"
           />
         </div>
-        <div className="mt-10 grid gap-9 text-xl md:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_280px] lg:gap-14">
+        <div className="mt-7 grid gap-9 text-xl md:mt-10 md:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_280px] lg:gap-14">
           <div>
             <p className="max-w-[26em]">
               Email me. I can work part-time during the semester, or take an internship from July to

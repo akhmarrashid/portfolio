@@ -40,6 +40,8 @@
     --ring: var(--color-ink);
     color-scheme: light dark;
     scroll-padding-top: 64px;
+    /* Keeps the scrollbar's space, so the page doesn't jump when a screenshot opens. */
+    scrollbar-gutter: stable;
   }
   html[data-theme="light"] {
     color-scheme: light;
@@ -93,6 +95,23 @@
   text-wrap: balance;
 }
 
+/* Windows high contrast removes background colours, so give buttons an edge and keep the two that carry meaning. */
+@media (forced-colors: active) {
+  button,
+  a.key {
+    border: 1px solid ButtonBorder;
+  }
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .cut-piece {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 /*
   Motion rules: the page answers a press on the next frame, and nothing makes the visitor wait.
   Things they press drop at once and ease back. Motion is used only where something really happened.
@@ -130,7 +149,7 @@
 /* The text changes colour when the rising board reaches it, not before. */
 @utility board-text {
   @media (prefers-reduced-motion: no-preference) {
-    transition: color 0s 170ms;
+    transition: color 0s 130ms;
   }
 }
 
@@ -184,14 +203,14 @@
 @utility roll-up {
   @media (prefers-reduced-motion: no-preference) {
     animation: roll 180ms ease-out backwards;
-    --from: 80%;
+    --from: 45%;
   }
 }
 
 @utility roll-down {
   @media (prefers-reduced-motion: no-preference) {
     animation: roll 180ms ease-out backwards;
-    --from: -80%;
+    --from: -45%;
   }
 }
 
@@ -215,7 +234,7 @@
   }
 }
 
-/* Booking race. The lane is 110px tall and a request is 40px. */
+/* Booking race, 620ms: the same time as TRAVEL_MS in booking-race.tsx. The lane is 110px tall and a request is 40px. */
 @utility request-wins {
   transform: translateY(-70px);
 

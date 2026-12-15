@@ -12,7 +12,8 @@ export function RollingAmount({ text, direction }: { text: string; direction: Di
       <span aria-hidden="true" className="inline-flex">
         {[...text].map((character, index) => (
           // The key changes with the digit, so a changed digit is a new element and animates once.
-          <Digit key={`${text.length - index}${character}`} character={character} direction={direction} />
+          // Digits count from the right, so RM99 to RM106 still lines up. "RM" itself never moves.
+          <Digit key={/[A-Z]/.test(character) ? character : `${text.length - index}${character}`} character={character} direction={direction} />
         ))}
       </span>
     </>

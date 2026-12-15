@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-// "Work" needs 360px of width; only the very smallest phones go without it.
+// "Work" needs about 360px. It is in rem, so it also gives way when the visitor enlarges the text.
 const LINKS = [
-  { href: "#work", text: "Work", show: "max-[359px]:hidden" },
+  { href: "#work", text: "Work", show: "max-[22.4rem]:hidden" },
   { href: "#background", text: "Background", show: "max-md:hidden" },
   { href: "/resume.pdf", text: "Resume", show: "max-md:hidden" },
   { href: "#contact", text: "Contact", show: "" },

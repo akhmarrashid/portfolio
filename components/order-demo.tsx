@@ -60,12 +60,26 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
     setCartNews(`${name}: ${next[name]}. Total ${ringgit(cartTotal(next))}.`);
   }
 
+  function isTooSoon() {
+    return Date.now() - lastChange.current < 500;
+  }
+
+  function toggleSoldOut() {
+    setTriedToSend(false);
+    setSoldOut(!soldOut);
+    // On a phone the menu is above, so bring back the part that shows what happens next.
+    if (!soldOut && cart[LIMITED_DISH]) sendButton.current?.scrollIntoView({ block: "nearest" });
+  }
+
   function send() {
+    // Ready moves focus here, so a double press on "ready" must not send a new order.
+    if (isTooSoon()) return;
     if (isRefused(cart, soldOut)) {
       setTriedToSend(true);
       return;
     }
     setTriedToSend(false);
+    setCartNews("");
     lastChange.current = Date.now();
     const lines = cartLines(cart);
     setOrder({ status: "new", lines });
@@ -81,7 +95,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
 
   function advance() {
     // "Start" and "ready" are the same button, so a double click must not skip the cooking.
-    if (Date.now() - lastChange.current < 500) return;
+    if (isTooSoon()) return;
     lastChange.current = Date.now();
 
     if (order?.status === "new") {
@@ -111,7 +125,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
       >
         <div key={board.now} className={`board-rise absolute inset-0 -z-10 ${boardColour[board.now]}`} />
         <div
-          className={`board-text wrap grid gap-x-10 gap-y-5 pt-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-9 xl:grid-cols-[minmax(0,1fr)_430px] xl:gap-x-14 ${board.now === "idle" ? "text-white [--ring:white]" : "text-navy [--ring:var(--color-navy)]"}`}
+          className={`board-text wrap grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 pt-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-9 xl:grid-cols-[minmax(0,1fr)_430px] xl:gap-x-14 ${board.now === "idle" ? "text-white [--ring:white]" : "text-navy [--ring:var(--color-navy)]"}`}
         >
           <div className="lg:pb-12">{children}</div>
 
@@ -132,6 +146,9 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                 <h2 className="sign text-[40px]">Meja 7</h2>
                 <p className="text-base leading-tight text-[#4a5374]">What the customer sees</p>
               </div>
+              <noscript>
+                <p className="pt-3 leading-snug">The demos on this page need JavaScript. Everything else works without it.</p>
+              </noscript>
               <ul>
                 {menu.map((dish) => {
                   const quantity = cart[dish.name] ?? 0;
@@ -168,7 +185,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                   );
                 })}
               </ul>
-              <div className="mt-4 flex items-center justify-between gap-4">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <p className="leading-none">
                   <span className="text-base text-[#4a5374]">Jumlah (total)</span>
                   <span className="sign mt-1 block text-[38px] tabular-nums">
@@ -179,8 +196,9 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                   ref={sendButton}
                   type="button"
                   onClick={send}
+                  onKeyDown={ignoreHeldKey}
                   disabled={total === 0 || inKitchen}
-                  className="key min-h-14 rounded-sm bg-navy px-5 text-xl font-bold whitespace-nowrap text-white hover:bg-[#26315f] disabled:bg-[#dfe4f3] disabled:text-[#4a5374]"
+                  className="key min-h-14 scroll-mt-80 rounded-sm bg-navy px-5 text-xl font-bold whitespace-nowrap text-white hover:bg-[#26315f] disabled:bg-[#dfe4f3] disabled:text-[#4a5374]"
                 >
                   {inKitchen ? "Order sent" : order ? "Order again" : "Hantar Order"}
                 </button>
@@ -235,7 +253,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                           href="#menulokal"
                           className="after-stamp py-2.5 font-bold underline underline-offset-4 hover:decoration-2"
                         >
-                          See the real app
+                          About MenuLokal
                         </a>
                       </>
                     ) : (
@@ -243,6 +261,7 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
                         ref={ticketButton}
                         type="button"
                         onClick={advance}
+                        onKeyDown={ignoreHeldKey}
                         className="key min-h-12 rounded-sm bg-navy px-4 font-bold whitespace-nowrap text-white hover:bg-[#26315f]"
                       >
                         {order.status === "new" ? "Mula Masak (start cooking)" : "Dah Siap (ready)"}
@@ -257,13 +276,17 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
             <div>
               <p className="sign text-[34px]">What if it runs out?</p>
               <p className="mt-2 max-w-[30em] text-mist">
-                Add a {LIMITED_DISH} to the order. Then be the owner and mark it as sold out before you send.
+                {!soldOut
+                  ? `Add a ${LIMITED_DISH} to the order. Then be the owner and mark it as sold out before you send.`
+                  : cart[LIMITED_DISH]
+                    ? "Now send the order and see what the kitchen says."
+                    : `Now nobody can add a ${LIMITED_DISH}. Mark it as available to try again.`}
               </p>
             </div>
             <button
               type="button"
               aria-pressed={soldOut}
-              onClick={() => setSoldOut((current) => !current)}
+              onClick={toggleSoldOut}
               className="key min-h-12 self-start rounded-sm border-2 border-[#8c97c2] px-5 font-semibold hover:border-white"
             >
               {LIMITED_DISH}: {soldOut ? "Habis (sold out)" : "Ada (available)"}
@@ -273,6 +296,11 @@ export function OrderDemo({ children }: { children: React.ReactNode }) {
       </section>
     </>
   );
+}
+
+// Holding Enter would otherwise press the button again and again.
+function ignoreHeldKey(event: React.KeyboardEvent) {
+  if (event.repeat) event.preventDefault();
 }
 
 function Message({ board }: { board: Board }) {
@@ -329,7 +357,7 @@ function Ticket({
   const look = ticketLook[status];
   return (
     <article className="bg-white text-navy [--ring:var(--color-navy)]">
-      <header className={`flex items-end justify-between gap-3 px-4 pt-3 pb-2 ${look.colour}`}>
+      <header className={`flex min-h-15 items-end justify-between gap-3 px-4 pt-3 pb-2 ${look.colour}`}>
         <h3 className="sign text-[38px] whitespace-nowrap">Meja {table}</h3>
         <p className="pb-0.5 text-right text-[0.9375rem] leading-tight font-bold">{look.label}</p>
       </header>

@@ -30,6 +30,7 @@ export function CopyEmail({ email }: { email: string }) {
       </button>
       <span role="status" className="sr-only">
         {result === "copied" && "Email address copied."}
+        {result === "failed" && "Couldn't copy. The address is in the link before this button."}
       </span>
     </>
   );
