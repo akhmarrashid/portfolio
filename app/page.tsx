@@ -55,6 +55,12 @@ const years: { year: string; work: Entry[]; study: Entry[] }[] = [
         when: "September, until 2029",
         detail: "B.Sc. (Hons) Information Systems Engineering, at UiTM Jasin. CGPA 3.65.",
       },
+      {
+        title: "Cybersecurity course with Excelerate",
+        when: "April to May",
+        detail:
+          "Network security, penetration testing and digital forensics, for the EC-Council Certified Security Specialist exam. I passed it in March 2026.",
+      },
     ],
   },
   {
@@ -242,18 +248,14 @@ function MenuLokal({ project }: { project: Project }) {
         </figcaption>
       </figure>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-14">
+      <div className="mt-10 grid gap-8 md:grid-cols-2 lg:gap-14">
         <Note title="Why I built it">
           A friend asked me to build an ordering system for his parents&apos; business. They decided
           to have family do it instead, but I kept building it anyway.
         </Note>
-        <Note title="The hard part">
+        <Note title="The challenge">
           The phone&apos;s prices are never trusted. The server works out the total again and checks
           every dish, so one that sold out while someone was choosing is refused, not cooked.
-        </Note>
-        <Note title="Still to do">
-          It&apos;s built for one restaurant at a time for now. Next come several restaurants, then
-          payment.
         </Note>
       </div>
     </section>
@@ -273,7 +275,7 @@ function CounselLink({ project }: { project: Project }) {
             <Progress project={project} />
             <Links project={project} />
           </div>
-          <Note title="The hard part">
+          <Note title="The challenge">
             Two students tap the same time at the same moment. PostgreSQL itself refuses the second
             booking, so it can&apos;t slip through a gap in my code.
           </Note>
