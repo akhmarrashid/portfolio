@@ -1,7 +1,7 @@
 // The rules of the ordering demo, kept apart from the screen that shows them.
 // Prices are whole sen, so adding them up never gives a rounding error.
 
-export type Status = "new" | "cooking";
+export type Status = "new" | "cooking" | "ready";
 
 export type Dish = { name: string; price: number };
 
@@ -33,6 +33,14 @@ export function cartLines(cart: Cart): Line[] {
   return menu
     .map((dish) => ({ name: dish.name, quantity: cart[dish.name] ?? 0 }))
     .filter((line) => line.quantity > 0);
+}
+
+export function priceOf(line: Line): number {
+  return (menu.find((dish) => dish.name === line.name)?.price ?? 0) * line.quantity;
+}
+
+export function linesTotal(lines: Line[]): number {
+  return lines.reduce((sum, line) => sum + priceOf(line), 0);
 }
 
 // The kitchen has the last word: one sold-out dish refuses the whole order.

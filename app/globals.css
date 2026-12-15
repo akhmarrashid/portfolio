@@ -61,6 +61,9 @@
       scroll-behavior: smooth;
     }
   }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   body {
     @apply bg-page text-[1.125rem] leading-[1.55] text-ink antialiased md:text-[1.1875rem];
   }
@@ -90,38 +93,217 @@
   text-wrap: balance;
 }
 
-/* The new colour rises from the kitchen, because that is where the status changes. */
-@utility board-rise {
-  animation: board-rise 520ms cubic-bezier(0.6, 0, 0.2, 1) both;
+/*
+  Motion rules: the page answers a press on the next frame, and nothing makes the visitor wait.
+  Things they press drop at once and ease back. Motion is used only where something really happened.
+  Every animation ends at the element's normal state, so reduced motion simply leaves it out.
+*/
+@utility key {
+  transition: translate 160ms ease-out;
+
+  &:active:not([aria-disabled="true"], :disabled) {
+    translate: 0 2px;
+    transition-duration: 0ms;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
+    &:active:not([aria-disabled="true"], :disabled) {
+      translate: none;
+      opacity: 0.75;
+    }
+  }
+}
+
+/* The new colour rises from the kitchen, because that is where the status changes. */
+@utility board-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: board-rise 320ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
   }
 }
 
 @keyframes board-rise {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
+    transform: translateY(100%);
   }
 }
 
-@utility ticket-in {
-  animation: ticket-in 480ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+/* The text changes colour when the rising board reaches it, not before. */
+@utility board-text {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0s 170ms;
   }
 }
 
-@keyframes ticket-in {
+/* Out of the rail in three short feeds, like a kitchen printer. */
+@utility ticket-prints {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ticket-prints 420ms ease-out backwards;
+  }
+}
+
+@keyframes ticket-prints {
+  0% {
+    transform: translateY(-100%);
+  }
+  22%,
+  32% {
+    transform: translateY(-66%);
+  }
+  56%,
+  66% {
+    transform: translateY(-30%);
+  }
+}
+
+@utility stamp {
+  rotate: -4deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stamp 160ms ease-out backwards;
+  }
+}
+
+@keyframes stamp {
   from {
-    transform: translateY(-110%);
+    opacity: 0;
+    scale: 1.3;
   }
-  to {
-    transform: none;
+}
+
+/* Appears after the stamp, so a double tap on "Dah Siap" can't open it. */
+@utility after-stamp {
+  animation: after-stamp 1ms 500ms backwards;
+}
+
+@keyframes after-stamp {
+  from {
+    visibility: hidden;
+  }
+}
+
+@utility roll-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: roll 180ms ease-out backwards;
+    --from: 80%;
+  }
+}
+
+@utility roll-down {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: roll 180ms ease-out backwards;
+    --from: -80%;
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(var(--from));
+  }
+}
+
+@utility strike {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 2px no-repeat;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: strike 160ms ease-out backwards;
+  }
+}
+
+@keyframes strike {
+  from {
+    background-size: 0 2px;
+  }
+}
+
+/* Booking race. The lane is 110px tall and a request is 40px. */
+@utility request-wins {
+  transform: translateY(-70px);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: request-wins 500ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+}
+
+@keyframes request-wins {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@utility request-refused {
+  transform: translateY(-40px);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: request-refused 620ms backwards;
+  }
+}
+
+/* Reaches the place just after the winner, then is turned back. */
+@keyframes request-refused {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  85% {
+    transform: translateY(-64px);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* The pieces start touching, then part. */
+@utility cut {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cut 220ms ease-out backwards;
+  }
+}
+
+@keyframes cut {
+  from {
+    transform: scaleX(1.12);
+  }
+}
+
+@utility sen-lands {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sen-lands 180ms ease-in backwards;
+  }
+}
+
+@keyframes sen-lands {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+@utility waits-to-print {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-101%);
+  }
+}
+
+@utility prints {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ticket-prints 700ms ease-out backwards;
+  }
+}
+
+@utility zoom {
+  &::backdrop {
+    background: rgb(6 10 26 / 0.92);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: zoom 180ms ease-out;
+    }
+  }
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    scale: 0.95;
   }
 }
 

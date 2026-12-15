@@ -44,9 +44,13 @@ export function ThemeButton() {
       type="button"
       onClick={switchTheme}
       aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
-      className={`ml-2 min-h-11 min-w-[74px] rounded-sm border-2 border-current px-3.5 font-semibold hover:underline active:translate-y-px ${theme ? "" : "invisible"}`}
+      className={`key ml-1.5 min-h-11 min-w-11 sm:min-w-[74px] rounded-sm border-2 border-current sm:px-3.5 font-semibold hover:underline ${theme ? "" : "invisible"}`}
     >
-      {theme === "dark" ? "Light" : "Dark"}
+      <svg aria-hidden="true" viewBox="0 0 20 20" className="mx-auto size-5 sm:hidden">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2.5" />
+        <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+      </svg>
+      <span className="max-sm:hidden">{theme === "dark" ? "Light" : "Dark"}</span>
     </button>
   );
 }
