@@ -8,6 +8,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/akhmarrashid-dev/",
   github: "https://github.com/akhmarrashid",
   arkoda: "https://arkoda.my",
+  tabungCode: "https://github.com/akhmarrashid/tabung",
 };
 
 export const availability =
@@ -94,6 +95,7 @@ export const resumeProjects = [
     stack: "Swift, SwiftUI, SwiftData",
     detail:
       "An iPhone app that splits one bank balance into savings pots. Pot balances are worked out from the transaction history, never typed in. It has over 200 tests.",
+    code: links.tabungCode,
   },
   {
     title: "SlotSenang",

@@ -452,8 +452,11 @@ function Contact() {
           <div>
             <p className="max-w-[26em]">
               Email me. I can work part-time during the semester, or take an internship from July to
-              September. The code here is private, but I&apos;m happy to walk you through any of it
-              on a call.
+              September. You can read{" "}
+              <a className="font-bold underline underline-offset-4" href={links.tabungCode}>
+                Tabung&apos;s code on GitHub
+              </a>
+              . The other projects are private, but I&apos;m happy to walk you through them on a call.
             </p>
             {links.email && (
               <a className={`${link} mt-2 text-2xl lg:text-[32px]`} href={`mailto:${links.email}`}>

@@ -69,6 +69,15 @@ export default function Resume() {
         {resumeProjects.map((project) => (
           <Item key={project.title} title={project.title} when={project.stack}>
             {project.detail}
+            {project.code && (
+              <>
+                {" "}
+                Code:{" "}
+                <a className="underline-offset-2 hover:underline" href={project.code}>
+                  {project.code.replace("https://", "")}
+                </a>
+              </>
+            )}
           </Item>
         ))}
       </Part>
