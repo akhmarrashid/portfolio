@@ -45,8 +45,9 @@ export function ThemeButton() {
 
   function switchTheme(event: MouseEvent<HTMLButtonElement>) {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (calm || !("startViewTransition" in document)) {
+    // Not on touch screens: iPhone Safari blanks the strip behind its toolbar while the theme spreads.
+    const canSpread = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    if (!canSpread || !("startViewTransition" in document)) {
       setTheme(next);
       return;
     }
