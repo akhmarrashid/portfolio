@@ -15,7 +15,7 @@ My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeS
 | `components/zoom.tsx` | Screenshots that open large |
 | `components/section-links.tsx` | The menu links, with the current section underlined |
 | `components/copy-email.tsx` | The "Copy email" button |
-| `components/theme-button.tsx` | The light and dark button |
+| `components/theme-button.tsx` | The sun and moon button that switches between light and dark |
 | `lib/order.ts`, `lib/split.ts` | The rules behind the demos, kept apart from the screens |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
