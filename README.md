@@ -9,6 +9,12 @@ My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeS
 | `components/order-demo.tsx` | The first screen: the visitor orders, and the board changes colour with the order |
 | `components/booking-race.tsx` | CounselLink's demo: two students, one time slot |
 | `components/pot-split.tsx` | Tabung's demo: splitting RM1,000 without losing a sen |
+| `components/receipt.tsx` | The bill at the end of the page: lists the demos the visitor tried |
+| `lib/visit.ts` | Remembers what the visitor tried, in memory only |
+| `components/rolling-amount.tsx` | The total that rolls like a till |
+| `components/zoom.tsx` | Screenshots that open large |
+| `components/section-links.tsx` | The menu links, with the current section underlined |
+| `components/copy-email.tsx` | The "Copy email" button |
 | `components/theme-button.tsx` | The light and dark button |
 | `lib/order.ts`, `lib/split.ts` | The rules behind the demos, kept apart from the screens |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
