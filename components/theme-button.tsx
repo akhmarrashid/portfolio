@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { type MouseEvent, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
@@ -23,34 +24,77 @@ function subscribe(onChange: () => void) {
   };
 }
 
+function setTheme(next: Theme) {
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Storage can be blocked. The theme still changes for this visit.
+  }
+  window.dispatchEvent(new Event(CHANGED));
+}
+
+const RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
+
 export function ThemeButton() {
   // The server can't know the visitor's theme, so it renders the button hidden
-  // and the browser fills in the label.
+  // and the browser fills in the icon.
   const theme = useSyncExternalStore<Theme | null>(subscribe, currentTheme, () => null);
+  const dark = theme === "dark";
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
 
-  function switchTheme() {
+  function switchTheme(event: MouseEvent<HTMLButtonElement>) {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage can be blocked. The theme still changes for this visit.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || !("startViewTransition" in document)) {
+      setTheme(next);
+      return;
     }
-    window.dispatchEvent(new Event(CHANGED));
+
+    // The new theme spreads out from the middle of this button (theme-spread in globals.css).
+    const root = document.documentElement;
+    const button = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--theme-x", `${button.left + button.width / 2}px`);
+    root.style.setProperty("--theme-y", `${button.top + button.height / 2}px`);
+    const change = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    // A second press cuts the first animation short, which the browser reports as an error.
+    change.ready.catch(() => {});
   }
 
   return (
     <button
       type="button"
       onClick={switchTheme}
-      aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
-      className={`key ml-1.5 min-h-11 min-w-11 sm:min-w-[74px] rounded-sm border-2 border-current sm:px-3.5 font-semibold hover:underline ${theme ? "" : "invisible"}`}
+      aria-label={label}
+      title={label}
+      className={`key ml-1.5 grid size-11 place-items-center rounded-sm border-2 border-current hover:bg-white/15 ${theme ? "" : "invisible"}`}
     >
-      <svg aria-hidden="true" viewBox="0 0 20 20" className="mx-auto size-5 sm:hidden">
-        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+      {/* The key makes a fresh icon once the theme is known, so it doesn't animate on page load. */}
+      <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+        <mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" />
+          <circle
+            cx="17"
+            cy="8"
+            r="7.5"
+            fill="black"
+            className={`theme-part ${dark ? "" : "translate-x-[14px] -translate-y-[14px]"}`}
+          />
+        </mask>
+        <g mask="url(#moon-bite)">
+          <circle cx="12" cy="12" r="9" fill="currentColor" className={`theme-part ${dark ? "" : "scale-[0.5]"}`} />
+        </g>
+        <g
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          className={`theme-part ${dark ? "scale-0 rotate-90" : ""}`}
+        >
+          {RAYS.map((angle) => (
+            <path key={angle} d="M12 2.5v1.75" transform={`rotate(${angle} 12 12)`} />
+          ))}
+        </g>
       </svg>
-      <span className="max-sm:hidden">{theme === "dark" ? "Light" : "Dark"}</span>
     </button>
   );
 }
