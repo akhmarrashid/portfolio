@@ -79,6 +79,7 @@ function Tiles() {
           <a href="#work" className={tile}>
             My work
             <span
+              aria-hidden="true"
               className={`${thing} top-3.5 right-4 left-[42%] overflow-hidden rounded-t-md border border-line md:top-13 md:left-4`}
             >
               <Image src={menuLokalKitchen} alt="" sizes="260px" className="h-auto w-[170%] max-w-none" />
@@ -89,6 +90,7 @@ function Tiles() {
           <a href="#cheat" className={tile}>
             <span className="max-md:w-[2.8em]">Cheat my app</span>
             <span
+              aria-hidden="true"
               className={`${thing} ${paper} top-3 right-2.5 text-base tabular-nums max-md:px-2.5 md:top-14 md:right-4 md:left-4`}
             >
               <s className="block text-[#4a5374] max-md:text-sm">RM16.50</s>
@@ -99,7 +101,7 @@ function Tiles() {
         <li>
           <a href="#security" className={tile}>
             Security
-            <span className={`${thing} right-3 bottom-2 flex gap-2 md:bottom-4 md:left-4 md:gap-3`}>
+            <span aria-hidden="true" className={`${thing} right-3 bottom-2 flex gap-2 md:bottom-4 md:left-4 md:gap-3`}>
               <Image src={ecssBadge} alt="" sizes="64px" className="size-9 md:size-16" />
               <Image src={networkPlusBadge} alt="" sizes="64px" className="size-9 rounded-full bg-white md:size-16" />
             </span>
@@ -109,6 +111,7 @@ function Tiles() {
           <a href="#about" className={tile}>
             <span className="max-md:w-[3em]">About me</span>
             <span
+              aria-hidden="true"
               className={`${thing} ${paper} top-3.5 right-3 text-base leading-snug font-normal md:top-14 md:right-4 md:left-4`}
             >
               UiTM<span className="max-md:hidden"> student</span>
@@ -120,7 +123,10 @@ function Tiles() {
         <li>
           <a href="#hire" className={tile}>
             <span className="max-md:w-[4.4em]">Work with me</span>
-            <span className={`${thing} ${paper} top-3.5 right-3 text-base font-normal md:top-14 md:right-4 md:left-4`}>
+            <span
+              aria-hidden="true"
+              className={`${thing} ${paper} top-3.5 right-3 text-base font-normal md:top-14 md:right-4 md:left-4`}
+            >
               Hi<span className="max-md:hidden"> Akhmar, I need an app for</span>
               <span aria-hidden="true" className="ml-1 inline-block h-[1em] w-0.5 translate-y-0.5 bg-blue" />
             </span>
