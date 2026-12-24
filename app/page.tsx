@@ -125,7 +125,7 @@ function Work({ projects }: { projects: Project[] }) {
         >
           <Pitch project={menuLokal} line="Orders go from the table straight to the kitchen.">
             <a href="#cheat" className={`${button} bg-night text-white`}>
-              Try to Cheat It
+              Try Paying RM1
             </a>
           </Pitch>
           <div className="relative w-full max-w-[820px] self-center">
@@ -341,7 +341,7 @@ function About() {
         />
       </div>
       <section className="rise rounded-tile bg-tile p-7 md:p-10">
-        <h2 className="headline text-3xl md:text-4xl">What I build with</h2>
+        <h2 className="headline text-3xl md:text-4xl">Stack</h2>
         <dl className="mt-6 space-y-4">
           {skills.map(({ group, items }) => (
             <div key={group}>

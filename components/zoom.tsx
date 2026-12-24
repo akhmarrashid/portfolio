@@ -46,7 +46,7 @@ export function Zoom({
         {/* With a mouse it shows only while pointing. Touch has no pointing, so it stays. */}
         <span
           aria-hidden="true"
-          className={`absolute grid size-9 place-items-center rounded-full bg-night/70 text-white backdrop-blur-md transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100 ${badge}`}
+          className={`absolute grid size-9 place-items-center rounded-full glass-clear text-white transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100 ${badge}`}
         >
           <Icon name="expand" className="size-4.5" />
         </span>
@@ -79,7 +79,7 @@ export function Zoom({
         </div>
         <button
           type="button"
-          className="key mx-auto mt-4 block min-h-11 rounded-full bg-white px-6 font-medium text-night"
+          className="glass-clear glass-key relative mx-auto mt-4 block min-h-12 rounded-full px-7 font-medium text-white"
         >
           Close
         </button>

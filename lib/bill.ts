@@ -1,4 +1,4 @@
-// The rule behind the "try to cheat" demo, kept apart from the screen that shows it.
+// The rule behind the price demo, kept apart from the screen that shows it.
 // Money is whole sen, so adding it up never gives a rounding error.
 
 export const bill = [

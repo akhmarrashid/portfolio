@@ -16,6 +16,8 @@ Visitors ask a question or pick one, and see one answer at a time. There is no A
 | `components/note-demo.tsx` | Try to open a private counselling note |
 | `components/letter.tsx` | A message that opens in the visitor's own email app |
 | `components/zoom.tsx` | Screenshots that open large |
+| `components/glass-nav.tsx`, `components/refraction.ts` | The floating glass bars, and the way their edge bends the page behind |
+| `components/name-button.tsx` | My name in the corner: the way home, with a back arrow away from it |
 | `components/theme-button.tsx` | The sun and moon button |
 | `app/globals.css` | Colours and lettering, with the reason for each design choice |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |

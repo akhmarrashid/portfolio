@@ -16,6 +16,8 @@ import {
 import { flushSync } from "react-dom";
 import { answers, ask, mainAnswers, type Mood, NICE_TRY, NOT_WRITTEN, suggest } from "@/lib/answers";
 import { Character } from "./character";
+import { GlassNav } from "./glass-nav";
+import { NameButton } from "./name-button";
 import { Icon } from "./icon";
 import { ThemeButton } from "./theme-button";
 
@@ -149,26 +151,16 @@ export function Ask({
   return (
     <MoodContext value={setDemoMood}>
       <div onClick={follow} className="flex min-h-dvh flex-col">
-        <header className="bar glass sticky top-0 z-30">
-          <div className="mx-auto flex h-12 w-full max-w-[1024px] items-center justify-between px-5 text-sm">
-            <a href="#" className="-mx-2 flex h-11 items-center px-2 font-semibold whitespace-nowrap">
-              Akhmar Rashid
-            </a>
-            <nav aria-label="Main" className="flex items-center gap-x-3">
-              {mainAnswers.map(({ id, name }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={id === open ? "page" : undefined}
-                  className="flex h-11 items-center px-2 text-ink/80 transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink max-md:hidden"
-                >
-                  {name}
-                </a>
-              ))}
-              <ThemeButton />
-            </nav>
+        {/* Three pieces of glass float above the page. Only they take presses, the gaps between them don't. */}
+        <header className="bar pointer-events-none sticky top-0 z-30">
+          <div className="relative mx-auto grid h-16 w-full max-w-[1064px] grid-cols-[auto_1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] px-3 *:pointer-events-auto md:px-5">
+            <NameButton open={open} />
+            <GlassNav kind="top" open={open} />
+            <ThemeButton />
           </div>
         </header>
+        {/* On the first screen of a phone, the icons do this job. */}
+        {open !== "" && <GlassNav kind="tabs" open={open} />}
 
         {open === "" ? (
           <main id="main" className="flex flex-1 flex-col items-center justify-center px-5 pt-5 pb-8 md:pt-6 md:pb-10">
@@ -231,10 +223,8 @@ export function Ask({
                 </div>
               )}
             </main>
-            <div className="mx-auto w-full max-w-[1024px] px-5 pb-12 md:pb-16">
+            <div className="mx-auto w-full max-w-[1024px] px-5 pb-28 md:pb-16">
               <div className="counter mx-auto max-w-[600px]">{box}</div>
-              {/* On a wide screen the bar already has these five. */}
-              <div className={`mt-8 md:mt-10 ${main ? "md:hidden" : ""}`}>{widgets}</div>
             </div>
           </>
         )}
@@ -279,7 +269,7 @@ function QuestionBox({
       if (!input.current) return;
       const box = input.current.getBoundingClientRect();
       const below = (window.visualViewport?.height ?? window.innerHeight) - box.bottom - 24;
-      const above = box.top - 48 - 24;
+      const above = box.top - 64 - 24;
       const up = below < 220 && above > below;
       setSpace({ up, height: Math.max(up ? above : below, 96) });
     };
@@ -329,7 +319,7 @@ function QuestionBox({
       <label htmlFor="question" className="sr-only">
         Ask me a question
       </label>
-      <div className="flex items-center rounded-full border border-line/70 py-1.5 pr-1.5 pl-6 shadow-[0_8px_30px_rgb(0_0_0/0.1)] focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-link bg-tile">
+      <div className="glass relative flex items-center rounded-full py-1.5 pr-1.5 pl-6 focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-link">
         <input
           ref={input}
           id="question"
@@ -371,7 +361,7 @@ function QuestionBox({
         aria-label="Questions I’ve answered"
         hidden={options.length === 0}
         style={{ maxHeight: space.height }}
-        className={`unfold absolute inset-x-0 z-30 overflow-y-auto overscroll-contain rounded-[24px] border border-line/70 bg-tile p-2 shadow-[0_16px_48px_rgb(0_0_0/0.18)] ${space.up ? "origin-bottom bottom-[calc(100%+10px)]" : "origin-top top-[calc(100%+10px)]"}`}
+        className={`unfold absolute inset-x-0 z-30 overflow-y-auto overscroll-contain glass glass-thick rounded-[24px] p-2 ${space.up ? "origin-bottom bottom-[calc(100%+10px)]" : "origin-top top-[calc(100%+10px)]"}`}
       >
         {options.map(({ id, question }, index) => (
           <li
@@ -383,7 +373,7 @@ function QuestionBox({
             // Keeps the box focused, so its blur doesn't close the list before the click lands.
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => choose(id)}
-            className="flex min-h-11 cursor-pointer items-center rounded-2xl px-4 hover:bg-fill aria-selected:bg-fill"
+            className="flex min-h-11 cursor-pointer items-center rounded-2xl px-4 hover:bg-lens aria-selected:bg-lens"
           >
             {question}
           </li>

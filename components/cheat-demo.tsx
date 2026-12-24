@@ -133,7 +133,7 @@ export function CheatDemo() {
         </form>
 
         {answered && (
-          <div className="absolute inset-0 grid place-items-center bg-black/35 px-6">
+          <div className="absolute inset-0 grid place-items-center bg-black/25 px-5">
             <div
               ref={alert}
               role="alertdialog"
@@ -142,7 +142,7 @@ export function CheatDemo() {
               }}
               aria-labelledby="cheat-result"
               aria-describedby="cheat-why"
-              className="pop w-full rounded-[28px] bg-white/95 px-5 pt-5 pb-4 text-center backdrop-blur-xl"
+              className="pop glass glass-thick relative w-full rounded-[34px] px-4 pt-5 pb-4 text-center"
             >
               <Character mood={refused ? "refuse" : "happy"} className="mx-auto size-24" />
               <h3 id="cheat-result" className="mt-2 text-xl font-semibold">
