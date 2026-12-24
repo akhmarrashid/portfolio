@@ -39,10 +39,10 @@ export function Zoom({
         className={`group relative block cursor-zoom-in text-left ${className}`}
       >
         <span className={`block overflow-hidden ${frame}`}>{children}</span>
-        {/* Only while pointing at it, so the screenshots stay quiet. */}
+        {/* With a mouse it shows only while pointing, so the screenshots stay quiet. Touch has no pointing, so it stays. */}
         <span
           aria-hidden="true"
-          className="absolute top-3 right-3 rounded-sm bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute top-3 right-3 rounded-sm bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100"
         >
           Enlarge
         </span>

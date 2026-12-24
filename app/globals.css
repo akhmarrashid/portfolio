@@ -17,7 +17,6 @@
   --color-ink: light-dark(#0e1638, #eef1fc);
   --color-muted: light-dark(#4a5374, #aab3d3);
   --color-line: light-dark(#cdd4ea, #2a3358);
-  --color-edge: light-dark(#6b75a0, #7884b4);
 
   /* The same in both themes. */
   --color-navy: #0e1638;
@@ -48,11 +47,8 @@
   body {
     @apply bg-page text-[1.125rem] leading-[1.55] text-ink antialiased md:text-[1.1875rem];
   }
-  button:not(:disabled) {
+  button {
     cursor: pointer;
-  }
-  button:disabled {
-    cursor: not-allowed;
   }
   :focus-visible {
     /* Each surface sets --ring to a colour that shows up on it. */
@@ -88,13 +84,13 @@
 @utility key {
   transition: translate 160ms ease-out;
 
-  &:active:not([aria-disabled="true"], :disabled) {
+  &:active {
     translate: 0 2px;
     transition-duration: 0ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &:active:not([aria-disabled="true"], :disabled) {
+    &:active {
       translate: none;
       opacity: 0.75;
     }

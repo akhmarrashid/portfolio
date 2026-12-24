@@ -64,17 +64,17 @@ export const education = {
       "CGPA 3.74, Dean's List and the MAKA excellence award. I also headed the Helping The Homeless programme in Kuala Lumpur.",
   },
   excelerate: {
-    title: "Cybersecurity course with Excelerate",
+    title: "Cybersecurity course",
+    org: "Excelerate",
     when: "April to May 2025",
-    detail:
-      "Network security, penetration testing and digital forensics, for the EC-Council Certified Security Specialist exam. I passed it in March 2026.",
+    detail: "Network security, penetration testing and digital forensics.",
   },
 };
 
 export const certificates = [
-  { title: "EC-Council Certified Security Specialist (ECSS)", when: "March 2026" },
-  { title: "CompTIA Network+", when: "March 2026" },
-];
+  { id: "ecss", title: "EC-Council Certified Security Specialist (ECSS)", when: "March 2026" },
+  { id: "networkPlus", title: "CompTIA Network+", when: "March 2026" },
+] as const;
 
 // Short versions for the resume. The home page shows the live write-ups from GitHub.
 export const resumeProjects = [
@@ -88,7 +88,7 @@ export const resumeProjects = [
     title: "CounselLink",
     stack: "Laravel, Vue 3, PostgreSQL",
     detail:
-      "Counselling bookings and referrals for colleges, rebuilt from my diploma final-year project. PostgreSQL itself refuses double bookings, checked by a test that races two bookings. Session notes are encrypted, closed to other counsellors, and every opening is logged.",
+      "Counselling bookings and referrals for colleges, rebuilt from my diploma final-year project. PostgreSQL itself refuses double bookings, checked by a test that races two bookings. The text of session notes is encrypted, closed to admins and other counsellors, and every opening is logged.",
   },
   {
     title: "Tabung",

@@ -41,8 +41,8 @@ export default function Resume() {
       </header>
 
       <p className="mt-3 text-[12.5px]">
-        Information Systems Engineering student at UiTM in Johor, Malaysia. I build web and iOS apps, and I
-        plan for who might try to break in. <strong>{availability}</strong>
+        Information Systems Engineering student at UiTM Jasin, based in Johor. I build web and iOS apps, and
+        I write tests that try to break their access rules. <strong>{availability}</strong>
       </p>
 
       <Part title="Skills">
@@ -97,6 +97,10 @@ export default function Resume() {
               <strong>{title}</strong>, {when}
             </p>
           ))}
+          <p>
+            <strong>{education.excelerate.title}</strong>, {education.excelerate.org}, {education.excelerate.when}.{" "}
+            {education.excelerate.detail}
+          </p>
         </Part>
         <Part title="Languages">
           <p>{languages}</p>

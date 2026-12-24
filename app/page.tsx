@@ -19,26 +19,27 @@ const FEATURED = ["menu-lokal", "counsellink", "tabung"];
 // Each of these is in the project's code today, with automated tests.
 const safeguards = [
   {
-    title: "Private notes stay private",
+    title: "Reading someone's private notes",
     detail:
-      "In CounselLink, counselling notes are encrypted in the database. Staff, students and other counsellors are refused, and every time a note is opened, it goes in a log.",
+      "CounselLink is my counselling app for colleges. It encrypts the text of session notes and opens a note only for the counsellor who ran the session. Admins, staff and students are refused, and every opening is logged.",
   },
   {
-    title: "One shop can't see another's",
+    title: "Looking into another shop",
     detail:
       "In MenuLokal, each restaurant only reaches its own orders, menu and staff. My tests log in as one restaurant and try to change another's.",
   },
   {
-    title: "Two people can't book the same time",
+    title: "Booking the same slot twice",
     detail:
-      "In CounselLink, the database itself refuses the second booking, even when both arrive at the same moment. A test races two bookings to check.",
+      "In CounselLink, the database itself refuses the second booking, even when both arrive at the same moment. A test sends two at once to check.",
   },
 ];
 
 const history = [
-  { when: "2026 to now", title: jobs.arkoda.role, org: jobs.arkoda.org },
+  { when: "Since Dec 2026", title: jobs.arkoda.role, org: jobs.arkoda.org },
   { when: "2025 to 2029", title: education.uitm.title, org: education.uitm.org },
   { when: "2025", title: jobs.studentqr.role, org: jobs.studentqr.org },
+  { when: "2025", title: education.excelerate.title, org: education.excelerate.org },
   { when: "2024", title: jobs.myces.role, org: jobs.myces.org },
   { when: "2022 to 2024", title: education.kpm.title, org: education.kpm.org },
 ];
@@ -170,15 +171,16 @@ function Header() {
 }
 
 function Intro() {
-  const badges = [ecssBadge, networkPlusBadge];
+  const badges = { ecss: ecssBadge, networkPlus: networkPlusBadge };
   return (
     <section aria-labelledby="intro-title" className="wrap pt-14 pb-20 md:pt-24 lg:pt-28 lg:pb-32">
-      <h1 id="intro-title" className="headline max-w-[12em] text-[clamp(46px,8.2vw,124px)]">
+      <h1 id="intro-title" className="headline max-w-[12em] text-[clamp(46px,8.2vw,112px)]">
         I build apps, and I think about who might break in.
       </h1>
       <p className="mt-7 max-w-[34em] text-xl leading-snug text-muted lg:mt-10 lg:text-2xl lg:leading-snug">
-        I&apos;m Akhmar, a full-stack developer from Johor, certified in security and networking. I
-        make web and iPhone apps, and I&apos;m open to part-time work and new projects.
+        I&apos;m Akhmar, a full-stack developer and student from Johor, certified in security and
+        networking. I make web and iPhone apps, and I&apos;m open to part-time work, internships and new
+        projects.
       </p>
       <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 lg:mt-12">
         <a
@@ -192,9 +194,9 @@ function Intro() {
         </a>
       </div>
       <ul className="mt-14 flex flex-wrap gap-x-12 gap-y-5 lg:mt-20" aria-label="Certificates">
-        {certificates.map(({ title, when }, index) => (
-          <li key={title} className="flex items-center gap-4">
-            <Image src={badges[index]} alt="" width={56} height={56} className="shrink-0" />
+        {certificates.map(({ id, title, when }) => (
+          <li key={id} className="flex items-center gap-4">
+            <Image src={badges[id]} alt="" width={56} height={56} className="shrink-0" />
             <p className="leading-tight">
               <strong className="block">{title}</strong>
               <span className="text-muted">{when}</span>
@@ -215,19 +217,26 @@ function Security() {
             Try to cheat my ordering app
           </h2>
           <CheatDemo />
-          <p className="mt-6 text-[1.0625rem]">
-            This copies a rule from MenuLokal, my ordering app. It runs in your browser and orders nothing.
+          <p className="mt-6 max-w-[38em] text-[1.0625rem]">
+            This is a copy of the check in MenuLokal, my ordering app, running in your browser. In the real
+            app, the server does it.
           </p>
         </div>
       </div>
-      <dl className="wrap grid gap-x-12 gap-y-10 pt-16 md:grid-cols-3 lg:gap-x-16 lg:pt-24">
-        {safeguards.map(({ title, detail }) => (
-          <div key={title}>
-            <dt className="text-2xl leading-tight font-bold text-balance">{title}</dt>
-            <dd className="mt-3 text-muted">{detail}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="wrap pt-16 lg:pt-24">
+        <h3 className="headline text-[clamp(30px,3.2vw,44px)]">What else my apps refuse</h3>
+        <dl className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-3 lg:mt-10 lg:gap-x-16">
+          {safeguards.map(({ title, detail }) => (
+            <div key={title}>
+              <dt className="text-xl leading-tight font-bold text-balance">{title}</dt>
+              <dd className="mt-3 text-muted">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-10 max-w-[38em]">
+          The code for both is private, but I&apos;m happy to walk you through it on a call.
+        </p>
+      </div>
     </section>
   );
 }
@@ -259,7 +268,7 @@ function Shot({
 function Work({ project, wide, children }: { project: Project; wide?: boolean; children: React.ReactNode }) {
   return (
     <article className={`min-w-0 ${wide ? "md:col-span-2" : ""}`}>
-      <div className={`overflow-hidden rounded-md bg-panel ${wide ? "" : "aspect-[5/4]"}`}>{children}</div>
+      <div className={`overflow-clip rounded-md bg-panel ${wide ? "" : "aspect-[5/4] min-h-0"}`}>{children}</div>
       <div className="mt-6">
         <WorkText project={project} />
       </div>
@@ -303,9 +312,9 @@ function About() {
         <div>
           <Image src={portrait} alt="Akhmar Rashid" sizes="200px" className="h-auto w-36 rounded-md lg:w-48" />
           <p className="mt-6 max-w-[34em]">
-            I study Information Systems Engineering at UiTM and build software alongside it. On the web I
-            use Laravel and Vue, on the server FastAPI and PostgreSQL, and on iPhone SwiftUI. I believe
-            software should be simple.
+            I study Information Systems Engineering at UiTM and build software alongside it. Most
+            of my work is Laravel and PostgreSQL on the server with Vue in the browser, and SwiftUI on
+            iPhone. I believe software should be simple.
           </p>
         </div>
         <dl className="space-y-6">
@@ -327,7 +336,7 @@ function About() {
 function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="wrap pt-24 lg:pt-40">
-      <h2 id="contact-title" className="headline max-w-[12em] text-[clamp(46px,8.2vw,124px)]">
+      <h2 id="contact-title" className="headline max-w-[12em] text-[clamp(46px,8.2vw,112px)]">
         Tell me what you want to build.
       </h2>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-12">
