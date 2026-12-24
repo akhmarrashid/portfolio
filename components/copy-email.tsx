@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="key min-h-12 min-w-40 max-w-full rounded-sm bg-panel px-5 text-lg font-semibold underline-offset-4 hover:underline"
+        className="key min-h-12 min-w-40 max-w-full rounded-md bg-[#e4e9f6] px-5 text-lg text-navy font-semibold underline-offset-4 hover:underline"
       >
         {result === "copied" ? "Copied" : result === "failed" ? "Couldn't copy" : "Copy email"}
       </button>

@@ -57,7 +57,9 @@ export function ThemeButton() {
     const button = event.currentTarget.getBoundingClientRect();
     root.style.setProperty("--theme-x", `${button.left + button.width / 2}px`);
     root.style.setProperty("--theme-y", `${button.top + button.height / 2}px`);
+    root.dataset.spreading = "";
     const change = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    change.finished.finally(() => delete root.dataset.spreading);
     // A second press cuts the first animation short, which the browser reports as an error.
     change.ready.catch(() => {});
   }

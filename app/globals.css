@@ -2,9 +2,11 @@
 
 /*
   Design notes (why each choice):
-  - One idea per screen, in this order: who I am, proof that I think about security, my work, me, contact.
-  - One accent, the blue. It fills a single section, the demo, because that is the thing to remember.
-  - One typeface, Anek Latin. Size and space separate things, so there are almost no lines or boxes.
+  - One question at a time. The first screen is me behind a counter, a box to ask in, and five things to pick.
+  - I react: I listen while someone types, and hold up a hand when they try something. It shows what the site is about.
+  - Colour belongs to the apps. The page stays quiet, and each project brings the colour of its own screens.
+  - Blue is only for "go": the Ask button and my hoodie.
+  - Only the box has a shadow, because it sits in front of everything else.
   - Light or dark follows the system setting until the visitor picks one.
 */
 
@@ -12,8 +14,9 @@
   --font-sans: var(--font-anek), system-ui, sans-serif;
 
   /* light-dark(light value, dark value) */
-  --color-page: light-dark(#ffffff, #0a0f24);
-  --color-panel: light-dark(#eef1fa, #141b38);
+  --color-page: light-dark(#f4f6fb, #0a0f24);
+  --color-box: light-dark(#ffffff, #141b38);
+  --color-panel: light-dark(#e4e9f6, #1b2448);
   --color-ink: light-dark(#0e1638, #eef1fc);
   --color-muted: light-dark(#4a5374, #aab3d3);
   --color-line: light-dark(#cdd4ea, #2a3358);
@@ -57,14 +60,10 @@
   }
 }
 
-@utility wrap {
-  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
-}
-
 @utility headline {
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -113,12 +112,12 @@
 ::view-transition {
   pointer-events: none;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
+html[data-spreading]::view-transition-old(root),
+html[data-spreading]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-::view-transition-new(root) {
+html[data-spreading]::view-transition-new(root) {
   animation: theme-spread 450ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -131,7 +130,31 @@
   }
 }
 
-/* The server's answer to an order. */
+/* Between answers, the box and I slide to our new places while the rest of the page fades. */
+html:not([data-spreading]) {
+  & .me {
+    view-transition-name: me;
+  }
+  & .box {
+    view-transition-name: box;
+  }
+}
+::view-transition-group(me),
+::view-transition-group(box) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+/* The same answers in one long page, shown only when JavaScript is off (see app/page.tsx). */
+.answers-below {
+  display: none;
+}
+
+/* A demo's next line, or its result. */
 @utility answer {
   @media (prefers-reduced-motion: no-preference) {
     animation: answer 200ms ease-out backwards;

@@ -2,22 +2,28 @@
 
 My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeScript and Tailwind CSS, and deployed on Vercel.
 
+Visitors ask a question or pick one, and see one answer at a time. There is no AI behind the box: I wrote every answer, and the box matches the visitor's words to one of them in their browser.
+
 | File | What it does |
 |---|---|
-| `app/page.tsx` | The page: its sections and their text |
-| `app/globals.css` | Colours and lettering, with the reason for each design choice |
-| `components/cheat-demo.tsx` | The demo: the visitor changes the total, and the "server" refuses it |
-| `lib/bill.ts` | The rule behind the demo, kept apart from the screen |
+| `lib/answers.ts` | Every question, its answer, the words that lead to it, and the matching |
+| `components/ask.tsx` | The question box, the suggestions, and switching between answers |
+| `app/page.tsx` | The first screen and the five big answers |
+| `components/character.tsx` | My picture, which changes with the mood of the answer |
+| `components/cheat-demo.tsx`, `lib/bill.ts` | Change the total, and the "server" refuses it |
+| `components/note-demo.tsx` | Try to open a private counselling note |
+| `components/letter.tsx` | A message that opens in the visitor's own email app |
 | `components/zoom.tsx` | Screenshots that open large |
-| `components/copy-email.tsx` | The "Copy email" button |
-| `components/theme-button.tsx` | The sun and moon button that switches between light and dark |
+| `components/theme-button.tsx` | The sun and moon button |
+| `app/globals.css` | Colours and lettering, with the reason for each design choice |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
-| `lib/profile.ts` | Jobs, education, skills and links, used by the page and the resume |
-| `lib/contact.ts` | The email address shown on the page and the resume |
+| `lib/profile.ts`, `lib/contact.ts` | Jobs, education, skills and links, used by the page and the resume |
 | `app/resume/page.tsx` | The one-page resume. `public/resume.pdf` is this page printed to PDF |
 
-The demo runs in the browser. It follows the same rule as MenuLokal, but it doesn't connect to it.
+Both demos run in the browser. They follow the same rules as my apps, but don't connect to them.
+
+To add an answer, add one entry to `shortAnswers` in `lib/answers.ts`. Its `id` becomes its address, like `/#stack`.
 
 ## How the Work section updates itself
 
@@ -39,8 +45,8 @@ The demo runs in the browser. It follows the same rule as MenuLokal, but it does
 
 - `lib/projects.ts` also reads the date of the last commit that wasn't a `portfolio.json` change, and uses it to sort. Start those commit messages with "portfolio.json".
 - Private repos never get a source link. To link a live version, set the repo's **Website** field.
-- MenuLokal, CounselLink and Tabung have their screenshots in `app/page.tsx`. Their title, summary, stack and status still come from GitHub. Any other tagged repo is added to the short list below them.
-- `order` sorts that short list (lower numbers show first).
+- MenuLokal, CounselLink, Tabung and SlotSenang have their own picture and colour in `app/page.tsx`. Their title, summary, stack and status still come from GitHub. Any other tagged repo is added after them as text.
+- `order` sorts those other repos (lower numbers show first).
 
 ## Deploy
 
