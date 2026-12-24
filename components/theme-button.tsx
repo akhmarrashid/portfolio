@@ -57,7 +57,9 @@ export function ThemeButton() {
     const button = event.currentTarget.getBoundingClientRect();
     root.style.setProperty("--theme-x", `${button.left + button.width / 2}px`);
     root.style.setProperty("--theme-y", `${button.top + button.height / 2}px`);
+    root.dataset.spreading = "";
     const change = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    change.finished.finally(() => delete root.dataset.spreading);
     // A second press cuts the first animation short, which the browser reports as an error.
     change.ready.catch(() => {});
   }
@@ -68,10 +70,10 @@ export function ThemeButton() {
       onClick={switchTheme}
       aria-label={label}
       title={label}
-      className={`key ml-1.5 grid size-11 place-items-center rounded-sm border-2 border-current hover:bg-white/15 ${theme ? "" : "invisible"}`}
+      className={`key -mr-3 grid size-11 place-items-center rounded-full ${theme ? "" : "invisible"}`}
     >
       {/* The key makes a fresh icon once the theme is known, so it doesn't animate on page load. */}
-      <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+      <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-5">
         <mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" />
           <circle

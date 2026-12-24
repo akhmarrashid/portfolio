@@ -2,61 +2,52 @@
 
 /*
   Design notes (why each choice):
-  - The big board shows the state of the demo order. Colour works like heat: cool blue while the
-    kitchen is idle, yellow when an order arrives, orange while it cooks, green when it is ready.
-  - Yellow, orange and green mean order status and nothing else. The header shows the status as a thin
-    line, and the page ends on the same blue it starts with.
-  - One typeface, Anek Latin. Squeezed and heavy it reads like a shop signboard; at normal width
-    it stays easy to read, and prices line up.
-  - Projects shrink in size and change shape down the page, so it is clear which one to look at first.
+  - It follows Apple's web style, because I asked for that: quiet grey page, large round tiles, short centred
+    headlines, pill buttons, and glass only on the bar that floats above the page.
+  - The letters are the visitor's own system font on Apple devices (San Francisco), and Inter everywhere else.
+    Apple doesn't let websites ship its font files, so this site never does.
+  - Colour belongs to the apps. Each project tile brings the colour of its own screens, the page stays grey.
+  - Blue means "press this", and nothing else.
   - Light or dark follows the system setting until the visitor picks one.
 */
 
 @theme {
-  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
 
   /* light-dark(light value, dark value) */
-  --color-page: light-dark(#edf0fa, #0a0f24);
-  --color-panel: light-dark(#ffffff, #141b38);
-  --color-ink: light-dark(#0e1638, #eef1fc);
-  --color-muted: light-dark(#4a5374, #aab3d3);
-  --color-line: light-dark(#cdd4ea, #2a3358);
-  --color-edge: light-dark(#6b75a0, #7884b4);
+  --color-page: light-dark(#f5f5f7, #000000);
+  --color-tile: light-dark(#ffffff, #1c1c1e);
+  --color-fill: light-dark(#e8e8ed, #333336);
+  --color-ink: light-dark(#1d1d1f, #f5f5f7);
+  --color-muted: light-dark(#6e6e73, #a1a1a6);
+  --color-line: light-dark(#d2d2d7, #424245);
+  --color-link: light-dark(#0066cc, #2997ff);
+  --color-glass: light-dark(rgb(250 250 252 / 0.78), rgb(29 29 31 / 0.78));
 
-  /* The kitchen and the tickets look the same in both themes. */
-  --color-night: light-dark(#0e1638, #060a1a);
-  --color-navy: #0e1638;
-  --color-mist: #b4bddd;
+  /* The same in both themes. */
+  --color-night: #1d1d1f;
+  --color-navy: #0e1638; /* the resume */
+  --color-blue: #0071e3;
 
-  --color-idle: #1c39bb;
-  --color-new: #ffc22e;
-  --color-cooking: #ff7d42;
-  --color-ready: #4fd694;
+  /* Small things inside a tile, tiles, and nothing in between. Buttons and the question box are pills. */
+  --radius-item: 14px;
+  --radius-tile: 28px;
 }
 
 @layer base {
   html {
-    --board: var(--color-idle);
-    --ring: var(--color-ink);
+    --ring: var(--color-link);
     color-scheme: light dark;
-    scroll-padding-top: 64px;
     /* Keeps the scrollbar's space, so the page doesn't jump when a screenshot opens. */
     scrollbar-gutter: stable;
+    /* Keeps whatever is scrolled to or tabbed to clear of the bar at the top. */
+    scroll-padding-top: 4rem;
   }
   html[data-theme="light"] {
     color-scheme: light;
   }
   html[data-theme="dark"] {
     color-scheme: dark;
-  }
-  html[data-order="new"] {
-    --board: var(--color-new);
-  }
-  html[data-order="cooking"] {
-    --board: var(--color-cooking);
-  }
-  html[data-order="ready"] {
-    --board: var(--color-ready);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -67,13 +58,10 @@
     overflow: hidden;
   }
   body {
-    @apply bg-page text-[1.125rem] leading-[1.55] text-ink antialiased md:text-[1.1875rem];
+    @apply bg-page text-[1.0625rem] leading-[1.47] text-ink antialiased;
   }
-  button:not(:disabled) {
+  button {
     cursor: pointer;
-  }
-  button:disabled {
-    cursor: not-allowed;
   }
   :focus-visible {
     /* Each surface sets --ring to a colour that shows up on it. */
@@ -82,52 +70,59 @@
   }
 }
 
-@utility wrap {
-  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
-}
-
-/* Signboard lettering: condensed, heavy, tight. */
-@utility sign {
-  font-stretch: 80%;
-  font-weight: 800;
-  line-height: 0.92;
+@utility headline {
+  font-weight: 600;
+  line-height: 1.07;
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
-/* Windows high contrast removes background colours, so give buttons an edge and keep the two that carry meaning. */
+/* Frosted glass, for the bar that floats above the page. */
+@utility glass {
+  background: var(--color-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-tile);
+    backdrop-filter: none;
+  }
+}
+
+/* Windows high contrast removes background colours, so give buttons an edge. */
 @media (forced-colors: active) {
   button,
   a.key {
     border: 1px solid ButtonBorder;
   }
-  [aria-pressed="true"] {
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
-  }
-  .cut-piece {
-    forced-color-adjust: none;
-    background: CanvasText;
-  }
 }
 
 /*
   Motion rules: the page answers a press on the next frame, and nothing makes the visitor wait.
-  Things they press drop at once and ease back. Motion is used only where something really happened.
+  Things they press shrink a little and spring back. Motion is used only where something really happened.
   Every animation ends at the element's normal state, so reduced motion simply leaves it out.
 */
-@utility key {
-  transition: translate 160ms ease-out;
+@theme {
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+}
 
-  &:active:not([aria-disabled="true"], :disabled) {
-    translate: 0 2px;
-    transition-duration: 0ms;
+@utility key {
+  transition:
+    scale 500ms var(--ease-spring),
+    filter 200ms ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(1.07);
+    }
+  }
+  &:active {
+    scale: 0.96;
+    transition-duration: 80ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &:active:not([aria-disabled="true"], :disabled) {
-      translate: none;
+    &:active {
+      scale: none;
       opacity: 0.75;
     }
   }
@@ -149,12 +144,12 @@
 ::view-transition {
   pointer-events: none;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
+html[data-spreading]::view-transition-old(root),
+html[data-spreading]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-::view-transition-new(root) {
+html[data-spreading]::view-transition-new(root) {
   animation: theme-spread 450ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -167,188 +162,81 @@
   }
 }
 
-/* The new colour rises from the kitchen, because that is where the status changes. */
-@utility board-rise {
+/* Between answers, the question box and I glide to our new places while the rest of the page fades. */
+html:not([data-spreading]) {
+  & .me {
+    view-transition-name: me;
+  }
+  & .box {
+    view-transition-name: box;
+  }
+  & .bar {
+    view-transition-name: bar;
+  }
+}
+::view-transition-group(me),
+::view-transition-group(box) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+/* The same answers in one long page, shown only when JavaScript is off (see app/page.tsx). */
+.answers-below {
+  display: none;
+}
+
+@utility pop {
   @media (prefers-reduced-motion: no-preference) {
-    animation: board-rise 320ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    animation: pop 600ms var(--ease-spring) backwards;
   }
 }
-
-@keyframes board-rise {
-  from {
-    transform: translateY(100%);
-  }
-}
-
-/* The text changes colour when the rising board reaches it, not before. */
-@utility board-text {
-  @media (prefers-reduced-motion: no-preference) {
-    transition: color 0s 130ms;
-  }
-}
-
-/* Out of the rail in three short feeds, like a kitchen printer. */
-@utility ticket-prints {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ticket-prints 420ms ease-out backwards;
-  }
-}
-
-@keyframes ticket-prints {
-  0% {
-    transform: translateY(-100%);
-  }
-  22%,
-  32% {
-    transform: translateY(-66%);
-  }
-  56%,
-  66% {
-    transform: translateY(-30%);
-  }
-}
-
-@utility stamp {
-  rotate: -4deg;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: stamp 160ms ease-out backwards;
-  }
-}
-
-@keyframes stamp {
+@keyframes pop {
   from {
     opacity: 0;
-    scale: 1.3;
+    scale: 0.8;
   }
 }
 
-/* Appears after the stamp, so a double tap on "Dah Siap" can't open it. */
-@utility after-stamp {
-  animation: after-stamp 1ms 500ms backwards;
-}
-
-@keyframes after-stamp {
-  from {
-    visibility: hidden;
-  }
-}
-
-@utility roll-up {
+@utility spin {
   @media (prefers-reduced-motion: no-preference) {
-    animation: roll 180ms ease-out backwards;
-    --from: 45%;
+    animation: spin 700ms linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
   }
 }
 
-@utility roll-down {
+/* The "wrong password" shake from the Mac login screen. */
+@utility shake {
   @media (prefers-reduced-motion: no-preference) {
-    animation: roll 180ms ease-out backwards;
-    --from: -45%;
+    animation: shake 420ms ease-in-out;
   }
 }
-
-@keyframes roll {
-  from {
-    transform: translateY(var(--from));
+@keyframes shake {
+  20%,
+  60% {
+    translate: -8px;
   }
-}
-
-@utility strike {
-  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 2px no-repeat;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: strike 160ms ease-out backwards;
-  }
-}
-
-@keyframes strike {
-  from {
-    background-size: 0 2px;
-  }
-}
-
-/* Booking race, 620ms: the same time as TRAVEL_MS in booking-race.tsx. The lane is 110px tall and a request is 40px. */
-@utility request-wins {
-  transform: translateY(-70px);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: request-wins 500ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
-  }
-}
-
-@keyframes request-wins {
-  from {
-    transform: translateY(0);
-  }
-}
-
-@utility request-refused {
-  transform: translateY(-40px);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: request-refused 620ms backwards;
-  }
-}
-
-/* Reaches the place just after the winner, then is turned back. */
-@keyframes request-refused {
-  0% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-  }
-  85% {
-    transform: translateY(-64px);
-    animation-timing-function: ease-out;
-  }
-}
-
-/* The pieces start touching, then part. */
-@utility cut {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: cut 220ms ease-out backwards;
-  }
-}
-
-@keyframes cut {
-  from {
-    transform: scaleX(1.12);
-  }
-}
-
-@utility sen-lands {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: sen-lands 180ms ease-in backwards;
-  }
-}
-
-@keyframes sen-lands {
-  from {
-    opacity: 0;
-    transform: translateY(-60%);
-  }
-}
-
-@utility waits-to-print {
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(-101%);
-  }
-}
-
-@utility prints {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ticket-prints 700ms ease-out backwards;
+  40%,
+  80% {
+    translate: 8px;
   }
 }
 
 @utility zoom {
   &::backdrop {
-    background: rgb(6 10 26 / 0.92);
+    background: rgb(0 0 0 / 0.86);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     &[open] {
-      animation: zoom 180ms ease-out;
+      animation: zoom 260ms cubic-bezier(0.28, 0.11, 0.32, 1);
     }
   }
 }
@@ -356,8 +244,17 @@
 @keyframes zoom {
   from {
     opacity: 0;
-    scale: 0.95;
+    scale: 0.94;
   }
+}
+
+/* Condensed headings, used on the resume. */
+@utility sign {
+  font-family: var(--font-anek), sans-serif;
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
 }
 
 /* The resume prints on one A4 page. */

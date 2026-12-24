@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
+import { Icon } from "./icon";
 
 // A screenshot that opens large. "screen" is a desktop app: on a phone it stays big and can be swiped around.
 export function Zoom({
@@ -10,6 +11,7 @@ export function Zoom({
   alt,
   className = "",
   frame,
+  badge = "top-3 right-3",
   children,
 }: {
   kind: "phone" | "screen";
@@ -17,6 +19,8 @@ export function Zoom({
   alt: string;
   className?: string;
   frame: string;
+  // Where the "enlarge" sign sits.
+  badge?: string;
   children: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -39,12 +43,12 @@ export function Zoom({
         className={`group relative block cursor-zoom-in text-left ${className}`}
       >
         <span className={`block overflow-hidden ${frame}`}>{children}</span>
-        {/* A phone screenshot is full to the edge, so its label goes underneath. */}
+        {/* With a mouse it shows only while pointing. Touch has no pointing, so it stays. */}
         <span
           aria-hidden="true"
-          className={`absolute rounded-sm ${screen ? "right-3 bottom-3" : "top-full left-0 mt-2"} bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white group-hover:underline`}
+          className={`absolute grid size-9 place-items-center rounded-full bg-night/70 text-white backdrop-blur-md transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100 ${badge}`}
         >
-          Enlarge
+          <Icon name="expand" className="size-4.5" />
         </span>
       </button>
       <dialog
@@ -67,11 +71,16 @@ export function Zoom({
               src={src}
               alt={alt}
               sizes={screen ? "(max-width: 900px) 900px, 94vw" : "(max-width: 600px) 92vw, 480px"}
-              className={screen ? "h-auto w-[900px] max-w-none md:w-[min(94vw,1500px)]" : "mx-auto h-auto w-[min(92vw,420px)]"}
+              className={
+                screen ? "h-auto w-[900px] max-w-none md:w-[min(94vw,1500px)]" : "mx-auto h-auto w-[min(92vw,420px)]"
+              }
             />
           )}
         </div>
-        <button type="button" className="key mx-auto mt-3 block min-h-12 rounded-sm bg-white px-6 font-bold text-navy">
+        <button
+          type="button"
+          className="key mx-auto mt-4 block min-h-11 rounded-full bg-white px-6 font-medium text-night"
+        >
           Close
         </button>
       </dialog>
