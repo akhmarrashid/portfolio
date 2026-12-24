@@ -27,7 +27,7 @@ export default function Resume() {
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-[3px] border-navy pb-3">
         <div>
           <h1 className="sign font-sans text-[46px]">Akhmar Rashid</h1>
-          <p className="mt-1.5 text-[15px] font-bold">Full-stack developer, Johor, Malaysia</p>
+          <p className="mt-1.5 text-[15px] font-bold">Full-stack developer, certified in security and networking</p>
         </div>
         <ul className="text-right max-sm:text-left">
           {contacts.map(({ text, href }) => (
@@ -41,8 +41,8 @@ export default function Resume() {
       </header>
 
       <p className="mt-3 text-[12.5px]">
-        Information Systems Engineering student at UiTM who builds web and iOS apps from the database
-        to the screen. <strong>{availability}</strong>
+        Information Systems Engineering student at UiTM in Johor, Malaysia. I build web and iOS apps, and I
+        plan for who might try to break in. <strong>{availability}</strong>
       </p>
 
       <Part title="Skills">

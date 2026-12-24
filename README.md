@@ -6,24 +6,18 @@ My portfolio site, at https://akhmarrashid.vercel.app. Built with Next.js, TypeS
 |---|---|
 | `app/page.tsx` | The page: its sections and their text |
 | `app/globals.css` | Colours and lettering, with the reason for each design choice |
-| `components/order-demo.tsx` | The first screen: the visitor orders, and the board changes colour with the order |
-| `components/booking-race.tsx` | CounselLink's demo: two students, one time slot |
-| `components/pot-split.tsx` | Tabung's demo: splitting RM1,000 without losing a sen |
-| `components/receipt.tsx` | The bill at the end of the page: lists the demos the visitor tried |
-| `lib/visit.ts` | Remembers what the visitor tried, in memory only |
-| `components/rolling-amount.tsx` | The total that rolls like a till |
+| `components/cheat-demo.tsx` | The demo: the visitor changes the total, and the "server" refuses it |
+| `lib/bill.ts` | The rule behind the demo, kept apart from the screen |
 | `components/zoom.tsx` | Screenshots that open large |
-| `components/section-links.tsx` | The menu links, with the current section underlined |
 | `components/copy-email.tsx` | The "Copy email" button |
 | `components/theme-button.tsx` | The sun and moon button that switches between light and dark |
-| `lib/order.ts`, `lib/split.ts` | The rules behind the demos, kept apart from the screens |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
 | `lib/profile.ts` | Jobs, education, skills and links, used by the page and the resume |
 | `lib/contact.ts` | The email address shown on the page and the resume |
 | `app/resume/page.tsx` | The one-page resume. `public/resume.pdf` is this page printed to PDF |
 
-The demos run in the browser with sample data. They follow the same rules as the real projects, but they don't connect to them.
+The demo runs in the browser. It follows the same rule as MenuLokal, but it doesn't connect to it.
 
 ## How the Work section updates itself
 
@@ -43,9 +37,9 @@ The demos run in the browser with sample data. They follow the same rules as the
    Without the file, the site uses the repo description and topics.
 3. Push. No redeploy is needed. The page is cached and refreshed at most once a minute: the first visit after that can still show the old version while the new one is made, and the next visit shows the new one.
 
-- "Updated" and "Last worked on" use the last commit that wasn't a `portfolio.json` change. Start those commit messages with "portfolio.json".
+- `lib/projects.ts` also reads the date of the last commit that wasn't a `portfolio.json` change, and uses it to sort. Start those commit messages with "portfolio.json".
 - Private repos never get a source link. To link a live version, set the repo's **Website** field.
-- MenuLokal, CounselLink and Tabung have their own sections in `app/page.tsx`. Their title, summary, status and date still come from GitHub. Any other tagged repo is added to the short list below them.
+- MenuLokal, CounselLink and Tabung have their screenshots in `app/page.tsx`. Their title, summary, stack and status still come from GitHub. Any other tagged repo is added to the short list below them.
 - `order` sorts that short list (lower numbers show first).
 
 ## Deploy

@@ -2,13 +2,9 @@
 
 /*
   Design notes (why each choice):
-  - The big board shows the state of the demo order. Colour works like heat: cool blue while the
-    kitchen is idle, yellow when an order arrives, orange while it cooks, green when it is ready.
-  - Yellow, orange and green mean order status and nothing else. The header shows the status as a thin
-    line, and the page ends on the same blue it starts with.
-  - One typeface, Anek Latin. Squeezed and heavy it reads like a shop signboard; at normal width
-    it stays easy to read, and prices line up.
-  - Projects shrink in size and change shape down the page, so it is clear which one to look at first.
+  - One idea per screen, in this order: who I am, proof that I think about security, my work, me, contact.
+  - One accent, the blue. It fills a single section, the demo, because that is the thing to remember.
+  - One typeface, Anek Latin. Size and space separate things, so there are almost no lines or boxes.
   - Light or dark follows the system setting until the visitor picks one.
 */
 
@@ -16,30 +12,22 @@
   --font-sans: var(--font-anek), system-ui, sans-serif;
 
   /* light-dark(light value, dark value) */
-  --color-page: light-dark(#edf0fa, #0a0f24);
-  --color-panel: light-dark(#ffffff, #141b38);
+  --color-page: light-dark(#ffffff, #0a0f24);
+  --color-panel: light-dark(#eef1fa, #141b38);
   --color-ink: light-dark(#0e1638, #eef1fc);
   --color-muted: light-dark(#4a5374, #aab3d3);
   --color-line: light-dark(#cdd4ea, #2a3358);
   --color-edge: light-dark(#6b75a0, #7884b4);
 
-  /* The kitchen and the tickets look the same in both themes. */
-  --color-night: light-dark(#0e1638, #060a1a);
+  /* The same in both themes. */
   --color-navy: #0e1638;
-  --color-mist: #b4bddd;
-
-  --color-idle: #1c39bb;
-  --color-new: #ffc22e;
-  --color-cooking: #ff7d42;
-  --color-ready: #4fd694;
+  --color-blue: #1c39bb;
 }
 
 @layer base {
   html {
-    --board: var(--color-idle);
     --ring: var(--color-ink);
     color-scheme: light dark;
-    scroll-padding-top: 64px;
     /* Keeps the scrollbar's space, so the page doesn't jump when a screenshot opens. */
     scrollbar-gutter: stable;
   }
@@ -48,15 +36,6 @@
   }
   html[data-theme="dark"] {
     color-scheme: dark;
-  }
-  html[data-order="new"] {
-    --board: var(--color-new);
-  }
-  html[data-order="cooking"] {
-    --board: var(--color-cooking);
-  }
-  html[data-order="ready"] {
-    --board: var(--color-ready);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -86,29 +65,18 @@
   @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
 }
 
-/* Signboard lettering: condensed, heavy, tight. */
-@utility sign {
-  font-stretch: 80%;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.012em;
+@utility headline {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-/* Windows high contrast removes background colours, so give buttons an edge and keep the two that carry meaning. */
+/* Windows high contrast removes background colours, so give buttons an edge. */
 @media (forced-colors: active) {
   button,
   a.key {
     border: 1px solid ButtonBorder;
-  }
-  [aria-pressed="true"] {
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
-  }
-  .cut-piece {
-    forced-color-adjust: none;
-    background: CanvasText;
   }
 }
 
@@ -167,177 +135,17 @@
   }
 }
 
-/* The new colour rises from the kitchen, because that is where the status changes. */
-@utility board-rise {
+/* The server's answer to an order. */
+@utility answer {
   @media (prefers-reduced-motion: no-preference) {
-    animation: board-rise 320ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    animation: answer 200ms ease-out backwards;
   }
 }
 
-@keyframes board-rise {
-  from {
-    transform: translateY(100%);
-  }
-}
-
-/* The text changes colour when the rising board reaches it, not before. */
-@utility board-text {
-  @media (prefers-reduced-motion: no-preference) {
-    transition: color 0s 130ms;
-  }
-}
-
-/* Out of the rail in three short feeds, like a kitchen printer. */
-@utility ticket-prints {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ticket-prints 420ms ease-out backwards;
-  }
-}
-
-@keyframes ticket-prints {
-  0% {
-    transform: translateY(-100%);
-  }
-  22%,
-  32% {
-    transform: translateY(-66%);
-  }
-  56%,
-  66% {
-    transform: translateY(-30%);
-  }
-}
-
-@utility stamp {
-  rotate: -4deg;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: stamp 160ms ease-out backwards;
-  }
-}
-
-@keyframes stamp {
+@keyframes answer {
   from {
     opacity: 0;
-    scale: 1.3;
-  }
-}
-
-/* Appears after the stamp, so a double tap on "Dah Siap" can't open it. */
-@utility after-stamp {
-  animation: after-stamp 1ms 500ms backwards;
-}
-
-@keyframes after-stamp {
-  from {
-    visibility: hidden;
-  }
-}
-
-@utility roll-up {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: roll 180ms ease-out backwards;
-    --from: 45%;
-  }
-}
-
-@utility roll-down {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: roll 180ms ease-out backwards;
-    --from: -45%;
-  }
-}
-
-@keyframes roll {
-  from {
-    transform: translateY(var(--from));
-  }
-}
-
-@utility strike {
-  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 2px no-repeat;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: strike 160ms ease-out backwards;
-  }
-}
-
-@keyframes strike {
-  from {
-    background-size: 0 2px;
-  }
-}
-
-/* Booking race, 620ms: the same time as TRAVEL_MS in booking-race.tsx. The lane is 110px tall and a request is 40px. */
-@utility request-wins {
-  transform: translateY(-70px);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: request-wins 500ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
-  }
-}
-
-@keyframes request-wins {
-  from {
-    transform: translateY(0);
-  }
-}
-
-@utility request-refused {
-  transform: translateY(-40px);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: request-refused 620ms backwards;
-  }
-}
-
-/* Reaches the place just after the winner, then is turned back. */
-@keyframes request-refused {
-  0% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-  }
-  85% {
-    transform: translateY(-64px);
-    animation-timing-function: ease-out;
-  }
-}
-
-/* The pieces start touching, then part. */
-@utility cut {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: cut 220ms ease-out backwards;
-  }
-}
-
-@keyframes cut {
-  from {
-    transform: scaleX(1.12);
-  }
-}
-
-@utility sen-lands {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: sen-lands 180ms ease-in backwards;
-  }
-}
-
-@keyframes sen-lands {
-  from {
-    opacity: 0;
-    transform: translateY(-60%);
-  }
-}
-
-@utility waits-to-print {
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(-101%);
-  }
-}
-
-@utility prints {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ticket-prints 700ms ease-out backwards;
+    transform: translateY(8px);
   }
 }
 
@@ -358,6 +166,14 @@
     opacity: 0;
     scale: 0.95;
   }
+}
+
+/* Condensed headings, used on the resume. */
+@utility sign {
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
 }
 
 /* The resume prints on one A4 page. */

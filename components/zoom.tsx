@@ -39,10 +39,10 @@ export function Zoom({
         className={`group relative block cursor-zoom-in text-left ${className}`}
       >
         <span className={`block overflow-hidden ${frame}`}>{children}</span>
-        {/* A phone screenshot is full to the edge, so its label goes underneath. */}
+        {/* Only while pointing at it, so the screenshots stay quiet. */}
         <span
           aria-hidden="true"
-          className={`absolute rounded-sm ${screen ? "right-3 bottom-3" : "top-full left-0 mt-2"} bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white group-hover:underline`}
+          className="absolute top-3 right-3 rounded-sm bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           Enlarge
         </span>

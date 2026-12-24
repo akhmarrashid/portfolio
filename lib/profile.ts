@@ -72,8 +72,8 @@ export const education = {
 };
 
 export const certificates = [
-  { title: "CompTIA Network+", when: "March 2026" },
   { title: "EC-Council Certified Security Specialist (ECSS)", when: "March 2026" },
+  { title: "CompTIA Network+", when: "March 2026" },
 ];
 
 // Short versions for the resume. The home page shows the live write-ups from GitHub.
@@ -82,13 +82,13 @@ export const resumeProjects = [
     title: "MenuLokal",
     stack: "Laravel, Vue 3, Laravel Reverb",
     detail:
-      "QR ordering for small restaurants. Customers order from their phone and the order appears live on a kitchen screen. The server works out the price again and refuses dishes that have sold out.",
+      "QR ordering for small restaurants. Customers order from their phone and the order appears live on a kitchen screen. The server works out every bill from its own prices and refuses changed totals. Each restaurant only reaches its own data, checked by tests.",
   },
   {
     title: "CounselLink",
     stack: "Laravel, Vue 3, PostgreSQL",
     detail:
-      "Counselling bookings and referrals for colleges, rebuilt from my diploma final-year project. PostgreSQL itself refuses double bookings, checked by a test that races two bookings. Session notes are encrypted and only their counsellor can read them.",
+      "Counselling bookings and referrals for colleges, rebuilt from my diploma final-year project. PostgreSQL itself refuses double bookings, checked by a test that races two bookings. Session notes are encrypted, closed to other counsellors, and every opening is logged.",
   },
   {
     title: "Tabung",

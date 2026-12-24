@@ -13,10 +13,10 @@ const anek = Anek_Latin({
 export const metadata: Metadata = {
   title: "Akhmar Rashid, full-stack developer in Johor",
   description:
-    "Akhmar Rashid is a full-stack developer and Information Systems Engineering student at UiTM, working in Laravel, Vue, FastAPI and SwiftUI. Open to part-time work, and to internships from July to September.",
+    "Full-stack developer in Johor, certified in security and networking. Web apps in Laravel and Vue, iPhone apps in SwiftUI. Open to part-time work and new projects.",
   openGraph: {
     title: "Akhmar Rashid, full-stack developer",
-    description: "Laravel, Vue, FastAPI and SwiftUI. Open to part-time work, and to internships from July to September.",
+    description: "I build apps, and I think about who might break in.",
     type: "website",
   },
 };
