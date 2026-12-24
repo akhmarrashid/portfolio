@@ -16,6 +16,7 @@ import {
 import { flushSync } from "react-dom";
 import { answers, ask, mainAnswers, type Mood, NICE_TRY, NOT_WRITTEN, suggest } from "@/lib/answers";
 import { Character } from "./character";
+import { Icon } from "./icon";
 import { ThemeButton } from "./theme-button";
 
 const MoodContext = createContext<(mood: Mood | null) => void>(() => {});
@@ -23,7 +24,8 @@ const MoodContext = createContext<(mood: Mood | null) => void>(() => {});
 // Lets a demo inside an answer change my expression. null gives the usual one back.
 export const useMood = () => useContext(MoodContext);
 
-const VISITED = "answerchange";
+// Sent when the open answer changes without the browser's Back or Forward button.
+export const VISITED = "answerchange";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -44,26 +46,38 @@ function openAnswer() {
 
 export function Ask({
   intro,
-  tiles,
+  widgets,
   sections,
 }: {
   intro: ReactNode;
-  tiles: ReactNode;
+  widgets: ReactNode;
   sections: Record<string, ReactNode>;
 }) {
   const open = useSyncExternalStore(subscribe, openAnswer, () => "");
   const [typed, setTyped] = useState("");
   const [asked, setAsked] = useState("");
-  const [focused, setFocused] = useState(false);
   const [demoMood, setDemoMood] = useState<Mood | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
 
+  const main = mainAnswers.find(({ id }) => id === open);
   const answer = answers.find(({ id }) => id === open);
-  const mood: Mood = demoMood ?? (focused && typed ? "listen" : (answer?.mood ?? "idle"));
+  const mood: Mood = demoMood ?? answer?.mood ?? "smile";
+
+  // Tabs, bookmarks and the history list show which answer is open.
+  useEffect(() => {
+    document.title = main
+      ? `${main.name} | Akhmar Rashid`
+      : answer
+        ? `${answer.question} | Akhmar Rashid`
+        : "Akhmar Rashid, full-stack developer in Johor";
+  }, [main, answer]);
 
   // The browser's Back button changes the answer without show(), so tidy up here too.
   useEffect(() => {
-    const reset = () => setDemoMood(null);
+    const reset = () => {
+      setDemoMood(null);
+      requestAnimationFrame(() => title.current?.focus({ preventScroll: true }));
+    };
     window.addEventListener("popstate", reset);
     return () => window.removeEventListener("popstate", reset);
   }, []);
@@ -87,15 +101,8 @@ export function Ask({
 
   // Links to an answer are ordinary links. This only makes the change smooth.
   function follow(event: MouseEvent<HTMLDivElement>) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const href = (event.target as Element).closest("a")?.getAttribute("href");
     if (!href?.startsWith("#")) return;
     const id = href.slice(1);
@@ -104,101 +111,113 @@ export function Ask({
     show(id);
   }
 
-  const box = (
-    <QuestionBox
-      typed={typed}
-      setTyped={setTyped}
-      setFocused={setFocused}
-      above={open !== ""}
-      onAsk={(id, question) => show(id, question)}
-    />
-  );
+  const box = <QuestionBox typed={typed} setTyped={setTyped} onAsk={show} />;
 
   return (
     <MoodContext value={setDemoMood}>
       <div onClick={follow} className="flex min-h-dvh flex-col">
-        <header className="mx-auto flex min-h-18 w-full max-w-[1240px] items-center justify-between gap-x-4 px-5 md:px-8">
-          <a href="#" className="py-2.5 text-lg font-semibold whitespace-nowrap underline-offset-[6px] hover:underline">
-            Akhmar Rashid
-          </a>
-          <nav aria-label="Main" className="flex items-center gap-x-1">
-            {open !== "" &&
-              mainAnswers.map(({ id }) => (
+        <header className="bar glass sticky top-0 z-30">
+          <div className="mx-auto flex h-12 w-full max-w-[1024px] items-center justify-between px-5 text-sm">
+            <a href="#" className="-mx-2 flex h-11 items-center px-2 font-semibold whitespace-nowrap">
+              Akhmar Rashid
+            </a>
+            <nav aria-label="Main" className="flex items-center gap-x-3">
+              {mainAnswers.map(({ id, name }) => (
                 <a
                   key={id}
                   href={`#${id}`}
                   aria-current={id === open ? "page" : undefined}
-                  className="rounded-sm px-3 py-2.5 font-medium underline-offset-[6px] hover:underline aria-[current]:underline aria-[current]:decoration-2 max-lg:hidden"
+                  className="flex h-11 items-center px-2 text-ink/80 transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink max-md:hidden"
                 >
-                  {NAV[id]}
+                  {name}
                 </a>
               ))}
-            <a href="/resume.pdf" className="rounded-sm px-3 py-2.5 font-medium underline-offset-[6px] hover:underline">
-              Resume
-            </a>
-            <ThemeButton />
-          </nav>
+              <a
+                href="/resume.pdf"
+                className="flex h-11 items-center px-2 text-ink/80 transition-colors hover:text-ink"
+              >
+                Resume
+              </a>
+              <ThemeButton />
+            </nav>
+          </div>
         </header>
 
         {open === "" ? (
-          <main id="main" className="flex flex-1 flex-col items-center px-5 pb-8">
+          <main id="main" className="flex flex-1 flex-col items-center justify-center px-5 pt-5 pb-8 md:pt-6 md:pb-10">
             {intro}
-            <div className="counter relative mt-auto w-full max-w-[680px] pt-[min(20dvh,170px)] md:pt-[min(38dvh,330px)]">
+            <div className="counter mt-3 flex w-full max-w-[600px] flex-col items-center md:mt-5">
+              {/* I lean on the question box, so the picture's cut edge is never seen. */}
               <Character
-                mood={mood}
-                className="me absolute top-0 left-1/2 size-[calc(min(20dvh,170px)+10px)] -translate-x-1/2 md:size-[calc(min(38dvh,330px)+14px)]"
+                mood="hello"
+                className="me -mb-1 aspect-[391/369] h-[min(19dvh,150px)] md:h-[min(27dvh,250px)]"
               />
               {box}
             </div>
-            <div className="mb-auto w-full">{tiles}</div>
+            <div className="mt-6 w-full md:mt-8">{widgets}</div>
           </main>
         ) : (
           <>
-            <main id="main" className="mx-auto w-full max-w-[1240px] flex-1 px-5 pt-8 pb-20 md:px-8 md:pt-14">
-              {/* I stand behind the first panel of the answer, so I never cover what someone is reading. */}
-              <div className="flex items-end justify-between gap-4">
-                <div className="pb-8 md:pb-12">
+            <main id="main" className="mx-auto w-full max-w-[1024px] flex-1 px-5 pt-8 pb-12 md:pt-12 md:pb-20">
+              {main ? (
+                <>
+                  <header className="text-center">
+                    <Character mood={mood} className="me mx-auto size-24 md:size-32" />
+                    <h1 ref={title} tabIndex={-1} className="headline mt-3 text-[clamp(40px,7vw,80px)] outline-none">
+                      {main.title}
+                    </h1>
+                    <p className="mx-auto mt-3 max-w-[30em] text-xl leading-snug text-balance text-muted md:mt-4 md:text-2xl md:leading-snug">
+                      {main.text}
+                    </p>
+                  </header>
+                  <div className="mt-9 md:mt-14">
+                    {Object.entries(sections).map(([id, section]) => (
+                      <div key={id} hidden={id !== open}>
+                        {section}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className="mx-auto max-w-[600px] py-6 md:py-14">
                   <h1
                     ref={title}
                     tabIndex={-1}
-                    className="headline max-w-[16em] text-[clamp(34px,4.6vw,60px)] wrap-anywhere outline-none"
+                    className="pop ml-auto w-fit max-w-[85%] rounded-[24px] rounded-br-md bg-blue px-5 py-3 text-xl leading-snug font-normal wrap-anywhere text-white outline-none md:text-2xl md:leading-snug"
                   >
-                    {asked && (open === NICE_TRY || open === NOT_WRITTEN) ? `“${asked}”` : answer?.question}
+                    {asked && (open === NICE_TRY || open === NOT_WRITTEN) ? asked : answer?.question}
                   </h1>
-                  {answer?.text && (
-                    <div className="mt-4 max-w-[30em] text-lg leading-snug md:mt-5 md:text-2xl md:leading-snug">
-                      <p>{answer.text}</p>
-                      {answer.link && (
-                        <a
-                          href={answer.link.href}
-                          className="key mt-8 inline-flex min-h-13 items-center rounded-md bg-blue px-6 text-lg font-semibold text-white underline-offset-4 hover:underline"
-                        >
-                          {answer.link.label}
-                        </a>
-                      )}
-                    </div>
+                  <div className="mt-5 flex items-end gap-3">
+                    <Character mood={mood} className="me size-16 shrink-0 md:size-20" />
+                    <p className="pop rounded-[24px] rounded-bl-md bg-fill px-5 py-3 text-xl leading-snug md:text-2xl md:leading-snug">
+                      {answer?.text}
+                    </p>
+                  </div>
+                  {answer?.link && (
+                    <a
+                      href={answer.link.href}
+                      className="key mt-7 ml-19 inline-flex min-h-11 items-center rounded-full bg-blue px-5.5 font-medium text-white md:ml-23"
+                    >
+                      {answer.link.label}
+                    </a>
                   )}
                 </div>
-                <Character mood={mood} className={`me size-28 shrink-0 md:size-52 ${WITHOUT_ME[open] ?? ""}`} />
-              </div>
-              {Object.entries(sections).map(([id, section]) => (
-                <div key={id} hidden={id !== open}>
-                  {section}
-                </div>
-              ))}
-              <NextQuestions open={open} />
+              )}
             </main>
-            <div className="pointer-events-none sticky bottom-0 z-20 px-5 pb-4 md:pb-6">
-              <div className="counter relative mx-auto w-full max-w-[680px]">{box}</div>
+            <div className="mx-auto w-full max-w-[1024px] px-5 pb-12 md:pb-16">
+              <div className="counter mx-auto max-w-[600px]">{box}</div>
+              {/* On a wide screen the bar already has these five. */}
+              <div className={`mt-8 md:mt-10 ${main ? "md:hidden" : ""}`}>{widgets}</div>
             </div>
           </>
         )}
         {open === "" && (
-          // Without JavaScript, and for search engines, the answers are simply listed under the box.
-          <div className="answers-below mx-auto w-full max-w-[1240px] px-5 md:px-8">
-            {mainAnswers.map(({ id, question }) => (
+          // Without JavaScript, and for search engines, the answers are simply listed under the widgets.
+          <div className="answers-below mx-auto w-full max-w-[1024px] px-5">
+            {mainAnswers.map(({ id, title, text }) => (
               <section key={id} id={id} className="py-16">
-                <h2 className="headline mb-8 text-4xl">{question}</h2>
+                <h2 className="headline text-center text-5xl">{title}</h2>
+                <p className="mx-auto mt-3 mb-10 max-w-[30em] text-center text-xl text-balance text-muted">{text}</p>
                 {sections[id]}
               </section>
             ))}
@@ -209,53 +228,46 @@ export function Ask({
   );
 }
 
-// Two answers show me themselves: a photo in About, and next to the server on a phone in the demo.
-const WITHOUT_ME: Record<string, string> = { about: "hidden", cheat: "max-lg:hidden" };
-
-const NAV: Record<string, string> = {
-  work: "Work",
-  cheat: "Cheat my app",
-  security: "Security",
-  about: "About",
-  hire: "Contact",
-};
-
-function NextQuestions({ open }: { open: string }) {
-  const index = mainAnswers.findIndex(({ id }) => id === open);
-  const next = [1, 2].map((step) => mainAnswers[(index + step + mainAnswers.length) % mainAnswers.length]);
-  return (
-    <nav aria-label="More questions" className="mt-16 flex flex-wrap gap-3 md:mt-20">
-      {next.map(({ id, question }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className="key inline-flex min-h-12 items-center rounded-md bg-panel px-5 text-lg font-medium underline-offset-4 hover:underline"
-        >
-          {question}
-        </a>
-      ))}
-    </nav>
-  );
-}
-
 function QuestionBox({
   typed,
   setTyped,
-  setFocused,
-  above,
   onAsk,
 }: {
   typed: string;
   setTyped: (text: string) => void;
-  setFocused: (focused: boolean) => void;
-  above: boolean;
   onAsk: (id: string, question: string) => void;
 }) {
   const [listOpen, setListOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [space, setSpace] = useState({ up: false, height: 320 });
   const input = useRef<HTMLInputElement>(null);
+  const activeOption = useRef<HTMLLIElement>(null);
   const list = useId();
   const options = listOpen ? suggest(typed) : [];
+
+  // The suggestions open where there is more room, which on a phone depends on its keyboard.
+  useEffect(() => {
+    if (!listOpen) return;
+    const measure = () => {
+      if (!input.current) return;
+      const box = input.current.getBoundingClientRect();
+      const below = (window.visualViewport?.height ?? window.innerHeight) - box.bottom - 24;
+      const above = box.top - 48 - 24;
+      const up = below < 220 && above > below;
+      setSpace({ up, height: Math.max(up ? above : below, 96) });
+    };
+    measure();
+    window.visualViewport?.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      window.visualViewport?.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure);
+    };
+  }, [listOpen]);
+
+  useEffect(() => {
+    activeOption.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [active]);
 
   function choose(id: string) {
     setListOpen(false);
@@ -286,11 +298,11 @@ function QuestionBox({
   }
 
   return (
-    <form onSubmit={submit} className="box pointer-events-auto relative z-20">
+    <form onSubmit={submit} className="box relative z-20 w-full">
       <label htmlFor="question" className="sr-only">
         Ask me a question
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-box p-2 shadow-[0_10px_30px_-12px_rgb(14_22_56/0.28)] focus-within:border-ink">
+      <div className="flex items-center rounded-full border border-line/70 py-1.5 pr-1.5 pl-6 shadow-[0_8px_30px_rgb(0_0_0/0.1)] focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-link bg-tile">
         <input
           ref={input}
           id="question"
@@ -303,14 +315,10 @@ function QuestionBox({
           autoComplete="off"
           enterKeyHint="go"
           maxLength={120}
-          placeholder="Ask me anything"
+          placeholder="Ask about me or my work"
           value={typed}
-          onFocus={() => {
-            setFocused(true);
-            setListOpen(true);
-          }}
+          onFocus={() => setListOpen(true)}
           onBlur={() => {
-            setFocused(false);
             setListOpen(false);
             setActive(-1);
           }}
@@ -320,32 +328,35 @@ function QuestionBox({
             setActive(-1);
           }}
           onKeyDown={onKeyDown}
-          className="min-h-12 w-full min-w-0 bg-transparent px-3 text-xl outline-none placeholder:text-muted md:px-4"
+          className="h-11 w-full min-w-0 bg-transparent text-[1.1875rem] outline-none placeholder:text-muted"
         />
         <button
           type="submit"
-          className="key min-h-12 shrink-0 rounded-md bg-blue px-5 text-lg font-semibold text-white underline-offset-4 hover:underline"
+          aria-label="Ask"
+          className="key grid size-11 shrink-0 place-items-center rounded-full bg-blue text-white"
         >
-          Ask
+          <Icon name="up" className="size-5.5" />
         </button>
       </div>
       <ul
         id={list}
         role="listbox"
-        aria-label="Questions I have answered"
+        aria-label="Questions I’ve answered"
         hidden={options.length === 0}
-        className={`absolute inset-x-0 z-30 overflow-hidden rounded-xl border border-line bg-box p-2 shadow-[0_18px_40px_-14px_rgb(14_22_56/0.35)] ${above ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"}`}
+        style={{ maxHeight: space.height }}
+        className={`absolute inset-x-0 z-30 overflow-y-auto overscroll-contain rounded-[24px] border border-line/70 bg-tile p-2 shadow-[0_16px_48px_rgb(0_0_0/0.18)] ${space.up ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"}`}
       >
         {options.map(({ id, question }, index) => (
           <li
             key={id}
             id={`${list}-${id}`}
+            ref={index === active ? activeOption : undefined}
             role="option"
             aria-selected={index === active}
             // Keeps the box focused, so its blur doesn't close the list before the click lands.
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => choose(id)}
-            className="flex min-h-12 cursor-pointer items-center rounded-md px-3 text-lg hover:bg-panel aria-selected:bg-panel md:px-4"
+            className="flex min-h-11 cursor-pointer items-center rounded-2xl px-4 hover:bg-fill aria-selected:bg-fill"
           >
             {question}
           </li>

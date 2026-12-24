@@ -70,10 +70,10 @@ export function ThemeButton() {
       onClick={switchTheme}
       aria-label={label}
       title={label}
-      className={`key -mr-2.5 grid size-11 place-items-center rounded-sm hover:bg-panel ${theme ? "" : "invisible"}`}
+      className={`key -mr-3 grid size-11 place-items-center rounded-full ${theme ? "" : "invisible"}`}
     >
       {/* The key makes a fresh icon once the theme is known, so it doesn't animate on page load. */}
-      <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+      <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-5">
         <mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" />
           <circle

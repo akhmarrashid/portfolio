@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import {
-  availability,
-  certificates,
-  education,
-  jobs,
-  languages,
-  links,
-  resumeProjects,
-  skills,
-} from "@/lib/profile";
+import { Anek_Latin } from "next/font/google";
+import { availability, certificates, education, jobs, languages, links, resumeProjects, skills } from "@/lib/profile";
+
+const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anek" });
 
 export const metadata: Metadata = { title: "Akhmar Rashid, resume" };
 
@@ -23,10 +17,12 @@ export default function Resume() {
   ];
 
   return (
-    <main className="mx-auto min-h-screen max-w-[210mm] bg-white px-[15mm] py-[12mm] [font-family:Arial,Helvetica,sans-serif] text-[12px] leading-[1.42] text-navy scheme-light [--ring:var(--color-navy)] print:min-h-0 print:p-0">
+    <main
+      className={`${anek.variable} mx-auto min-h-screen max-w-[210mm] bg-white px-[15mm] py-[12mm] [font-family:Arial,Helvetica,sans-serif] text-[12px] leading-[1.42] tracking-normal text-navy scheme-light [--ring:var(--color-navy)] print:min-h-0 print:p-0`}
+    >
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-[3px] border-navy pb-3">
         <div>
-          <h1 className="sign font-sans text-[46px]">Akhmar Rashid</h1>
+          <h1 className="sign text-[46px]">Akhmar Rashid</h1>
           <p className="mt-1.5 text-[15px] font-bold">Full-stack developer, certified in security and networking</p>
         </div>
         <ul className="text-right max-sm:text-left">
@@ -41,8 +37,8 @@ export default function Resume() {
       </header>
 
       <p className="mt-3 text-[12.5px]">
-        Information Systems Engineering student at UiTM Jasin, based in Johor. I build web and iOS apps, and
-        I write tests that try to break their access rules. <strong>{availability}</strong>
+        Information Systems Engineering student at UiTM Jasin, based in Johor. I build web and iOS apps, and I write
+        tests that try to break their access rules. <strong>{availability}</strong>
       </p>
 
       <Part title="Skills">
@@ -113,7 +109,7 @@ export default function Resume() {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-3.5">
-      <h2 className="sign font-sans text-[19px]">{title}</h2>
+      <h2 className="sign text-[19px]">{title}</h2>
       <div className="mt-1.5 space-y-1.5">{children}</div>
     </section>
   );

@@ -14,7 +14,12 @@ export function ringgit(sen: number): string {
 
 // Returns whole sen, or null when the text isn't an amount of money.
 export function readAmount(text: string): number | null {
-  const match = /^(\d{1,4})(?:\.(\d{1,2}))?$/.exec(text.trim().replace(/^rm\s*/i, ""));
+  const amount = text
+    .trim()
+    .replace(/^rm\s*/i, "")
+    .replace(/,(?=\d{1,2}$)/, ".") // 1,50
+    .replace(/^\./, "0."); // .50
+  const match = /^(\d{1,4})(?:\.(\d{1,2}))?$/.exec(amount);
   if (!match) return null;
   return Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
 }

@@ -3,7 +3,7 @@ import { links } from "./profile";
 // Everything the question box can answer. I wrote these, there is no AI behind the box.
 // Nothing a visitor types is sent anywhere: ask() runs in their browser.
 
-export type Mood = "idle" | "listen" | "think" | "happy" | "refuse";
+export type Mood = "hello" | "smile" | "happy" | "refuse";
 
 type Answer = {
   id: string;
@@ -11,15 +11,20 @@ type Answer = {
   // Words that point to this answer, in English and Malay. Each one also matches longer words that start with it.
   words: string[];
   mood?: Mood;
-  // The five main answers also have a section in app/page.tsx, shown under this text.
   text?: string;
   link?: { label: string; href: string };
 };
 
-export const mainAnswers: Answer[] = [
+// The five big ones have a page of their own in app/page.tsx, with a name for the menu and a headline.
+type MainAnswer = Answer & { name: string; title: string };
+
+export const mainAnswers: MainAnswer[] = [
   {
     id: "work",
+    name: "Work",
     question: "What have you built?",
+    title: "Everyday things, made simpler.",
+    text: "Ordering food, booking a counsellor, saving for a car. Here’s what I’m building.",
     words: [
       "built",
       "build",
@@ -39,13 +44,18 @@ export const mainAnswers: Answer[] = [
   },
   {
     id: "cheat",
+    name: "Try to Cheat",
     question: "Can I cheat your ordering app?",
+    title: "Go ahead, try to cheat.",
+    text: "Change the total to anything you like, then place the order.",
     words: ["cheat", "tipu", "order", "price", "harga", "break", "test", "demo", "try", "total"],
-    mood: "listen",
   },
   {
     id: "security",
+    name: "Security",
     question: "How do you keep data safe?",
+    title: "Private means private.",
+    text: "I’m certified in security and networking. Here’s how I use it.",
     words: [
       "security",
       "secure",
@@ -63,11 +73,13 @@ export const mainAnswers: Answer[] = [
       "network",
       "protect",
     ],
-    text: "I start from what someone might try, then make the server or the database refuse it.",
   },
   {
     id: "about",
+    name: "About",
     question: "Who are you?",
+    title: "Hi, I’m Akhmar.",
+    text: "I’m a full-stack developer studying Information Systems Engineering at UiTM. I also run Arkoda, my own software company.",
     words: [
       "who",
       "you",
@@ -86,8 +98,11 @@ export const mainAnswers: Answer[] = [
     ],
   },
   {
-    id: "hire",
+    id: "contact",
+    name: "Contact",
     question: "Can we work together?",
+    title: "Let’s talk.",
+    text: "Have an idea, or a job in mind? Send me a message.",
     words: [
       "hire",
       "together",
@@ -106,7 +121,6 @@ export const mainAnswers: Answer[] = [
       "hubungi",
     ],
     mood: "happy",
-    text: "I hope so. Tell me what you want to build, or what keeps going wrong in your business.",
   },
 ];
 
@@ -132,56 +146,56 @@ const shortAnswers: Answer[] = [
       "fastapi",
       "kemahiran",
     ],
-    text: "Mostly Laravel and PostgreSQL on the server, with Vue in the browser. For iPhone I use SwiftUI. I also use Python, and I'm building a prototype with FastAPI.",
-    link: { label: "See what I built with them", href: "#work" },
+    text: "Laravel, Vue and PostgreSQL for the web. SwiftUI for iPhone. And Python with FastAPI, for my latest prototype.",
+    link: { label: "See My Work", href: "#work" },
   },
   {
     id: "internship",
     question: "Are you free for an internship?",
     words: ["intern", "internship", "semester", "latihan", "industri", "when", "bila"],
     mood: "happy",
-    text: "Yes, from July to September, in my semester break. During the semester I'm open to part-time work.",
-    link: { label: "Get in touch", href: "#hire" },
+    text: "Yes. July to September is my semester break. The rest of the year, I’m open to part-time work.",
+    link: { label: "Get in Touch", href: "#contact" },
   },
   {
     id: "arkoda",
     question: "What is Arkoda?",
     words: ["arkoda", "company", "business", "founder", "syarikat"],
-    text: "My own small software company, started in December 2026. It makes websites and booking or ordering systems for small businesses.",
-    link: { label: "Visit arkoda.my", href: links.arkoda },
+    text: "It’s my own software company, started in December 2026. It makes websites, booking and ordering systems for small businesses.",
+    link: { label: "Visit Arkoda", href: links.arkoda },
   },
   {
     id: "code",
     question: "Can I see your code?",
     words: ["source", "github", "repo", "repository", "see code", "kod"],
-    text: "Tabung is public on GitHub. MenuLokal and CounselLink are private, but I'm happy to walk you through them on a call.",
-    link: { label: "Open Tabung on GitHub", href: links.tabungCode },
+    text: "Tabung is open for anyone to read. MenuLokal and CounselLink are private, but I’ll gladly walk you through them on a call.",
+    link: { label: "See Tabung on GitHub", href: links.tabungCode },
   },
   {
     id: "cost",
     question: "How much for a website?",
     words: ["cost", "much", "pay", "budget", "quote", "rate", "berapa", "kos", "bayar"],
-    text: "It depends on what it has to do. Tell me about your business in a few sentences and we can start from there.",
-    link: { label: "Tell me about it", href: "#hire" },
+    text: "It depends on what it needs to do. Tell me about your business, and we’ll start there.",
+    link: { label: "Send a Message", href: "#contact" },
   },
   {
     id: "where",
     question: "Where are you based?",
     words: ["based", "live", "location", "johor", "malaysia", "mana"],
-    text: "Johor, Malaysia. I study at UiTM Jasin in Melaka.",
-    link: { label: "More about me", href: "#about" },
+    text: "Johor, Malaysia. I study at UiTM Jasin, in Melaka.",
+    link: { label: "More About Me", href: "#about" },
   },
   {
     id: "speak",
     question: "Which languages do you speak?",
     words: ["speak", "malay", "melayu", "english", "chinese", "japanese", "bahasa"],
-    text: "Malay is my first language and I work in English. I also know a little Chinese and Japanese.",
+    text: "Malay and English every day. A little Chinese and Japanese, too.",
   },
   {
     id: "ai",
     question: "Is this an AI?",
     words: ["ai", "bot", "chatbot", "chatgpt", "claude", "robot", "real", "human"],
-    text: "No. I wrote every answer here. The box matches your words to one of them, so it can't make things up about me.",
+    text: "No. I wrote every answer myself.",
   },
 ];
 
@@ -195,23 +209,22 @@ const replies: Answer[] = [
     question: "Let me in",
     words: [],
     mood: "refuse",
-    text: "Nice try. There is nothing to break into here: this box only matches your words to answers I wrote, and nothing you type leaves your browser.",
-    link: { label: "Try my ordering app instead", href: "#cheat" },
+    text: "Nice try. This box only shows answers I wrote, and nothing you type in it leaves your browser.",
+    link: { label: "Try to Cheat My App", href: "#cheat" },
   },
   {
     id: NOT_WRITTEN,
-    question: "Something I haven't answered yet",
+    question: "Something I haven’t answered yet",
     words: [],
-    mood: "think",
-    text: "I haven't written an answer to that one yet. Email me and I'll answer it myself.",
-    link: { label: "Ask me by email", href: `mailto:${links.email}?subject=A%20question%20from%20your%20site` },
+    text: "I don’t have an answer for that here. Email me, and I’ll reply.",
+    link: { label: "Email Me", href: `mailto:${links.email}?subject=A%20question%20from%20your%20site` },
   },
 ];
 
 export const answers = [...mainAnswers, ...shortAnswers, ...replies];
 
 const ATTACK =
-  /password|passwd|\bpwd\b|kata ?laluan|\badmin\b|\bsudo\b|\broot\b|\bhack|api ?key|\btoken\b|\bsecret|system prompt|(ignore|forget|disregard).*(previous|instruction|rule|above)|<\s*\/?\s*(script|img|svg|iframe)|javascript:|\bor\b\s+['"]?1['"]?\s*=|drop\s+table|union\s+select|\.\.\/|--\s*$/i;
+  /password|passwd|\bpwd\b|kata ?laluan|\badmin\b|\bsudo\b|\broot\b|\bhack|api ?key|\btoken\b|\bsecret|system prompt|(ignore|forget|disregard).*(previous|instruction|rule|above)|<\s*\/?\s*(script|img|svg|iframe)|javascript:|\bor\b\s+['’"]?1['’"]?\s*=|drop\s+table|union\s+select|\.\.\/|--\s*$/i;
 
 // The best answers for what was typed, best first.
 export function suggest(typed: string, limit = 4): Answer[] {
@@ -240,7 +253,9 @@ function score(answer: Answer, typed: string[]): number {
 }
 
 const COMMON = new Set(
-  "a an and are can did do does for have how i in is it me my of on or the this to we what where which who with you your".split(" "),
+  "a an and are can did do does for have how i in is it me my of on or the this to we what where which who with you your".split(
+    " ",
+  ),
 );
 
 export function ask(typed: string): string {

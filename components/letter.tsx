@@ -5,42 +5,39 @@ import { CopyEmail } from "./copy-email";
 
 // A message the visitor writes here and sends from their own email app. This site never sees it.
 export function Letter({ email }: { email: string }) {
-  const [text, setText] = useState("Hi Akhmar,\n\nI need ");
-  const href = `mailto:${email}?subject=${encodeURIComponent("From your website")}&body=${encodeURIComponent(text)}`;
+  const [text, setText] = useState("");
+  const href = `mailto:${email}?subject=${encodeURIComponent("Hello from your website")}&body=${encodeURIComponent(text)}`;
 
   return (
-    <div className="rounded-xl bg-blue p-3 [--ring:white] md:p-5">
-      <div className="rounded-lg bg-white p-5 text-navy [--ring:var(--color-navy)] md:p-9">
-        <p className="border-b border-[#c9d0e6] pb-4 text-lg wrap-anywhere md:text-xl">
-          <span className="text-[#4a5374]">To </span>
-          <a href={`mailto:${email}`} className="font-semibold underline underline-offset-4 hover:decoration-2">
-            {email}
-          </a>
-        </p>
-        <label htmlFor="letter" className="sr-only">
-          Your message
-        </label>
-        <textarea
-          id="letter"
-          rows={5}
-          maxLength={1500}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          className="mt-3 block w-full resize-y rounded-md bg-white py-2 text-xl leading-relaxed md:text-2xl md:leading-relaxed"
-        />
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a
-            href={href}
-            className="key inline-flex min-h-13 items-center rounded-md bg-blue px-6 text-lg font-semibold text-white underline-offset-4 hover:underline"
-          >
-            Open it in my email app
-          </a>
-          <CopyEmail email={email} />
-        </div>
-        <p className="mt-4 text-base text-[#4a5374]">
-          You send it from your own email. This page doesn&apos;t keep a copy.
-        </p>
+    <div className="mx-auto max-w-[640px] rounded-tile bg-tile p-5 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-link md:p-8">
+      <p className="flex flex-wrap items-baseline gap-x-2 border-b border-line pb-4 wrap-anywhere">
+        <span className="text-muted">To:</span>
+        <a href={`mailto:${email}`} className="text-link hover:underline">
+          {email}
+        </a>
+      </p>
+      <label htmlFor="letter" className="sr-only">
+        Your message
+      </label>
+      <textarea
+        id="letter"
+        rows={6}
+        maxLength={1500}
+        placeholder="Hi Akhmar, I have an idea."
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        className="mt-4 block w-full resize-none bg-transparent text-xl leading-normal outline-none placeholder:text-muted"
+      />
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <a
+          href={href}
+          className="key inline-flex min-h-11 items-center rounded-full bg-blue px-5.5 font-medium text-white"
+        >
+          Continue in Email
+        </a>
+        <CopyEmail email={email} />
       </div>
+      <p className="mt-5 text-sm text-muted">Your message opens in your own email app. Nothing is saved here.</p>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
+import { Icon } from "./icon";
 
 // A screenshot that opens large. "screen" is a desktop app: on a phone it stays big and can be swiped around.
 export function Zoom({
@@ -10,7 +11,7 @@ export function Zoom({
   alt,
   className = "",
   frame,
-  quiet,
+  badge = "top-3 right-3",
   children,
 }: {
   kind: "phone" | "screen";
@@ -18,8 +19,8 @@ export function Zoom({
   alt: string;
   className?: string;
   frame: string;
-  // Leaves out the Enlarge label where the picture is too small for it.
-  quiet?: boolean;
+  // Where the "enlarge" sign sits.
+  badge?: string;
   children: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -42,15 +43,13 @@ export function Zoom({
         className={`group relative block cursor-zoom-in text-left ${className}`}
       >
         <span className={`block overflow-hidden ${frame}`}>{children}</span>
-        {!quiet && (
-          /* With a mouse it shows only while pointing, so the screenshots stay quiet. Touch has no pointing, so it stays. */
-          <span
-            aria-hidden="true"
-            className="absolute top-3 right-3 rounded-sm bg-navy px-3 py-1.5 text-base leading-tight font-bold text-white [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100"
-          >
-            Enlarge
-          </span>
-        )}
+        {/* With a mouse it shows only while pointing. Touch has no pointing, so it stays. */}
+        <span
+          aria-hidden="true"
+          className={`absolute grid size-9 place-items-center rounded-full bg-night/70 text-white backdrop-blur-md transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100 ${badge}`}
+        >
+          <Icon name="expand" className="size-4.5" />
+        </span>
       </button>
       <dialog
         ref={dialog}
@@ -78,7 +77,10 @@ export function Zoom({
             />
           )}
         </div>
-        <button type="button" className="key mx-auto mt-3 block min-h-12 rounded-sm bg-white px-6 font-bold text-navy">
+        <button
+          type="button"
+          className="key mx-auto mt-4 block min-h-11 rounded-full bg-white px-6 font-medium text-night"
+        >
           Close
         </button>
       </dialog>

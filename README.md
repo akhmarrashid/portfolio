@@ -9,7 +9,8 @@ Visitors ask a question or pick one, and see one answer at a time. There is no A
 | `lib/answers.ts` | Every question, its answer, the words that lead to it, and the matching |
 | `components/ask.tsx` | The question box, the suggestions, and switching between answers |
 | `app/page.tsx` | The first screen and the five big answers |
-| `components/character.tsx` | My picture, which changes with the mood of the answer |
+| `components/character.tsx` | My Memoji, which changes with the mood of the answer |
+| `components/phone.tsx`, `components/icon.tsx` | The drawn iPhone and the icons |
 | `components/cheat-demo.tsx`, `lib/bill.ts` | Change the total, and the "server" refuses it |
 | `components/note-demo.tsx` | Try to open a private counselling note |
 | `components/letter.tsx` | A message that opens in the visitor's own email app |
@@ -45,7 +46,7 @@ To add an answer, add one entry to `shortAnswers` in `lib/answers.ts`. Its `id` 
 
 - `lib/projects.ts` also reads the date of the last commit that wasn't a `portfolio.json` change, and uses it to sort. Start those commit messages with "portfolio.json".
 - Private repos never get a source link. To link a live version, set the repo's **Website** field.
-- MenuLokal, CounselLink, Tabung and SlotSenang have their own picture and colour in `app/page.tsx`. Their title, summary, stack and status still come from GitHub. Any other tagged repo is added after them as text.
+- MenuLokal, CounselLink, Tabung and SlotSenang have their own picture, colour and one-line description in `app/page.tsx`. Their title, stack and status still come from GitHub. Any other tagged repo is added after them as text, with its summary.
 - `order` sorts those other repos (lower numbers show first).
 
 ## Deploy

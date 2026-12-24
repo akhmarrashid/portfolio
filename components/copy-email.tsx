@@ -21,16 +21,12 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={copy}
-        className="key min-h-12 min-w-40 max-w-full rounded-md bg-[#e4e9f6] px-5 text-lg text-navy font-semibold underline-offset-4 hover:underline"
-      >
-        {result === "copied" ? "Copied" : result === "failed" ? "Couldn't copy" : "Copy email"}
+      <button type="button" onClick={copy} className="key min-h-11 min-w-38 rounded-full bg-fill px-5 font-medium">
+        {result === "copied" ? "Copied" : result === "failed" ? "Couldn’t Copy" : "Copy Address"}
       </button>
       <span role="status" className="sr-only">
         {result === "copied" && "Email address copied."}
-        {result === "failed" && "Couldn't copy. The address is in the link before this button."}
+        {result === "failed" && "Couldn’t copy. The address is in the link before this button."}
       </span>
     </>
   );
