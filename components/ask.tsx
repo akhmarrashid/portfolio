@@ -165,12 +165,6 @@ export function Ask({
                   {name}
                 </a>
               ))}
-              <a
-                href="/resume.pdf"
-                className="flex h-11 items-center px-2 text-ink/80 transition-colors hover:text-ink"
-              >
-                Resume
-              </a>
               <ThemeButton />
             </nav>
           </div>

@@ -172,6 +172,13 @@ const shortAnswers: Answer[] = [
     link: { label: "See Tabung on GitHub", href: links.tabungCode },
   },
   {
+    id: "resume",
+    question: "Can I see your resume?",
+    words: ["resume", "résumé", "cv"],
+    text: "Of course. It’s a PDF, so you can read it here or save it.",
+    link: { label: "Open My Resume", href: "/resume.pdf" },
+  },
+  {
     id: "cost",
     question: "How much for a website?",
     words: ["cost", "much", "pay", "budget", "quote", "rate", "berapa", "kos", "bayar"],
