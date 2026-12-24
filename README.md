@@ -10,6 +10,7 @@ Visitors ask a question or pick one, and see one answer at a time. There is no A
 | `components/ask.tsx` | The question box, the suggestions, and switching between answers |
 | `app/page.tsx` | The first screen and the five big answers |
 | `components/character.tsx` | My Memoji, which changes with the mood of the answer |
+| `components/app-icon.tsx` | The five icons on the first screen, drawn as one set |
 | `components/phone.tsx`, `components/icon.tsx` | The drawn iPhone and the icons |
 | `components/cheat-demo.tsx`, `lib/bill.ts` | Change the total, and the "server" refuses it |
 | `components/note-demo.tsx` | Try to open a private counselling note |

@@ -44,6 +44,18 @@ function openAnswer() {
   return answers.some((answer) => answer.id === id) ? id : "";
 }
 
+function iconInView(id: string) {
+  const icon = document.querySelector<HTMLElement>(`.app[href="#${id}"] .app-tile`);
+  const { top = 0, bottom = 0 } = icon?.getBoundingClientRect() ?? {};
+  return bottom > 0 && top < window.innerHeight ? icon : null;
+}
+
+// Marks the one element that grows or shrinks in the next change. Two at once would cancel it.
+function grow(element: HTMLElement | null) {
+  document.querySelectorAll("[data-grow]").forEach((marked) => marked.removeAttribute("data-grow"));
+  element?.setAttribute("data-grow", "");
+}
+
 export function Ask({
   intro,
   widgets,
@@ -58,6 +70,7 @@ export function Ask({
   const [asked, setAsked] = useState("");
   const [demoMood, setDemoMood] = useState<Mood | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
+  const latest = useRef<ViewTransition>(null);
 
   const main = mainAnswers.find(({ id }) => id === open);
   const answer = answers.find(({ id }) => id === open);
@@ -83,20 +96,40 @@ export function Ask({
   }, []);
 
   function show(id: string, question = "") {
+    const from = openAnswer();
     const change = () => {
       flushSync(() => {
         setTyped("");
         setAsked(question);
         setDemoMood(null);
-        if (id !== openAnswer()) window.history.pushState(null, "", id ? `#${id}` : window.location.pathname);
+        if (id !== from) window.history.pushState(null, "", id ? `#${id}` : window.location.pathname);
         window.dispatchEvent(new Event(VISITED));
       });
       window.scrollTo({ top: 0, behavior: "instant" });
       title.current?.focus({ preventScroll: true });
     };
+    // The entrance belongs to the first visit only.
+    document.documentElement.dataset.arrived = "";
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("startViewTransition" in document)) change();
-    else document.startViewTransition(change).ready.catch(() => {});
+    if (still || !("startViewTransition" in document)) {
+      change();
+      return;
+    }
+
+    // An answer opens out of its icon, and closes back into it, like an app on an iPhone.
+    const page = () => document.getElementById("main");
+    const before = id === from ? null : id ? iconInView(id) : page();
+    grow(before);
+    const transition = document.startViewTransition(() => {
+      grow(null);
+      change();
+      if (before) grow(id ? page() : iconInView(from));
+    });
+    latest.current = transition;
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
+      if (latest.current === transition) grow(null);
+    });
   }
 
   // Links to an answer are ordinary links. This only makes the change smooth.
@@ -150,7 +183,7 @@ export function Ask({
               {/* I lean on the question box, so the picture's cut edge is never seen. */}
               <Character
                 mood="hello"
-                className="me -mb-1 aspect-[391/369] h-[min(19dvh,150px)] md:h-[min(27dvh,250px)]"
+                className="arrive-me me -mb-1 aspect-[391/369] h-[min(19dvh,150px)] md:h-[min(27dvh,250px)]"
               />
               {box}
             </div>
@@ -344,7 +377,7 @@ function QuestionBox({
         aria-label="Questions I’ve answered"
         hidden={options.length === 0}
         style={{ maxHeight: space.height }}
-        className={`absolute inset-x-0 z-30 overflow-y-auto overscroll-contain rounded-[24px] border border-line/70 bg-tile p-2 shadow-[0_16px_48px_rgb(0_0_0/0.18)] ${space.up ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"}`}
+        className={`unfold absolute inset-x-0 z-30 overflow-y-auto overscroll-contain rounded-[24px] border border-line/70 bg-tile p-2 shadow-[0_16px_48px_rgb(0_0_0/0.18)] ${space.up ? "origin-bottom bottom-[calc(100%+10px)]" : "origin-top top-[calc(100%+10px)]"}`}
       >
         {options.map(({ id, question }, index) => (
           <li
