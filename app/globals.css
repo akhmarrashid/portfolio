@@ -98,7 +98,8 @@
 
 /*
   Motion rules: the page answers a press on the next frame, and nothing makes the visitor wait.
-  Things they press shrink a little and spring back. Motion is used only where something really happened.
+  Things they press shrink a little and spring back. An answer opens out of its icon. Tiles settle as they are
+  scrolled into view, moved by the visitor's own finger, and never hide their text.
   Every animation ends at the element's normal state, so reduced motion simply leaves it out.
 */
 @theme {
@@ -184,9 +185,225 @@ html:not([data-spreading]) {
   animation-duration: 240ms;
 }
 
+/* The icon stretches into the page while its colour fades, and the page is uncovered from the top. */
+[data-grow] {
+  view-transition-name: grow;
+
+  /* Solid while it moves, so the icons behind don't show through. */
+  &:is(main) {
+    background: var(--color-page);
+  }
+}
+::view-transition-group(me) {
+  z-index: 1;
+}
+::view-transition-group(grow) {
+  overflow: clip;
+  border-radius: 28px;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(grow),
+::view-transition-new(grow) {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal;
+  animation-duration: 260ms;
+}
+
 /* The same answers in one long page, shown only when JavaScript is off (see app/page.tsx). */
 .answers-below {
   display: none;
+}
+
+/* The first visit: the headline comes into focus, I pop up from behind the box, and the icons land one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-arrived]) {
+    & .arrive {
+      animation: arrive 700ms cubic-bezier(0.28, 0.11, 0.32, 1) backwards;
+    }
+    & .arrive-me {
+      clip-path: inset(-50% -50% 0);
+      & img {
+        animation: peek 900ms 180ms var(--ease-spring) backwards;
+      }
+    }
+    & .apps li {
+      animation: land 700ms calc(320ms + 55ms * var(--n, 0)) var(--ease-spring) backwards;
+    }
+  }
+}
+.apps li:nth-child(2) {
+  --n: 1;
+}
+.apps li:nth-child(3) {
+  --n: 2;
+}
+.apps li:nth-child(4) {
+  --n: 3;
+}
+.apps li:nth-child(5) {
+  --n: 4;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 14px;
+  }
+}
+@keyframes peek {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 28px;
+  }
+}
+
+/* Tiles settle into place as they are scrolled in, and the devices in them come up from the bottom edge. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 340px;
+    }
+    .emerge {
+      animation: emerge linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 420px;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    scale: 0.92;
+    translate: 0 36px;
+  }
+}
+@keyframes emerge {
+  from {
+    translate: 0 110px;
+  }
+}
+
+/* The icons on the first screen. Each has one small move that fits what it is. */
+.app-tile {
+  transition:
+    scale 500ms var(--ease-spring),
+    translate 500ms var(--ease-spring);
+}
+.app-tile svg * {
+  transform-box: view-box;
+}
+.app:active .app-tile {
+  scale: 0.9;
+  transition-duration: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-tile {
+    transition: none;
+  }
+  .app:active .app-tile {
+    scale: none;
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .app:hover .app-tile {
+      translate: 0 -5px;
+      scale: 1.05;
+    }
+  }
+  .app:is(:hover, :focus-visible, :active) {
+    & .app-window {
+      animation: app-window 700ms var(--ease-spring);
+    }
+    & .app-phone {
+      animation: app-phone 700ms var(--ease-spring);
+    }
+    & .app-tag {
+      transform-origin: 12px 6.7px;
+      animation: app-tag 900ms ease-in-out;
+    }
+    & .app-shackle {
+      animation: app-shackle 600ms cubic-bezier(0.3, 0, 0.2, 1);
+    }
+    & .app-head {
+      transform-origin: 12px 13px;
+      animation: app-head 700ms ease-in-out;
+    }
+    & .app-dots circle {
+      animation: app-dot 500ms ease-in-out;
+    }
+    & .app-dots circle:nth-child(2) {
+      animation-delay: 90ms;
+    }
+    & .app-dots circle:nth-child(3) {
+      animation-delay: 180ms;
+    }
+  }
+}
+@keyframes app-window {
+  from {
+    translate: 2px 1px;
+  }
+}
+@keyframes app-phone {
+  from {
+    translate: -3px 3px;
+  }
+}
+@keyframes app-tag {
+  20% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -10deg;
+  }
+  70% {
+    rotate: 5deg;
+  }
+}
+@keyframes app-shackle {
+  40%,
+  60% {
+    translate: 0 -2.4px;
+  }
+}
+@keyframes app-head {
+  30% {
+    rotate: -9deg;
+  }
+  65% {
+    rotate: 7deg;
+  }
+}
+@keyframes app-dot {
+  45% {
+    translate: 0 -2.4px;
+  }
+}
+
+/* The suggestions unfold from the question box. */
+@utility unfold {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([hidden]) {
+      animation: unfold 320ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }
 
 @utility pop {

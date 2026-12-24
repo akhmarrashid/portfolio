@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { AppIcon } from "@/components/app-icon";
 import { Ask } from "@/components/ask";
 import { CheatDemo } from "@/components/cheat-demo";
 import { Icon } from "@/components/icon";
@@ -11,10 +12,10 @@ import portrait from "@/images/akhmar.png";
 import networkPlusBadge from "@/images/comptia-network-plus.png";
 import counsellorDashboard from "@/images/counsellink-dashboard.png";
 import ecssBadge from "@/images/eccouncil-ecss.png";
-import smile from "@/images/memoji-smile.png";
 import menuLokalCustomer from "@/images/menulokal-customer.png";
 import menuLokalKitchen from "@/images/menulokal-kitchen.png";
 import tabungHome from "@/images/tabung-home.png";
+import { mainAnswers } from "@/lib/answers";
 import { availability, certificates, education, jobs, links, skills } from "@/lib/profile";
 import { getProjects, type Project } from "@/lib/projects";
 
@@ -68,7 +69,7 @@ export default async function Home() {
 
 function Intro() {
   return (
-    <div className="text-center">
+    <div className="arrive text-center">
       <h1 className="headline text-[clamp(40px,6.4vw,80px)]">
         Simple to use. <span className="inline-block">Hard to cheat.</span>
       </h1>
@@ -79,86 +80,28 @@ function Intro() {
   );
 }
 
-// Like widgets on a Home Screen: a small piece of the real thing, with its name underneath.
+// Like a Home Screen: five icons from one set, with their names underneath.
 function Widgets() {
   return (
-    <nav aria-label="Start here" className="mx-auto w-full max-w-[400px] md:max-w-[800px]">
-      <ul className="grid grid-cols-3 gap-x-3.5 gap-y-3 md:grid-cols-5 md:gap-x-5">
-        <Widget href="#work" name="Work" className="bg-linear-to-b from-[#c9f1e6] to-[#8fdcc6]" wide>
-          <span className="absolute top-[16%] right-[8%] md:top-[24%] left-[8%] flex justify-center gap-[8%]">
-            {/* One phone where the widget is square, two where it is wide. */}
-            {[
-              { src: menuLokalCustomer, size: "max-w-20 md:hidden" },
-              { src: tabungHome, size: "max-w-20 md:w-[62%] md:max-w-none" },
-            ].map(({ src, size }) => (
-              <span
-                key={src.src}
-                className={`block w-[46%] overflow-hidden rounded-[13px] border-3 border-[#0b0b0c] bg-white md:rounded-[18px] md:border-4 ${size}`}
-              >
-                <Image src={src} alt="" sizes="80px" className="h-auto w-full" />
-              </span>
-            ))}
-          </span>
-        </Widget>
-        <Widget
-          href="#cheat"
-          name="Try to Cheat"
-          className="flex-col bg-linear-to-b from-[#ffe48f] to-[#ffc933] text-night tabular-nums"
-        >
-          <s className="text-[15px] leading-tight opacity-75 md:text-lg">RM16.50</s>
-          <span className="text-2xl leading-tight font-semibold tracking-[-0.03em] md:text-[1.75rem] lg:text-[2rem]">
-            RM1.00
-          </span>
-        </Widget>
-        <Widget href="#security" name="Security" className="bg-linear-to-b from-[#2c7466] to-[#103a34] text-white">
-          <Icon name="lock" className="size-12 md:size-16" />
-        </Widget>
-        <Widget href="#about" name="About" className="bg-linear-to-b from-[#dbeaff] to-[#a9ccff]">
-          <Image src={smile} alt="" sizes="130px" className="h-auto w-[82%]" />
-        </Widget>
-        <Widget href="#contact" name="Contact" className="flex-col gap-1.5 bg-tile">
-          <span className="mr-auto ml-[12%] rounded-2xl rounded-bl-[5px] bg-fill px-3 py-1 text-[15px] md:text-[1.0625rem]">
-            Hi
-          </span>
-          <span className="mr-[12%] ml-auto rounded-2xl rounded-br-[5px] bg-blue px-3 py-1 text-[15px] text-white md:text-[1.0625rem]">
-            Hello!
-          </span>
-        </Widget>
+    <nav aria-label="Start here" className="mx-auto w-full max-w-[400px] md:max-w-[680px]">
+      <ul className="apps grid grid-cols-5 gap-x-2.5 md:gap-x-8">
+        {mainAnswers.map(({ id, name }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              className="app block rounded-2xl text-center text-xs leading-tight font-medium outline-offset-6 md:text-sm"
+            >
+              <AppIcon id={id} />
+              <span className="mt-2 block md:mt-2.5">{name}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   );
 }
 
-function Widget({
-  href,
-  name,
-  className,
-  wide,
-  children,
-}: {
-  href: string;
-  name: string;
-  className: string;
-  // Twice as wide on a phone, so five widgets fill two rows.
-  wide?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <li className={wide ? "max-md:col-span-2" : ""}>
-      <a href={href} className="group block text-center text-sm font-medium outline-offset-4">
-        <span
-          aria-hidden="true"
-          className={`key relative flex h-26 items-center justify-center overflow-hidden rounded-[24px] group-active:scale-96 md:aspect-square md:h-auto md:rounded-tile ${className}`}
-        >
-          {children}
-        </span>
-        <span className="mt-1.5 block md:mt-2">{name}</span>
-      </a>
-    </li>
-  );
-}
-
-const tile = "relative flex flex-col items-center overflow-clip rounded-tile px-6 pt-11 text-center md:pt-14";
+const tile = "rise relative flex flex-col items-center overflow-clip rounded-tile px-6 pt-11 text-center md:pt-14";
 
 function Work({ projects }: { projects: Project[] }) {
   const find = (id: string) => projects.find((project) => project.id === id);
@@ -320,7 +263,7 @@ function Shot({
   island?: "over" | "strip";
 }) {
   return (
-    <Zoom kind={kind} src={src} alt={alt} className={className} frame={frame} badge={badge}>
+    <Zoom kind={kind} src={src} alt={alt} className={`emerge ${className}`} frame={frame} badge={badge}>
       {island === "strip" && (
         <span className="relative block bg-white pt-[13%]">
           <Island className="top-[28%] aspect-[126/37] w-[30%]" />
@@ -388,7 +331,7 @@ function About() {
   return (
     <div className="grid gap-4 md:grid-cols-2 md:gap-5">
       {/* The photo has a white background. Multiply tints it, so this tile stays light in both themes. */}
-      <div className="flex flex-col items-center justify-between gap-6 overflow-clip rounded-tile bg-linear-to-b from-[#dbeaff] to-[#a9ccff] px-7 pt-7 text-night md:px-10 md:pt-10">
+      <div className="rise flex flex-col items-center justify-between gap-6 overflow-clip rounded-tile bg-linear-to-b from-[#dbeaff] to-[#a9ccff] px-7 pt-7 text-night md:px-10 md:pt-10">
         <h2 className="headline self-start text-3xl md:text-4xl">Based in Johor, Malaysia</h2>
         <Image
           src={portrait}
@@ -397,7 +340,7 @@ function About() {
           className="h-auto w-full max-w-75 mix-blend-multiply"
         />
       </div>
-      <section className="rounded-tile bg-tile p-7 md:p-10">
+      <section className="rise rounded-tile bg-tile p-7 md:p-10">
         <h2 className="headline text-3xl md:text-4xl">What I build with</h2>
         <dl className="mt-6 space-y-4">
           {skills.map(({ group, items }) => (
@@ -416,7 +359,7 @@ function About() {
 
 function History({ title, items }: { title: string; items: { when: string; title: string; org: string }[] }) {
   return (
-    <section className="rounded-tile bg-tile p-7 md:p-10">
+    <section className="rise rounded-tile bg-tile p-7 md:p-10">
       <h2 className="headline text-3xl md:text-4xl">{title}</h2>
       <ul className="mt-5 divide-y divide-line">
         {items.map(({ when, title, org }) => (
