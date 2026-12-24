@@ -15,8 +15,8 @@ export const availability =
   "Open to part-time work during the semester, and to internships in my semester break, July to September.";
 
 export const skills = [
-  { group: "Web", items: ["Laravel", "PHP", "Vue 3", "Nuxt", "Quasar", "JavaScript", "Tailwind CSS"] },
-  { group: "Back end and data", items: ["FastAPI", "Python", "PostgreSQL", "MySQL", "REST APIs"] },
+  { group: "Web", items: ["Laravel", "PHP", "Vue 3", "Nuxt", "Quasar", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
+  { group: "Back end and data", items: ["Python", "FastAPI", "Django", "Node.js", "PostgreSQL", "MySQL", "REST APIs"] },
   { group: "iOS", items: ["Swift", "SwiftUI", "SwiftData"] },
   { group: "Tools", items: ["Git", "Docker", "Grafana"] },
 ];
@@ -32,7 +32,7 @@ export const jobs = {
     detail: "My own small software company, making websites and booking or ordering systems for small businesses.",
   },
   studentqr: {
-    role: "Junior Software Developer",
+    role: "Junior Software Developer (on-job training)",
     org: "StudentQR (Jaxer Digital)",
     when: "June to September 2025",
     place: "Damansara, Selangor",
@@ -40,28 +40,28 @@ export const jobs = {
       "Built features in Laravel and PHP for the StudentQR platform, including admin dashboard work, and helped test and debug code that was already in use.",
   },
   myces: {
-    role: "Full-Stack Developer",
+    role: "Full-Stack Developer Intern",
     org: "MYCES Manufacturing",
     when: "July to October 2024",
     place: "Semenyih, Selangor",
     detail:
-      "Worked on their facilities management system, web and mobile: turned paper forms into digital ones in Vue.js and Quasar, built Grafana charts, fixed bugs, and took part in acceptance testing with the client.",
+      "Turned more than 10 paper forms into digital ones in Vue.js and Quasar, saving about 7.5 hours of data entry a week. Also built Grafana charts, fixed bugs and joined acceptance testing with the client.",
   },
 };
 
 export const education = {
   uitm: {
-    title: "Bachelor's degree (Hons) in Information Systems Engineering",
+    title: "Bachelor of Information Systems (Hons), Information Systems Engineering",
     org: "UiTM Jasin",
-    when: "September 2025 to March 2029",
-    detail: "CGPA 3.65.",
+    when: "October 2025 to March 2029",
+    detail: "CGPA 3.67. President of Kelab Kepemimpinan Muda, the young leaders' club.",
   },
   kpm: {
     title: "Diploma in Computer Science",
     org: "Kolej Profesional MARA Beranang",
     when: "August 2022 to October 2024",
     detail:
-      "CGPA 3.74, Dean's List and the MAKA excellence award. I also headed the Helping The Homeless programme in Kuala Lumpur.",
+      "CGPA 3.74, Dean's List and the MAKA excellence award. Headed the Helping The Homeless programme in Kuala Lumpur.",
   },
   excelerate: {
     title: "Cybersecurity course",
@@ -82,7 +82,7 @@ export const resumeProjects = [
     title: "MenuLokal",
     stack: "Laravel, Vue 3, Laravel Reverb",
     detail:
-      "QR ordering for small restaurants. Customers order from their phone and the order appears live on a kitchen screen. The server works out every bill from its own prices and refuses changed totals. Each restaurant only reaches its own data, checked by tests.",
+      "QR ordering for small restaurants. Customers order from their phone and the order appears live on a kitchen screen. The server works out every bill itself and refuses changed totals. Each restaurant only reaches its own data.",
   },
   {
     title: "CounselLink",
@@ -100,6 +100,12 @@ export const resumeProjects = [
   {
     title: "SlotSenang",
     stack: "FastAPI, Nuxt 3, Supabase",
-    detail: "Booking pages for barbershops and clinics that keep Friday prayer time free. A prototype: you can't finish a booking through it yet.",
+    detail: "Booking pages for barbershops and clinics that keep Friday prayer time free. A prototype, not usable yet.",
+  },
+  {
+    title: "Barber booking and management system",
+    stack: "UiTM group project, 2026",
+    detail:
+      "We interviewed the owner of Gunting Hijau barbershop in Jasin, then designed the use case and class diagrams.",
   },
 ];

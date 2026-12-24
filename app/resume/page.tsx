@@ -65,7 +65,7 @@ export default function Resume() {
       </Part>
 
       <Part title="Projects">
-        <p className="text-[#4a5374]">My own projects, all still in development.</p>
+        <p className="text-[#4a5374]">The first four are my own and still in development.</p>
         {resumeProjects.map((project) => (
           <Item key={project.title} title={project.title} when={project.stack}>
             {project.detail}

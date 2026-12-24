@@ -3,7 +3,7 @@ import { CheatDemo } from "@/components/cheat-demo";
 import { CopyEmail } from "@/components/copy-email";
 import { ThemeButton } from "@/components/theme-button";
 import { Zoom } from "@/components/zoom";
-import portrait from "@/images/akhmar.jpg";
+import portrait from "@/images/akhmar.png";
 import networkPlusBadge from "@/images/comptia-network-plus.png";
 import counsellorDashboard from "@/images/counsellink-dashboard.png";
 import ecssBadge from "@/images/eccouncil-ecss.png";
@@ -310,7 +310,10 @@ function About() {
       </h2>
       <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24">
         <div>
-          <Image src={portrait} alt="Akhmar Rashid" sizes="200px" className="h-auto w-36 rounded-md lg:w-48" />
+          {/* The photo has a white background. Multiply tints it, so the tile stays light in both themes. */}
+          <div className="w-36 overflow-hidden rounded-md bg-[#eef1fa] pt-3 lg:w-44">
+            <Image src={portrait} alt="Akhmar Rashid" sizes="176px" className="h-auto w-full mix-blend-multiply" />
+          </div>
           <p className="mt-6 max-w-[34em]">
             I study Information Systems Engineering at UiTM and build software alongside it. Most
             of my work is Laravel and PostgreSQL on the server with Vue in the browser, and SwiftUI on
