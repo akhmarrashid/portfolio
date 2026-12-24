@@ -70,7 +70,7 @@ export function ThemeButton() {
       onClick={switchTheme}
       aria-label={label}
       title={label}
-      className={`key -mr-3 grid size-11 place-items-center rounded-full ${theme ? "" : "invisible"}`}
+      className={`glass glass-key bar-theme relative col-start-3 grid size-12 justify-self-end place-items-center rounded-full ${theme ? "" : "invisible"}`}
     >
       {/* The key makes a fresh icon once the theme is known, so it doesn't animate on page load. */}
       <svg key={theme ? "known" : "unknown"} aria-hidden="true" viewBox="0 0 24 24" className="size-5">

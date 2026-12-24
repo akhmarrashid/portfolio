@@ -3,7 +3,7 @@ import { links } from "./profile";
 // Everything the question box can answer. I wrote these, there is no AI behind the box.
 // Nothing a visitor types is sent anywhere: ask() runs in their browser.
 
-export type Mood = "hello" | "smile" | "happy" | "refuse";
+export type Mood = "hello" | "smile" | "happy" | "refuse" | "laptop" | "fist" | "wave" | "heart" | "idea";
 
 type Answer = {
   id: string;
@@ -22,6 +22,7 @@ export const mainAnswers: MainAnswer[] = [
   {
     id: "work",
     name: "Work",
+    mood: "laptop",
     question: "What have you built?",
     title: "Everyday things, made simpler.",
     text: "Ordering food, booking a counsellor, saving for a car. Here’s what I’m building.",
@@ -44,10 +45,11 @@ export const mainAnswers: MainAnswer[] = [
   },
   {
     id: "cheat",
-    name: "Try to Cheat",
-    question: "Can I cheat your ordering app?",
-    title: "Go ahead, try to cheat.",
-    text: "Change the total to anything you like, then place the order.",
+    name: "Demo",
+    mood: "fist",
+    question: "Can a customer pay less than the price?",
+    title: "Try paying less.",
+    text: "You’re the customer. Change your bill to RM1 and place the order. My app checks every price, so watch what happens.",
     words: ["cheat", "tipu", "order", "price", "harga", "break", "test", "demo", "try", "total"],
   },
   {
@@ -77,6 +79,7 @@ export const mainAnswers: MainAnswer[] = [
   {
     id: "about",
     name: "About",
+    mood: "wave",
     question: "Who are you?",
     title: "Hi, I’m Akhmar.",
     text: "I’m a full-stack developer studying Information Systems Engineering at UiTM. I also run Arkoda, my own software company.",
@@ -120,13 +123,14 @@ export const mainAnswers: MainAnswer[] = [
       "upah",
       "hubungi",
     ],
-    mood: "happy",
+    mood: "heart",
   },
 ];
 
 const shortAnswers: Answer[] = [
   {
     id: "stack",
+    mood: "idea",
     question: "What do you code with?",
     words: [
       "stack",
@@ -153,12 +157,13 @@ const shortAnswers: Answer[] = [
     id: "internship",
     question: "Are you free for an internship?",
     words: ["intern", "internship", "semester", "latihan", "industri", "when", "bila"],
-    mood: "happy",
+    mood: "wave",
     text: "Yes. July to September is my semester break. The rest of the year, I’m open to part-time work.",
     link: { label: "Get in Touch", href: "#contact" },
   },
   {
     id: "arkoda",
+    mood: "idea",
     question: "What is Arkoda?",
     words: ["arkoda", "company", "business", "founder", "syarikat"],
     text: "It’s my own software company, started in December 2026. It makes websites, booking and ordering systems for small businesses.",
@@ -166,6 +171,7 @@ const shortAnswers: Answer[] = [
   },
   {
     id: "code",
+    mood: "idea",
     question: "Can I see your code?",
     words: ["source", "github", "repo", "repository", "see code", "kod"],
     text: "Tabung is open for anyone to read. MenuLokal and CounselLink are private, but I’ll gladly walk you through them on a call.",
@@ -173,6 +179,7 @@ const shortAnswers: Answer[] = [
   },
   {
     id: "resume",
+    mood: "idea",
     question: "Can I see your resume?",
     words: ["resume", "résumé", "cv"],
     text: "Of course. It’s a PDF, so you can read it here or save it.",
@@ -180,6 +187,7 @@ const shortAnswers: Answer[] = [
   },
   {
     id: "cost",
+    mood: "idea",
     question: "How much for a website?",
     words: ["cost", "much", "pay", "budget", "quote", "rate", "berapa", "kos", "bayar"],
     text: "It depends on what it needs to do. Tell me about your business, and we’ll start there.",
@@ -217,7 +225,7 @@ const replies: Answer[] = [
     words: [],
     mood: "refuse",
     text: "Nice try. This box only shows answers I wrote, and nothing you type in it leaves your browser.",
-    link: { label: "Try to Cheat My App", href: "#cheat" },
+    link: { label: "Try the Price Demo", href: "#cheat" },
   },
   {
     id: NOT_WRITTEN,

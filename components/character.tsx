@@ -1,16 +1,26 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Mood } from "@/lib/answers";
+import fist from "@/images/memoji-fist.png";
+import heart from "@/images/memoji-heart.png";
 import hello from "@/images/memoji-hello.png";
+import idea from "@/images/memoji-idea.png";
+import laptop from "@/images/memoji-laptop.png";
 import smile from "@/images/memoji-smile.png";
 import thumbsUp from "@/images/memoji-thumbs-up.png";
+import wave from "@/images/memoji-wave.png";
 import wink from "@/images/memoji-wink.png";
 
-// My Memoji. Each mood shows one of the four pictures I made.
+// My Memoji. Each mood shows one of the pictures I made.
 const faces: Record<Mood, StaticImageData> = {
   hello,
   smile,
   refuse: wink,
   happy: thumbsUp,
+  laptop,
+  fist,
+  wave,
+  heart,
+  idea,
 };
 
 export function Character({ mood, className = "" }: { mood: Mood; className?: string }) {
