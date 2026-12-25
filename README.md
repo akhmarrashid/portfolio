@@ -22,8 +22,7 @@ Visitors ask a question or pick one, and see one answer at a time. There is no A
 | `app/globals.css` | Colours and lettering, with the reason for each design choice |
 | `lib/projects.ts` | Gets my GitHub repos tagged `portfolio`, on the server |
 | `lib/fallback-projects.ts` | The saved list, shown when GitHub can't be reached |
-| `lib/profile.ts`, `lib/contact.ts` | Jobs, education, skills and links, used by the page and the resume |
-| `app/resume/page.tsx` | The one-page resume. `public/resume.pdf` is this page printed to PDF |
+| `lib/profile.ts`, `lib/contact.ts` | Jobs, education, skills and links, used by the page |
 
 Both demos run in the browser. They follow the same rules as my apps, but don't connect to them.
 
@@ -72,7 +71,3 @@ npm run dev
 ```
 
 Open http://localhost:3000. To see live projects locally, put `GITHUB_TOKEN=your-token` in a file called `.env.local`, which Git ignores.
-
-## Update the resume PDF
-
-Change the facts in `lib/profile.ts`, run `npm run dev`, open http://localhost:3000/resume, and print it to PDF (A4, no headers or footers). Save it over `public/resume.pdf`.

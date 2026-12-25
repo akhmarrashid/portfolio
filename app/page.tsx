@@ -393,9 +393,6 @@ function Contact() {
         <a className={`${button} bg-fill`} href={links.github}>
           GitHub
         </a>
-        <a className={`${button} bg-fill`} href="/resume.pdf">
-          Resume
-        </a>
       </p>
     </div>
   );
