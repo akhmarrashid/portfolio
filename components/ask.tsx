@@ -155,25 +155,21 @@ export function Ask({
         <header className="bar pointer-events-none sticky top-0 z-30">
           <div className="relative mx-auto grid h-16 w-full max-w-[1064px] grid-cols-[auto_1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] px-3 *:pointer-events-auto md:px-5">
             <NameButton open={open} />
-            <GlassNav kind="top" open={open} />
+            {/* The first screen has the icons, so the menu only appears once you leave it. */}
+            {open !== "" && <GlassNav kind="top" open={open} />}
             <ThemeButton />
           </div>
         </header>
-        {/* On the first screen of a phone, the icons do this job. */}
+        {/* The same menu for a phone, at the bottom. */}
         {open !== "" && <GlassNav kind="tabs" open={open} />}
 
         {open === "" ? (
-          <main id="main" className="flex flex-1 flex-col items-center justify-center px-5 pt-5 pb-8 md:pt-6 md:pb-10">
+          // One column, read top to bottom: who (me and the headline), then what to do (ask, or pick).
+          <main id="main" className="home flex flex-1 flex-col items-center justify-center">
+            <Character mood="hello" className="arrive-me me home-me" />
             {intro}
-            <div className="counter mt-3 flex w-full max-w-[600px] flex-col items-center md:mt-5">
-              {/* I lean on the question box, so the picture's cut edge is never seen. */}
-              <Character
-                mood="hello"
-                className="arrive-me me -mb-1 aspect-[391/369] h-[min(19dvh,150px)] md:h-[min(27dvh,250px)]"
-              />
-              {box}
-            </div>
-            <div className="mt-6 w-full md:mt-8">{widgets}</div>
+            <div className="counter home-ask">{box}</div>
+            <div className="home-apps">{widgets}</div>
           </main>
         ) : (
           <>
@@ -319,7 +315,7 @@ function QuestionBox({
       <label htmlFor="question" className="sr-only">
         Ask me a question
       </label>
-      <div className="glass relative flex items-center rounded-full py-1.5 pr-1.5 pl-6 focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-link">
+      <div className="glass relative flex items-center rounded-full py-1.5 pr-1.5 pl-6 max-[359px]:pl-4 focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-link">
         <input
           ref={input}
           id="question"
@@ -345,12 +341,13 @@ function QuestionBox({
             setActive(-1);
           }}
           onKeyDown={onKeyDown}
-          className="h-11 w-full min-w-0 bg-transparent text-[1.1875rem] outline-none placeholder:text-muted"
+          className="h-11 w-full min-w-0 bg-transparent text-[1.1875rem] max-[359px]:text-[1.0625rem] outline-none placeholder:text-muted"
         />
         <button
           type="submit"
           aria-label="Ask"
-          className="key grid size-11 shrink-0 place-items-center rounded-full bg-blue text-white"
+          // Grey until there is something to send, so it doesn't compete with the icon to start from.
+          className={`key grid size-11 shrink-0 place-items-center rounded-full transition-colors ${typed.trim() ? "bg-blue text-white" : "bg-fill text-muted"}`}
         >
           <Icon name="up" className="size-5.5" />
         </button>

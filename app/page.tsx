@@ -69,12 +69,12 @@ export default async function Home() {
 
 function Intro() {
   return (
-    <div className="arrive text-center">
-      <h1 className="headline text-[clamp(40px,6.4vw,80px)]">
-        Simple to use. <span className="inline-block">Hard to cheat.</span>
+    <div className="arrive w-full text-center">
+      <h1 className="headline home-title">
+        <span className="inline-block">Simple on top.</span> <span className="inline-block">Secure underneath.</span>
       </h1>
-      <p className="mx-auto mt-3 max-w-[22em] text-xl leading-snug text-balance text-muted md:max-w-none md:text-2xl">
-        I’m Akhmar, a full-stack developer certified in security and networking.
+      <p className="home-line mx-auto text-balance text-muted">
+        I’m Akhmar. I build web and iPhone apps.
       </p>
     </div>
   );
@@ -83,8 +83,8 @@ function Intro() {
 // Like a Home Screen: five icons from one set, with their names underneath.
 function Widgets() {
   return (
-    <nav aria-label="Start here" className="mx-auto w-full max-w-[400px] md:max-w-[680px]">
-      <ul className="apps grid grid-cols-5 gap-x-2.5 md:gap-x-8">
+    <nav aria-label="Start here" className="mx-auto w-full">
+      <ul className="apps grid grid-cols-5">
         {mainAnswers.map(({ id, name }) => (
           <li key={id}>
             <a
@@ -92,7 +92,7 @@ function Widgets() {
               className="app block rounded-2xl text-center text-xs leading-tight font-medium outline-offset-6 md:text-sm"
             >
               <AppIcon id={id} />
-              <span className="mt-2 block md:mt-2.5">{name}</span>
+              <span className="block">{name}</span>
             </a>
           </li>
         ))}
