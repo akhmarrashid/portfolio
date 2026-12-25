@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import type { Mood } from "@/lib/answers";
 import fist from "@/images/memoji-fist.png";
 import heart from "@/images/memoji-heart.png";
@@ -23,6 +23,19 @@ const faces: Record<Mood, StaticImageData> = {
   idea,
 };
 
+const SIZES = "260px";
+
+// Fetches every face ahead of time. On a phone, a face that arrives while an answer is opening can stay invisible.
+export function loadFaces() {
+  for (const src of Object.values(faces)) {
+    const { props } = getImageProps({ src, alt: "", sizes: SIZES });
+    const image = new window.Image();
+    image.sizes = SIZES;
+    image.srcset = props.srcSet ?? "";
+    image.src = props.src;
+  }
+}
+
 export function Character({ mood, className = "" }: { mood: Mood; className?: string }) {
   return (
     <span data-mood={mood} aria-hidden="true" className={`block ${className}`}>
@@ -31,7 +44,7 @@ export function Character({ mood, className = "" }: { mood: Mood; className?: st
         key={mood}
         src={faces[mood]}
         alt=""
-        sizes="260px"
+        sizes={SIZES}
         loading="eager"
         className="pop size-full object-contain object-bottom"
       />

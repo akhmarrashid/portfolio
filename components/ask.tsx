@@ -15,7 +15,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { answers, ask, mainAnswers, type Mood, NICE_TRY, NOT_WRITTEN, suggest } from "@/lib/answers";
-import { Character } from "./character";
+import { Character, loadFaces } from "./character";
 import { GlassNav } from "./glass-nav";
 import { NameButton } from "./name-button";
 import { Icon } from "./icon";
@@ -58,6 +58,9 @@ function grow(element: HTMLElement | null) {
   element?.setAttribute("data-grow", "");
 }
 
+// A finger means a keyboard slides over the page, and the browser scrolls to make room for it.
+const byTouch = () => window.matchMedia("(pointer: coarse)").matches;
+
 export function Ask({
   intro,
   widgets,
@@ -87,6 +90,12 @@ export function Ask({
         : "Akhmar Rashid, full-stack developer in Johor";
   }, [main, answer]);
 
+  // After the first screen has had its turn.
+  useEffect(() => {
+    const later = setTimeout(loadFaces, 1500);
+    return () => clearTimeout(later);
+  }, []);
+
   // The browser's Back button changes the answer without show(), so tidy up here too.
   useEffect(() => {
     const reset = () => {
@@ -97,7 +106,7 @@ export function Ask({
     return () => window.removeEventListener("popstate", reset);
   }, []);
 
-  function show(id: string, question = "") {
+  function show(id: string, question = "", keyboard = false) {
     const from = openAnswer();
     const change = () => {
       flushSync(() => {
@@ -113,7 +122,9 @@ export function Ask({
     // The entrance belongs to the first visit only.
     document.documentElement.dataset.arrived = "";
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("startViewTransition" in document)) {
+    // While a phone's keyboard closes, the page is already moving. A second movement would pile old and new on top of
+    // each other, so the answer simply pops in.
+    if (still || keyboard || !("startViewTransition" in document)) {
       change();
       return;
     }
@@ -248,33 +259,43 @@ function QuestionBox({
 }: {
   typed: string;
   setTyped: (text: string) => void;
-  onAsk: (id: string, question: string) => void;
+  onAsk: (id: string, question: string, keyboard: boolean) => void;
 }) {
   const [listOpen, setListOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [space, setSpace] = useState({ up: false, height: 320 });
+  const [space, setSpace] = useState<{ up: boolean; height: number } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const activeOption = useRef<HTMLLIElement>(null);
   const list = useId();
-  const options = listOpen ? suggest(typed) : [];
+  const options = listOpen && space ? suggest(typed) : [];
 
-  // The suggestions open where there is more room, which on a phone depends on its keyboard.
+  // The suggestions open where there is more room. On a phone that is only known once the keyboard is up and the page
+  // has stopped moving, so they wait for that instead of opening on one side and jumping to the other.
   useEffect(() => {
     if (!listOpen) return;
     const measure = () => {
       if (!input.current) return;
       const box = input.current.getBoundingClientRect();
       const below = (window.visualViewport?.height ?? window.innerHeight) - box.bottom - 24;
-      const above = box.top - 64 - 24;
+      const bar = document.querySelector(".bar")?.getBoundingClientRect().bottom ?? 0;
+      const above = box.top - Math.max(bar, 0) - 24;
       const up = below < 220 && above > below;
       setSpace({ up, height: Math.max(up ? above : below, 96) });
     };
-    measure();
-    window.visualViewport?.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, { passive: true });
+    let settled: ReturnType<typeof setTimeout>;
+    // An iPhone reports the keyboard first and scrolls the box above it up to 400 ms later. The scroll comes last.
+    const moved = (event?: Event) => {
+      clearTimeout(settled);
+      settled = setTimeout(measure, !byTouch() ? 0 : event?.type === "scroll" ? 150 : 450);
+    };
+    moved();
+    window.visualViewport?.addEventListener("resize", moved);
+    window.addEventListener("scroll", moved, { passive: true });
     return () => {
-      window.visualViewport?.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure);
+      clearTimeout(settled);
+      window.visualViewport?.removeEventListener("resize", moved);
+      window.removeEventListener("scroll", moved);
+      setSpace(null);
     };
   }, [listOpen]);
 
@@ -286,7 +307,7 @@ function QuestionBox({
     setListOpen(false);
     setActive(-1);
     input.current?.blur();
-    onAsk(id, typed.trim());
+    onAsk(id, typed.trim(), byTouch());
   }
 
   function submit(event: FormEvent) {
@@ -326,6 +347,9 @@ function QuestionBox({
           aria-autocomplete="list"
           aria-activedescendant={options[active] ? `${list}-${options[active].id}` : undefined}
           autoComplete="off"
+          // An iPhone's correction bubble would stay floating over the answer.
+          autoCorrect="off"
+          spellCheck={false}
           enterKeyHint="go"
           maxLength={120}
           placeholder="Ask about me or my work"
@@ -357,8 +381,8 @@ function QuestionBox({
         role="listbox"
         aria-label="Questions I’ve answered"
         hidden={options.length === 0}
-        style={{ maxHeight: space.height }}
-        className={`unfold absolute inset-x-0 z-30 overflow-y-auto overscroll-contain glass glass-thick rounded-[24px] p-2 ${space.up ? "origin-bottom bottom-[calc(100%+10px)]" : "origin-top top-[calc(100%+10px)]"}`}
+        style={{ maxHeight: space?.height }}
+        className={`unfold absolute inset-x-0 z-30 overflow-y-auto overscroll-contain glass glass-thick rounded-[24px] p-2 ${space?.up ? "origin-bottom bottom-[calc(100%+10px)]" : "origin-top top-[calc(100%+10px)]"}`}
       >
         {options.map(({ id, question }, index) => (
           <li
@@ -367,8 +391,9 @@ function QuestionBox({
             ref={index === active ? activeOption : undefined}
             role="option"
             aria-selected={index === active}
-            // Keeps the box focused, so its blur doesn't close the list before the click lands.
-            onPointerDown={(event) => event.preventDefault()}
+            // Keeps the box focused, so its blur doesn't close the list before the click lands. It has to be the mouse
+            // event: stopping the pointer event does this on a computer, but not on an iPhone.
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => choose(id)}
             className="flex min-h-11 cursor-pointer items-center rounded-2xl px-4 hover:bg-lens aria-selected:bg-lens"
           >
