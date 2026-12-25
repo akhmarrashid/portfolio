@@ -182,8 +182,8 @@ const shortAnswers: Answer[] = [
     mood: "idea",
     question: "Can I see your resume?",
     words: ["resume", "résumé", "cv"],
-    text: "Of course. It’s a PDF, so you can read it here or save it.",
-    link: { label: "Open My Resume", href: "/resume.pdf" },
+    text: "Of course. Send me a message and I’ll email it to you.",
+    link: { label: "Contact Me", href: "#contact" },
   },
   {
     id: "cost",

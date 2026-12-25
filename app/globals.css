@@ -29,7 +29,6 @@
 
   /* The same in both themes. */
   --color-night: #1d1d1f;
-  --color-navy: #0e1638; /* the resume */
   --color-blue: #0071e3;
 
   /* Small things inside a tile, tiles, and nothing in between. Buttons and the question box are pills. */
@@ -823,26 +822,5 @@ html:not([data-spreading]) {
   from {
     opacity: 0;
     scale: 0.94;
-  }
-}
-
-/* Condensed headings, used on the resume. */
-@utility sign {
-  font-family: var(--font-anek), sans-serif;
-  font-stretch: 80%;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.012em;
-}
-
-/* The resume prints on one A4 page. */
-@page {
-  size: A4;
-  margin: 12mm 15mm;
-}
-
-@media print {
-  body {
-    background: white;
   }
 }
