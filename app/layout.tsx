@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Full-stack developer in Johor, certified in security and networking. Web apps in Laravel and Vue, iPhone apps in SwiftUI. Open to part-time work and new projects.",
   openGraph: {
     title: "Akhmar Rashid, full-stack developer",
-    description: "Simple to use. Hard to cheat.",
+    description: "Simple on top. Secure underneath.",
     type: "website",
   },
 };

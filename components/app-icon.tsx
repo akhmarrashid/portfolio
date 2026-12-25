@@ -1,15 +1,13 @@
 import type { ReactNode } from "react";
 
 /*
-  The five icons on the first screen, drawn as one set: a pale glass tile, one shape in the icon's own bright
-  colour (--mark), and details cut out in the tile's colour (--tile). Each makes one small move of its own when
+  The five icons on the first screen, drawn as one set: plain glass tiles with one blue one to start from, one shape (--mark), and details cut out in the tile's colour (--tile). Each makes one small move of its own when
   pointed at, focused or pressed. The moves are in globals.css, under .app.
 */
 const cut = { fill: "none", stroke: "var(--tile)", strokeWidth: 1.7, strokeLinecap: "round" } as const;
 
-const icons: Record<string, { colours: string; shape: ReactNode }> = {
+const icons: Record<string, { shape: ReactNode }> = {
   work: {
-    colours: "[--mark:#0a7aff]",
     shape: (
       <>
         <g className="app-window" opacity="0.45">
@@ -24,7 +22,6 @@ const icons: Record<string, { colours: string; shape: ReactNode }> = {
     ),
   },
   cheat: {
-    colours: "[--mark:#ff7a00]",
     shape: (
       <g className="app-tag">
         <path
@@ -37,7 +34,6 @@ const icons: Record<string, { colours: string; shape: ReactNode }> = {
     ),
   },
   security: {
-    colours: "[--mark:#6d5ae6]",
     shape: (
       <>
         <path className="app-shackle" d="M8 11.500V7.200a4 4 0 0 1 8 0v4.3" fill="none" stroke="var(--mark)" strokeOpacity="0.55" strokeWidth="2.4" />
@@ -47,7 +43,6 @@ const icons: Record<string, { colours: string; shape: ReactNode }> = {
     ),
   },
   about: {
-    colours: "[--mark:#ff2d6f]",
     shape: (
       <>
         <path d="M3.3 20.300c0-4 3.9-6.6 8.7-6.600s8.7 2.6 8.7 6.600c0 1-.7 1.5-1.7 1.500H5c-1 0-1.7-.5-1.7-1.500Z" fill="var(--mark)" />
@@ -59,7 +54,6 @@ const icons: Record<string, { colours: string; shape: ReactNode }> = {
     ),
   },
   contact: {
-    colours: "[--mark:#14b85a]",
     shape: (
       <>
         <path
@@ -77,12 +71,14 @@ const icons: Record<string, { colours: string; shape: ReactNode }> = {
 };
 
 export function AppIcon({ id }: { id: string }) {
-  const { colours, shape } = icons[id];
+  const { shape } = icons[id];
 
   return (
     <span
       aria-hidden="true"
-      className={`app-tile rim relative flex aspect-square items-center justify-center rounded-[23%] ${colours}`}
+      // Work is where most visitors should start, so it is the one filled tile.
+      data-primary={id === "work" || undefined}
+      className="app-tile rim relative flex aspect-square items-center justify-center rounded-[23%]"
     >
       <svg viewBox="0 0 24 24" className="app-shape w-[60%] overflow-visible">
         {shape}
