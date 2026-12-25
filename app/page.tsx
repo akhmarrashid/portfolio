@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { AppIcon } from "@/components/app-icon";
 import { Ask } from "@/components/ask";
+import { BrandIcon } from "@/components/brand-icon";
 import { CheatDemo } from "@/components/cheat-demo";
 import { Icon } from "@/components/icon";
 import { Letter } from "@/components/letter";
@@ -387,10 +388,12 @@ function Contact() {
         , my software company.
       </p>
       <p className="mt-6 flex flex-wrap justify-center gap-3">
-        <a className={`${button} bg-fill`} href={links.linkedin}>
+        <a className={`${button} gap-2 bg-fill`} href={links.linkedin}>
+          <BrandIcon name="linkedin" />
           LinkedIn
         </a>
-        <a className={`${button} bg-fill`} href={links.github}>
+        <a className={`${button} gap-2 bg-fill`} href={links.github}>
+          <BrandIcon name="github" />
           GitHub
         </a>
       </p>
