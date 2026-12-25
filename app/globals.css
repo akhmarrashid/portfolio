@@ -638,9 +638,12 @@ html:not([data-spreading]) {
     --shine: 0.25;
   }
   background: linear-gradient(165deg, var(--base) 30%, color-mix(in oklab, var(--mark) 5%, var(--base)));
+  /* The same edge and shade as the question box beside it, a little tighter for its size. */
   box-shadow:
-    0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12)),
-    0 6px 16px -10px rgb(0 0 0 / 0.22);
+    0 0 0 0.5px light-dark(rgb(0 0 0 / 0.13), rgb(0 0 0 / 0.7)),
+    inset 0 -6px 10px -6px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1)),
+    inset 0 6px 10px -6px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12)),
+    0 6px 20px rgb(0 0 0 / 0.13);
 }
 
 .app-tile[data-primary] {
