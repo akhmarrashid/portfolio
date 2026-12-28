@@ -7,7 +7,6 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/akhmarrashid-dev/",
   github: "https://github.com/akhmarrashid",
   arkoda: "https://arkoda.my",
-  tabungCode: "https://github.com/akhmarrashid/tabung",
 };
 
 export const availability =

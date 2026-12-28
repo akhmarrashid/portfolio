@@ -174,8 +174,8 @@ const shortAnswers: Answer[] = [
     mood: "idea",
     question: "Can I see your code?",
     words: ["source", "github", "repo", "repository", "see code", "kod"],
-    text: "Tabung is open for anyone to read. MenuLokal and CounselLink are private, but I’ll gladly walk you through them on a call.",
-    link: { label: "See Tabung on GitHub", href: links.tabungCode },
+    text: "The code for my projects is private, but I’ll gladly walk you through it on a call.",
+    link: { label: "Contact Me", href: "#contact" },
   },
   {
     id: "resume",
