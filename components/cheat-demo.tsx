@@ -7,6 +7,7 @@ import { VISITED } from "./ask";
 import { Character } from "./character";
 import { Icon } from "./icon";
 import { Phone } from "./phone";
+import { Roll } from "./roll";
 
 const CHECKING = 900;
 type Step = "ordering" | "checking" | "refused" | "accepted";
@@ -171,8 +172,8 @@ export function CheatDemo() {
         <dl className="mt-8 divide-y divide-night/20 text-xl">
           <div className="flex items-baseline justify-between gap-4 py-3.5">
             <dt>Your phone says</dt>
-            <dd className={`font-semibold tabular-nums ${refused ? "line-through decoration-2" : ""}`}>
-              {amount === null ? "?" : `RM${ringgit(amount)}`}
+            <dd className={`font-semibold tabular-nums ${refused ? "struck" : ""}`}>
+              {amount === null ? "?" : <Roll text={`RM${ringgit(amount)}`} />}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 py-3.5">

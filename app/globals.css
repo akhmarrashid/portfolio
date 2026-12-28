@@ -287,7 +287,9 @@ html:has(:is(input[type="text"], textarea):focus) .tabs {
 /*
   Motion rules: the page answers a press on the next frame, and nothing makes the visitor wait.
   Things they press shrink a little and spring back. An answer opens out of its icon. Tiles settle as they are
-  scrolled into view, moved by the visitor's own finger, and never hide their text.
+  scrolled into view, moved by the visitor's own finger.
+  Each project and each promise acts out its own sentence once, when it comes into view (components/play.tsx).
+  Nothing loops, so there is always something still to read.
   Every animation ends at the element's normal state, so reduced motion simply leaves it out.
 */
 @theme {
@@ -440,8 +442,14 @@ html:not([data-spreading]) {
 /* The first visit: the headline comes into focus, I spring up, and the icons land one by one. */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-arrived]) {
+    & .from-top {
+      animation: from-top 900ms 120ms var(--ease-spring) backwards;
+    }
+    & .from-below > span {
+      animation: from-below 800ms 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
     & .arrive {
-      animation: arrive 700ms cubic-bezier(0.28, 0.11, 0.32, 1) backwards;
+      animation: arrive 700ms 700ms cubic-bezier(0.28, 0.11, 0.32, 1) backwards;
     }
     & .arrive-me img {
       animation: land 700ms 180ms var(--ease-spring) backwards;
@@ -451,6 +459,33 @@ html:not([data-spreading]) {
     }
   }
 }
+/* A slot in the page that the second half of the headline comes up through. The padding leaves room for the "y"s. */
+.from-below {
+  overflow: clip;
+  padding: 0.1em 0.04em 0.16em;
+  margin: -0.1em -0.04em -0.16em;
+}
+@keyframes from-top {
+  from {
+    opacity: 0;
+    translate: 0 -0.9em;
+  }
+}
+@keyframes from-below {
+  from {
+    translate: 0 1.3em;
+  }
+}
+
+/* On the first screen I lean towards the mouse. ask.tsx sets where it is, from -1 to 1. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-me img {
+    transform: perspective(500px) translate(calc(var(--look-x, 0) * 26px), calc(var(--look-y, 0) * 14px))
+      rotateY(calc(var(--look-x, 0) * 34deg)) rotateX(calc(var(--look-y, 0) * -20deg));
+    transition: transform 260ms ease-out;
+  }
+}
+
 /* The first screen: one column shared by the box and the icons, spaced in steps of 8px. */
 .home {
   --column: 400px;
@@ -822,5 +857,487 @@ html:not([data-spreading]) {
   from {
     opacity: 0;
     scale: 0.94;
+  }
+}
+
+/* The words of a page's headline come into focus one after the other. */
+.word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    animation: word 620ms calc(140ms + 70ms * var(--n)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 0.35em;
+  }
+}
+
+/* A short answer: three dots, then the words, like a message being typed. */
+.reply-dots {
+  position: absolute;
+  inset-block: 0;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+
+  & i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-muted);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reply-dots {
+    animation: reply-dots 560ms backwards;
+
+    & i {
+      animation: app-dot 420ms ease-in-out;
+      scale: 1;
+    }
+    & i:nth-child(2) {
+      animation-delay: 80ms;
+    }
+    & i:nth-child(3) {
+      animation-delay: 160ms;
+    }
+  }
+  .reply-text {
+    animation: reply-text 300ms 520ms ease-out backwards;
+  }
+}
+@keyframes reply-dots {
+  from,
+  85% {
+    opacity: 1;
+  }
+}
+@keyframes reply-text {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Digits that change drop in from above. */
+.roll {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll {
+    animation: roll 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@keyframes roll {
+  from {
+    opacity: 0;
+    translate: 0 -0.9em;
+  }
+}
+/* The refused price is crossed out by hand. */
+.struck {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 52% -3px auto;
+    border-top: 3px solid currentColor;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      transform-origin: left;
+      animation: strike 380ms 160ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    }
+  }
+}
+@keyframes strike {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* CounselLink's screen opens like a laptop as it is scrolled in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lid.emerge {
+      transform-origin: bottom;
+      animation-name: lid;
+      animation-range: entry 0px entry 460px;
+    }
+  }
+}
+@keyframes lid {
+  from {
+    transform: perspective(1100px) rotateX(-52deg);
+  }
+}
+
+/*
+  The small scenes. components/play.tsx sets data-play: "ready" holds the first frame, "run" lets it go.
+  What is written outside [data-play] is the finished picture.
+*/
+/* !important, because every "animation" below also sets this back to running. */
+[data-play="ready"] *,
+[data-play="ready"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* MenuLokal: the order leaves the customer's phone and becomes table 7's card in the kitchen. */
+.kitchen-gap {
+  position: absolute;
+  left: 66.6%;
+  top: 14.4%;
+  width: 32.6%;
+  height: 40.4%;
+  background: #f3f4f6;
+  opacity: 0;
+
+  [data-play] & {
+    animation: kitchen-gap 1500ms linear backwards;
+  }
+}
+@keyframes kitchen-gap {
+  from,
+  80% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+}
+.order {
+  /* The kitchen screen's edge, its left side, and its width inside the edge, as in app/page.tsx. */
+  --edge: 6px;
+  --start: -10cqw;
+  --screen: calc(110cqw - 12px);
+  --across: -185%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  container-type: inline-size;
+  pointer-events: none;
+
+  @media (min-width: 768px) {
+    --edge: 10px;
+    --start: 0px;
+    --screen: calc(92cqw - 20px);
+    --across: 44%;
+  }
+}
+.order-across {
+  position: absolute;
+  left: calc(var(--start) + var(--edge) + 0.672 * var(--screen));
+  top: calc(var(--edge) + 0.082 * var(--screen));
+  width: calc(0.314 * var(--screen));
+  height: calc(0.217 * var(--screen));
+
+  [data-play] & {
+    animation: order-across 1000ms 260ms cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+}
+.order-up {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 0.4cqw solid #f0b100;
+  border-radius: 1.6cqw;
+  padding-inline: 8%;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  color: var(--color-night);
+  font-size: max(9px, 2cqw);
+  line-height: 1.45;
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+
+  [data-play] & {
+    animation: order-up 1500ms backwards;
+  }
+}
+@keyframes order-across {
+  from {
+    translate: var(--across) 0;
+  }
+}
+@keyframes order-up {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 135%;
+  }
+  18% {
+    opacity: 1;
+    scale: 0.62;
+    translate: 0 96%;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  68% {
+    opacity: 1;
+    scale: 1.08;
+    translate: 0 -4%;
+  }
+  82% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Tabung: two pots split out of the total. */
+.pots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pot {
+  --over: 66px;
+  position: absolute;
+  top: 54%;
+  right: calc(100% - var(--over));
+  display: grid;
+  border-radius: var(--radius-item);
+  padding: 8px 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 60 45 / 0.2);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+
+  &:last-child {
+    top: 76%;
+    right: auto;
+    left: calc(100% - var(--over));
+  }
+  @media (min-width: 768px) {
+    --over: 44px;
+  }
+  [data-play] & {
+    animation: pot 1000ms 250ms var(--ease-spring) backwards;
+  }
+  [data-play] &:last-child {
+    --from: -112px -120px;
+    animation-delay: 400ms;
+  }
+}
+@keyframes pot {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    translate: var(--from, 112px -90px);
+  }
+}
+
+/* SlotSenang: the day closes up, then makes room for Friday prayers. */
+[data-play] .friday li {
+  --by: 0 calc(50% + 5px);
+  animation: slot-aside 900ms 350ms var(--ease-spring) backwards;
+
+  @media (min-width: 768px) {
+    --by: calc(100% + 5px) 0;
+  }
+}
+[data-play] .friday li:nth-child(n + 4) {
+  --by: 0 calc(-50% - 5px);
+
+  @media (min-width: 768px) {
+    --by: calc(-100% - 5px) 0;
+  }
+}
+[data-play] .friday li:nth-child(3) {
+  animation-name: slot-open;
+}
+@keyframes slot-aside {
+  from {
+    translate: var(--by);
+  }
+}
+@keyframes slot-open {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+/* Certificates turn to face the visitor, and catch the light. */
+.badge {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+    translate: 110%;
+  }
+  [data-play] & {
+    animation: badge 1100ms var(--ease-spring) backwards;
+  }
+  [data-play] &::after {
+    animation: badge-light 900ms 350ms ease-in-out backwards;
+  }
+  li:nth-child(2) [data-play] &,
+  li:nth-child(2) [data-play] &::after {
+    animation-delay: 180ms;
+  }
+  li:nth-child(2) [data-play] &::after {
+    animation-delay: 530ms;
+  }
+}
+@keyframes badge {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateY(-100deg);
+  }
+}
+@keyframes badge-light {
+  from {
+    translate: -110%;
+  }
+}
+
+/* Two people press Book at the same moment. One gets the slot, the other bounces off. */
+.racer-start {
+  opacity: 0;
+}
+[data-play] {
+  & .racer-first {
+    animation: racer-first 1300ms backwards;
+  }
+  & .racer-second {
+    animation: racer-second 1300ms backwards;
+  }
+  & .racer-start {
+    animation: racer-start 1300ms step-end backwards;
+  }
+  & .racer-end {
+    animation: racer-end 1300ms step-end backwards;
+  }
+}
+@keyframes racer-first {
+  from,
+  12% {
+    translate: -70px;
+    background: var(--color-fill);
+    color: var(--color-ink);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  44% {
+    translate: 14px;
+    background: var(--color-fill);
+    color: var(--color-ink);
+  }
+  52% {
+    scale: 1.14;
+  }
+  72% {
+    scale: 1;
+  }
+}
+@keyframes racer-second {
+  from,
+  12% {
+    translate: 70px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  44% {
+    translate: -6px;
+  }
+  60% {
+    translate: 34px;
+    rotate: 5deg;
+  }
+  78% {
+    translate: -5px;
+    rotate: -1deg;
+  }
+}
+@keyframes racer-start {
+  from {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0;
+  }
+}
+@keyframes racer-end {
+  from {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+}
+
+/* Restaurant A tries to reach its neighbour, and the lock holds. */
+.knock {
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 2px;
+  /* Behind the name it comes out of. */
+  z-index: -1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d70015;
+  opacity: 0;
+
+  [data-play] & {
+    animation: knock 1300ms 200ms backwards;
+  }
+}
+[data-play] .held {
+  animation: shake 420ms 720ms ease-in-out backwards;
+}
+@keyframes knock {
+  from {
+    opacity: 1;
+    translate: -24px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  40% {
+    opacity: 1;
+    translate: 18px;
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  85%,
+  to {
+    opacity: 1;
+    translate: -24px;
+  }
+}
+
+/* Lists on the About page fill in line by line. */
+[data-play] .row {
+  animation: row 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  &:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  &:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  &:nth-child(4) {
+    animation-delay: 270ms;
+  }
+}
+@keyframes row {
+  from {
+    opacity: 0;
+    translate: 0 22px;
   }
 }
