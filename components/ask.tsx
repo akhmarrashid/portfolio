@@ -2,9 +2,12 @@
 
 import {
   createContext,
+  type CSSProperties,
   type FormEvent,
+  Fragment,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent,
   type ReactNode,
   useContext,
   useEffect,
@@ -74,12 +77,15 @@ export function Ask({
   const [typed, setTyped] = useState("");
   const [asked, setAsked] = useState("");
   const [demoMood, setDemoMood] = useState<Mood | null>(null);
+  // On the first screen, the face I make for whatever is being pointed at.
+  const [glance, setGlance] = useState<Mood | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const latest = useRef<ViewTransition>(null);
 
   const main = mainAnswers.find(({ id }) => id === open);
   const answer = answers.find(({ id }) => id === open);
   const mood: Mood = demoMood ?? answer?.mood ?? "smile";
+  const greeting: Mood = typed.trim() ? "idea" : (glance ?? "hello");
 
   // Tabs, bookmarks and the history list show which answer is open.
   useEffect(() => {
@@ -92,7 +98,10 @@ export function Ask({
 
   // After the first screen has had its turn.
   useEffect(() => {
-    const later = setTimeout(loadFaces, 1500);
+    const later = setTimeout(() => {
+      loadFaces();
+      document.documentElement.dataset.arrived = "";
+    }, 1500);
     return () => clearTimeout(later);
   }, []);
 
@@ -113,6 +122,7 @@ export function Ask({
         setTyped("");
         setAsked(question);
         setDemoMood(null);
+        setGlance(null);
         if (id !== from) window.history.pushState(null, "", id ? `#${id}` : window.location.pathname);
         window.dispatchEvent(new Event(VISITED));
       });
@@ -157,6 +167,26 @@ export function Ask({
     show(id);
   }
 
+  // I look towards the mouse, and make a face for the icon under it. A finger has nothing to point with, so it's left out.
+  function look(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse" || !("arrived" in document.documentElement.dataset)) return;
+    const me = event.currentTarget.querySelector<HTMLElement>(".home-me");
+    if (me) {
+      const { left, top, width, height } = me.getBoundingClientRect();
+      me.style.setProperty("--look-x", ((event.clientX - left - width / 2) / window.innerWidth).toFixed(3));
+      me.style.setProperty("--look-y", ((event.clientY - top - height / 2) / window.innerHeight).toFixed(3));
+    }
+    const id = (event.target as Element).closest(".app")?.getAttribute("href")?.slice(1);
+    setGlance(id ? (answers.find((answer) => answer.id === id)?.mood ?? "smile") : null);
+  }
+
+  function lookAhead(event: PointerEvent<HTMLElement>) {
+    const me = event.currentTarget.querySelector<HTMLElement>(".home-me");
+    me?.style.removeProperty("--look-x");
+    me?.style.removeProperty("--look-y");
+    setGlance(null);
+  }
+
   const box = <QuestionBox typed={typed} setTyped={setTyped} onAsk={show} />;
 
   return (
@@ -176,8 +206,13 @@ export function Ask({
 
         {open === "" ? (
           // One column, read top to bottom: who (me and the headline), then what to do (ask, or pick).
-          <main id="main" className="home flex flex-1 flex-col items-center justify-center">
-            <Character mood="hello" className="arrive-me me home-me" />
+          <main
+            id="main"
+            onPointerMove={look}
+            onPointerLeave={lookAhead}
+            className="home flex flex-1 flex-col items-center justify-center"
+          >
+            <Character mood={greeting} className="arrive-me me home-me" />
             {intro}
             <div className="counter home-ask">{box}</div>
             <div className="home-apps">{widgets}</div>
@@ -189,8 +224,21 @@ export function Ask({
                 <>
                   <header className="text-center">
                     <Character mood={mood} className="me mx-auto size-24 md:size-32" />
-                    <h1 ref={title} tabIndex={-1} className="headline mt-3 text-[clamp(40px,7vw,80px)] outline-none">
-                      {main.title}
+                    {/* The key replays the words for each answer. */}
+                    <h1
+                      key={main.id}
+                      ref={title}
+                      tabIndex={-1}
+                      className="headline mt-3 text-[clamp(40px,7vw,80px)] outline-none"
+                    >
+                      {main.title.split(" ").map((word, index) => (
+                        <Fragment key={index}>
+                          {index > 0 && " "}
+                          <span className="word" style={{ "--n": index } as CSSProperties}>
+                            {word}
+                          </span>
+                        </Fragment>
+                      ))}
                     </h1>
                     <p className="mx-auto mt-3 max-w-[30em] text-xl leading-snug text-balance text-muted md:mt-4 md:text-2xl md:leading-snug">
                       {main.text}
@@ -215,8 +263,16 @@ export function Ask({
                   </h1>
                   <div className="mt-5 flex items-end gap-3">
                     <Character mood={mood} className="me size-16 shrink-0 md:size-20" />
-                    <p className="pop rounded-[24px] rounded-bl-md bg-fill px-5 py-3 text-xl leading-snug md:text-2xl md:leading-snug">
-                      {answer?.text}
+                    <p
+                      key={open}
+                      className="pop reply relative rounded-[24px] rounded-bl-md bg-fill px-5 py-3 text-xl leading-snug md:text-2xl md:leading-snug"
+                    >
+                      <span aria-hidden="true" className="reply-dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="reply-text">{answer?.text}</span>
                     </p>
                   </div>
                   {answer?.link && (

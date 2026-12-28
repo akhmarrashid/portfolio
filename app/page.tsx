@@ -8,6 +8,7 @@ import { Icon } from "@/components/icon";
 import { Letter } from "@/components/letter";
 import { NoteDemo } from "@/components/note-demo";
 import { Island } from "@/components/phone";
+import { Play } from "@/components/play";
 import { Zoom } from "@/components/zoom";
 import portrait from "@/images/akhmar.png";
 import networkPlusBadge from "@/images/comptia-network-plus.png";
@@ -70,11 +71,15 @@ export default async function Home() {
 
 function Intro() {
   return (
-    <div className="arrive w-full text-center">
+    <div className="w-full text-center">
+      {/* Each half arrives from where it says it is. */}
       <h1 className="headline home-title">
-        <span className="inline-block">Simple on top.</span> <span className="inline-block">Secure underneath.</span>
+        <span className="from-top inline-block">Simple on top.</span>{" "}
+        <span className="from-below inline-block">
+          <span className="inline-block">Secure underneath.</span>
+        </span>
       </h1>
-      <p className="home-line mx-auto text-balance text-muted">
+      <p className="arrive home-line mx-auto text-balance text-muted">
         I’m Akhmar. I build web and iPhone apps.
       </p>
     </div>
@@ -129,15 +134,18 @@ function Work({ projects }: { projects: Project[] }) {
               Try Paying RM1
             </a>
           </Pitch>
-          <div className="relative w-full max-w-[820px] self-center">
+          <Play className="relative w-full max-w-[820px] self-center">
             <Shot
               kind="screen"
               src={menuLokalKitchen}
               alt="MenuLokal's kitchen screen: six orders, each with its table, dishes and status"
               sizes="(max-width: 767px) 130vw, 820px"
-              className="ml-[14%] w-[110%] md:ml-0 md:w-[92%]"
+              // On a phone the left column hides behind the customer's phone, so table 7 stays in view.
+              className="-ml-[10%] w-[110%] md:ml-0 md:w-[92%]"
               frame="rounded-t-[14px] border-[6px] border-b-0 border-[#0b0b0c] md:rounded-t-[22px] md:border-[10px] md:border-b-0"
-              badge="top-6 right-[24%] md:right-6"
+              badge="right-4 bottom-4 md:top-6 md:right-6 md:bottom-auto"
+              // Hides table 7's card until its order lands.
+              over={<span className="kitchen-gap" />}
             />
             <Shot
               kind="phone"
@@ -150,7 +158,8 @@ function Work({ projects }: { projects: Project[] }) {
               badge="hidden"
               island="strip"
             />
-          </div>
+            <OrderTicket />
+          </Play>
         </article>
       )}
       {counselLink && (
@@ -166,7 +175,7 @@ function Work({ projects }: { projects: Project[] }) {
             alt="CounselLink dashboard: sessions this week, students who need a follow-up, and a chart of the last 12 weeks. The college and students are made up."
             sizes="(max-width: 767px) 140vw, 680px"
             grow="!w-[140%] max-w-none -ml-[6%]"
-            className="mt-auto h-72 w-full self-center md:h-88"
+            className="lid mt-auto h-72 w-full self-center md:h-88"
             frame="h-full rounded-t-[14px] border-[6px] border-b-0 border-[#0b0b0c]"
           />
         </article>
@@ -182,30 +191,37 @@ function Work({ projects }: { projects: Project[] }) {
               </a>
             )}
           </Pitch>
-          <Shot
-            kind="phone"
-            src={tabungHome}
-            alt="Tabung on an iPhone, showing one savings account split into a car pot and a house pot"
-            sizes="250px"
-            className="mt-auto h-72 w-60 md:h-88 md:w-64"
-            island="over"
-            frame="h-full rounded-t-[40px] border-[8px] border-b-0 border-[#0b0b0c]"
-          />
+          <Play className="mt-auto pt-8">
+            <div className="relative">
+              <Shot
+                kind="phone"
+                src={tabungHome}
+                alt="Tabung on an iPhone, showing one savings account split into a car pot and a house pot"
+                sizes="250px"
+                className="h-72 w-60 md:h-88 md:w-64"
+                island="over"
+                frame="h-full rounded-t-[40px] border-[8px] border-b-0 border-[#0b0b0c]"
+              />
+              <Pots />
+            </div>
+          </Play>
         </article>
       )}
       {slotSenang && (
         <article className={`${tile} bg-tile pb-11 md:col-span-2 md:pb-14`}>
           <Pitch project={slotSenang} line="Bookings that work around Friday prayers." />
-          <ul
-            aria-label="Example of a Friday"
-            className="mt-9 grid w-full max-w-[680px] grid-cols-2 gap-2.5 font-medium tabular-nums md:grid-cols-[1fr_1fr_2fr_1fr_1fr]"
-          >
-            <li className="rounded-item bg-fill py-3.5">11:00</li>
-            <li className="rounded-item bg-fill py-3.5">12:00</li>
-            <li className="rounded-item bg-[#1d5a51] py-3.5 text-white max-md:col-span-2">Friday prayers</li>
-            <li className="rounded-item bg-fill py-3.5">3:00</li>
-            <li className="rounded-item bg-fill py-3.5">4:00</li>
-          </ul>
+          <Play className="mt-9 flex w-full justify-center">
+            <ul
+              aria-label="Example of a Friday"
+              className="friday grid w-full max-w-[680px] grid-cols-2 gap-2.5 font-medium tabular-nums md:grid-cols-[1fr_1fr_2fr_1fr_1fr]"
+            >
+              <li className="rounded-item bg-fill py-3.5">11:00</li>
+              <li className="rounded-item bg-fill py-3.5">12:00</li>
+              <li className="rounded-item bg-[#1d5a51] py-3.5 text-white max-md:col-span-2">Friday prayers</li>
+              <li className="rounded-item bg-fill py-3.5">3:00</li>
+              <li className="rounded-item bg-fill py-3.5">4:00</li>
+            </ul>
+          </Play>
         </article>
       )}
       {others.map((project) => (
@@ -214,6 +230,35 @@ function Work({ projects }: { projects: Project[] }) {
         </article>
       ))}
     </div>
+  );
+}
+
+// The order on the customer's phone, on its way to the same table's card in the kitchen.
+function OrderTicket() {
+  return (
+    <span aria-hidden="true" className="order emerge">
+      <span className="order-across">
+        <span className="order-up">
+          <b className="font-semibold">Table 7</b>
+          <span>1 Soto Ayam</span>
+          <span>1 Teh Tarik</span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+// The two pots in the screenshot. They split out of its total.
+function Pots() {
+  return (
+    <span aria-hidden="true" className="pots emerge">
+      <span className="pot">
+        Car <b className="font-semibold">RM2,100</b>
+      </span>
+      <span className="pot">
+        House <b className="font-semibold">RM3,600</b>
+      </span>
+    </span>
   );
 }
 
@@ -251,6 +296,7 @@ function Shot({
   grow = "",
   badge,
   island,
+  over,
 }: {
   kind: "phone" | "screen";
   src: StaticImageData;
@@ -262,6 +308,8 @@ function Shot({
   badge?: string;
   // The phone's camera: over the picture's own status bar, or on a strip above a picture without one.
   island?: "over" | "strip";
+  // Placed on the picture itself, in percentages of it.
+  over?: ReactNode;
 }) {
   return (
     <Zoom kind={kind} src={src} alt={alt} className={`emerge ${className}`} frame={frame} badge={badge}>
@@ -271,7 +319,10 @@ function Shot({
         </span>
       )}
       {island === "over" && <Island className="top-[15px] aspect-[126/37] w-[30%]" />}
-      <Image src={src} alt="" sizes={sizes} className={`h-auto w-full ${grow}`} />
+      <span className="relative block">
+        <Image src={src} alt="" sizes={sizes} className={`h-auto w-full ${grow}`} />
+        {over}
+      </span>
     </Zoom>
   );
 }
@@ -284,7 +335,11 @@ function Security() {
         <ul className="mt-9 grid w-full max-w-[720px] gap-10 md:grid-cols-2">
           {certificates.map(({ id, title, when }) => (
             <li key={id} className="flex flex-col items-center">
-              <Image src={badges[id]} alt="" sizes="144px" className="size-32 rounded-item bg-white md:size-36" />
+              <Play>
+                <span className="badge block overflow-clip rounded-item bg-white">
+                  <Image src={badges[id]} alt="" sizes="144px" className="size-32 md:size-36" />
+                </span>
+              </Play>
               <h3 className="mt-5 max-w-[15em] text-xl leading-snug font-semibold text-balance">{title}</h3>
               <p className="mt-1 text-muted">{when}</p>
             </li>
@@ -297,15 +352,19 @@ function Security() {
           title="One slot. One booking."
           text="If two people book the same slot, CounselLink’s database accepts only one. A test sends both at once to make sure."
         >
-          <span className="rounded-full bg-[#d8f3df] px-4 py-2.5 text-[#14692c]">Booked</span>
-          <span className="rounded-full bg-fill px-4 py-2.5">Refused</span>
+          {/* Both start as "Book" and run for the same slot. */}
+          <Racer className="racer-first bg-[#d8f3df] text-[#14692c]">Booked</Racer>
+          <Racer className="racer-second bg-fill">Refused</Racer>
         </Point>
         <Point
           title="Each restaurant sees only its own."
           text="In MenuLokal, orders, menus and staff stay separate. My tests sign in as one restaurant, try to change another’s data, and check that it’s refused."
         >
-          <span className="rounded-item bg-fill px-4 py-2.5 max-sm:px-3">Restaurant A</span>
-          <Icon name="lock" className="size-7" />
+          <span className="relative rounded-item bg-fill px-4 py-2.5 max-sm:px-3">
+            Restaurant A
+            <span className="knock" />
+          </span>
+          <Icon name="lock" className="held size-7 max-sm:size-6 sm:mx-2" />
           <span className="rounded-item bg-fill px-4 py-2.5 max-sm:px-3">Restaurant B</span>
         </Point>
       </div>
@@ -313,15 +372,26 @@ function Security() {
   );
 }
 
+function Racer({ className, children }: { className: string; children: string }) {
+  return (
+    <span className={`grid rounded-full px-4 py-2.5 text-center *:col-start-1 *:row-start-1 ${className}`}>
+      <span className="racer-start">Book</span>
+      <span className="racer-end">{children}</span>
+    </span>
+  );
+}
+
 function Point({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
     <section className={`${tile} bg-tile pb-10`}>
-      <div
-        aria-hidden="true"
-        className="flex flex-wrap items-center justify-center gap-2.5 font-medium max-sm:text-[15px]"
-      >
-        {children}
-      </div>
+      <Play>
+        <div
+          aria-hidden="true"
+          className="isolate flex flex-wrap items-center justify-center gap-2.5 font-medium max-sm:text-[15px]"
+        >
+          {children}
+        </div>
+      </Play>
       <h2 className="headline mt-7 text-3xl md:text-4xl">{title}</h2>
       <p className="mt-3 max-w-[26em] text-balance text-muted">{text}</p>
     </section>
@@ -338,19 +408,21 @@ function About() {
           src={portrait}
           alt="Akhmar Rashid in a dark suit and tie"
           sizes="300px"
-          className="h-auto w-full max-w-75 mix-blend-multiply"
+          className="emerge h-auto w-full max-w-75 mix-blend-multiply"
         />
       </div>
       <section className="rise rounded-tile bg-tile p-7 md:p-10">
         <h2 className="headline text-3xl md:text-4xl">Stack</h2>
-        <dl className="mt-6 space-y-4">
-          {skills.map(({ group, items }) => (
-            <div key={group}>
-              <dt className="font-semibold">{group}</dt>
-              <dd className="text-muted">{items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
+        <Play early>
+          <dl className="mt-6 space-y-4">
+            {skills.map(({ group, items }) => (
+              <div key={group} className="row">
+                <dt className="font-semibold">{group}</dt>
+                <dd className="text-muted">{items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </Play>
       </section>
       <History title="Experience" items={experience} />
       <History title="Education" items={studies} />
@@ -362,15 +434,17 @@ function History({ title, items }: { title: string; items: { when: string; title
   return (
     <section className="rise rounded-tile bg-tile p-7 md:p-10">
       <h2 className="headline text-3xl md:text-4xl">{title}</h2>
-      <ul className="mt-5 divide-y divide-line">
-        {items.map(({ when, title, org }) => (
-          <li key={title} className="py-4 last:pb-0">
-            <h3 className="leading-snug font-semibold">{title}</h3>
-            <p className="mt-1 text-muted">{org}</p>
-            <p className="text-muted">{when}</p>
-          </li>
-        ))}
-      </ul>
+      <Play early>
+        <ul className="mt-5 divide-y divide-line">
+          {items.map(({ when, title, org }) => (
+            <li key={title} className="row py-4 last:pb-0">
+              <h3 className="leading-snug font-semibold">{title}</h3>
+              <p className="mt-1 text-muted">{org}</p>
+              <p className="text-muted">{when}</p>
+            </li>
+          ))}
+        </ul>
+      </Play>
     </section>
   );
 }
