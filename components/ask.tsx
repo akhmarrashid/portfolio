@@ -77,15 +77,13 @@ export function Ask({
   const [typed, setTyped] = useState("");
   const [asked, setAsked] = useState("");
   const [demoMood, setDemoMood] = useState<Mood | null>(null);
-  // On the first screen, the face I make for whatever is being pointed at.
-  const [glance, setGlance] = useState<Mood | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const latest = useRef<ViewTransition>(null);
 
   const main = mainAnswers.find(({ id }) => id === open);
   const answer = answers.find(({ id }) => id === open);
   const mood: Mood = demoMood ?? answer?.mood ?? "smile";
-  const greeting: Mood = typed.trim() ? "idea" : (glance ?? "hello");
+  const greeting: Mood = typed.trim() ? "idea" : "hello";
 
   // Tabs, bookmarks and the history list show which answer is open.
   useEffect(() => {
@@ -122,7 +120,6 @@ export function Ask({
         setTyped("");
         setAsked(question);
         setDemoMood(null);
-        setGlance(null);
         if (id !== from) window.history.pushState(null, "", id ? `#${id}` : window.location.pathname);
         window.dispatchEvent(new Event(VISITED));
       });
@@ -167,7 +164,7 @@ export function Ask({
     show(id);
   }
 
-  // I look towards the mouse, and make a face for the icon under it. A finger has nothing to point with, so it's left out.
+  // I look towards the mouse. A finger has nothing to point with, so it's left out.
   function look(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" || !("arrived" in document.documentElement.dataset)) return;
     const me = event.currentTarget.querySelector<HTMLElement>(".home-me");
@@ -176,15 +173,12 @@ export function Ask({
       me.style.setProperty("--look-x", ((event.clientX - left - width / 2) / window.innerWidth).toFixed(3));
       me.style.setProperty("--look-y", ((event.clientY - top - height / 2) / window.innerHeight).toFixed(3));
     }
-    const id = (event.target as Element).closest(".app")?.getAttribute("href")?.slice(1);
-    setGlance(id ? (answers.find((answer) => answer.id === id)?.mood ?? "smile") : null);
   }
 
   function lookAhead(event: PointerEvent<HTMLElement>) {
     const me = event.currentTarget.querySelector<HTMLElement>(".home-me");
     me?.style.removeProperty("--look-x");
     me?.style.removeProperty("--look-y");
-    setGlance(null);
   }
 
   const box = <QuestionBox typed={typed} setTyped={setTyped} onAsk={show} />;

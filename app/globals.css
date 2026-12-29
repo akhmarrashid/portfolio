@@ -484,6 +484,17 @@ html:not([data-spreading]) {
       rotateY(calc(var(--look-x, 0) * 34deg)) rotateX(calc(var(--look-y, 0) * -20deg));
     transition: transform 260ms ease-out;
   }
+  /* Pointing at an icon makes me perk up a little. The face stays the same. */
+  .home-me {
+    transform-origin: 50% 100%;
+    transition:
+      scale 500ms var(--ease-spring),
+      translate 500ms var(--ease-spring);
+  }
+  .home:has(.app:hover) .home-me {
+    scale: 1.06;
+    translate: 0 -4px;
+  }
 }
 
 /* The first screen: one column shared by the box and the icons, spaced in steps of 8px. */
